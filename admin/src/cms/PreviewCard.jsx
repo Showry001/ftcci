@@ -91,5 +91,17 @@ export default function PreviewCard({ type, data, media }) {
       </article>
     );
   }
+  if (type === "policy") {
+    const text = new DOMParser().parseFromString(data.body ?? "", "text/html").body.textContent.trim();
+    return (
+      <article className={styles.card}>
+        <div className={styles.body}>
+          <h3 className={styles.title}>{data.title || "Policy name"}</h3>
+          {data.updated && <p className={styles.subtitle}>Last updated {date(data.updated, "long")}</p>}
+          {text && <p className={styles.text}>{text}</p>}
+        </div>
+      </article>
+    );
+  }
   return null;
 }

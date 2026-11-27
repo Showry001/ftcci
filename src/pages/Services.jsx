@@ -14,18 +14,18 @@ export async function loader({ request }) {
 
 export const meta = () => [
   { title: "Services – FTCCI" },
-  { name: "description", content: "Certificate of Origin, liaison, help desk, document certification, expert committees, CEO Forum, halls and downloads." },
+  { name: "description", content: "Certificate of Origin, policy advocacy, document certification, expert committees, CEO Forum, halls and downloads." },
 ];
 
 const fileType = (file) => (file?.kind === "pdf" ? "PDF" : "JPG");
 
-function Checklist({ items, icon, size = 16, className = "" }) {
+function Checklist({ items, icon, className = "" }) {
   return (
     <ul className={`${styles.checklist} ${className}`}>
       {items.map((t) => (
         <li key={t}>
           <span className={styles.checkIcon}>
-            <img src={icon} alt="" width={size} height={size} style={{ width: size, height: size }} />
+            <img src={icon} alt="" width="16" height="16" />
           </span>
           {t}
         </li>
@@ -47,15 +47,15 @@ function EnquireButton({ service }) {
   );
 }
 
-// Downloads the file where the browser allows it, otherwise opens it in a new tab.
+// Files open in a new tab, where the browser shows them and visitors can save them.
 function FileList({ files }) {
   return (
     <ul className={styles.files}>
       {files.map((f) => (
         <li key={f.title}>
           <img src={icons.services.pdf} alt="" width="28" height="18" />
-          <a href={f.file?.url} download target="_blank" rel="noreferrer">
-            {f.title} <span className="visually-hidden">({fileType(f.file)})</span>
+          <a href={f.file?.url} target="_blank" rel="noreferrer">
+            {f.title} <span className="visually-hidden">({fileType(f.file)}, opens in a new tab)</span>
           </a>
         </li>
       ))}
@@ -124,10 +124,10 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="liaison" className={`${styles.section} ${styles.grey}`} data-edit="services.liaison">
+      <section id="advocacy" className={`${styles.section} ${styles.grey}`} data-edit="services.liaison">
         <div className={`container ${styles.split}`}>
           <div className={styles.splitText} style={{ maxWidth: 574 }}>
-            <h2 className={styles.h2}>Liaison with Bodies</h2>
+            <h2 className={styles.h2}>Policy Advocacy &amp; Government Liaison</h2>
             <p className={styles.lead}>
               FTCCI acts as an important bridge between the business community and state/central government bodies. We
               actively communicate industry feedback, represent grievances, and participate in policy formation panels.
@@ -135,20 +135,6 @@ export default function Services() {
             <Checklist items={d.liaisonBullets} icon={d.icons.checkDark} className={styles.checklistLg} />
           </div>
           <Img className={styles.splitImg} style={{ aspectRatio: "583 / 328" }} media={d.liaisonImage} sizes="(min-width: 1200px) 583px, 100vw" />
-        </div>
-      </section>
-
-      <section id="help-desk" className={`${styles.section} ${styles.white}`} data-edit="services.helpdesk">
-        <div className={`container ${styles.split} ${styles.splitReverse}`}>
-          <Img className={styles.splitImg} style={{ aspectRatio: "498 / 340", maxWidth: 498 }} media={d.helpdeskImage} sizes="(min-width: 1200px) 498px, 100vw" />
-          <div className={styles.splitText} style={{ maxWidth: 678 }}>
-            <h2 className={`${styles.h2} ${styles.h2Sm}`}>Help Desk</h2>
-            <p className={styles.lead} style={{ fontSize: 15 }}>
-              Our dedicated member helpdesk provides direct assistance on everyday operational friction. From tax
-              classification queries, local municipal clearances, to export permit issues, we provide reliable answers fast.
-            </p>
-            <Checklist items={d.helpdeskBullets} icon={d.icons.checkSm} size={12} />
-          </div>
         </div>
       </section>
 
@@ -170,9 +156,9 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="expert-committee" className={`${styles.section} ${styles.white}`} data-edit="services.expert">
+      <section id="expert-committees" className={`${styles.section} ${styles.white}`} data-edit="services.expert">
         <div className="container">
-          <h2 className={styles.h2}>Expert Committee</h2>
+          <h2 className={styles.h2}>Expert Committees</h2>
           <p className={styles.lead} style={{ maxWidth: 793, marginTop: 30, fontSize: 15, color: "#4d525e" }}>
             The Managing Committee supports members with advice from senior industry experts. Expert Committees advise
             members on issues and provide policy guidance to public authorities.
@@ -182,11 +168,10 @@ export default function Services() {
               <li key={b}>{b}</li>
             ))}
           </ul>
-          <p className={styles.gridLabel}>The Expert Committees</p>
           <ol className={styles.committees}>
             {d.expertCommittees.map((c, i) => (
               <li key={c}>
-                <span>{i + 1}</span>
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 {c}
               </li>
             ))}
@@ -305,9 +290,10 @@ export default function Services() {
           <ul className={styles.attachments}>
             {d.downloads.map((f) => (
               <li key={f.title}>
-                <a href={f.file?.url} download target="_blank" rel="noreferrer">
+                <a href={f.file?.url} target="_blank" rel="noreferrer">
                   <span className={styles.badge}>{fileType(f.file)}</span>
                   {f.title}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}

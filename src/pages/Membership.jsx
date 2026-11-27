@@ -151,8 +151,8 @@ export default function Membership() {
                 <ul className={styles.applyFiles}>
                   {files.map((f) => (
                     <li key={f.title}>
-                      <a href={f.file?.url} download target="_blank" rel="noreferrer">
-                        {f.title} <span aria-hidden="true">↓</span>
+                      <a href={f.file?.url} target="_blank" rel="noreferrer">
+                        {f.title} <span className="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true">↓</span>
                       </a>
                     </li>
                   ))}

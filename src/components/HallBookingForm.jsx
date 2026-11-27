@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useRouteLoaderData } from "react-router";
-import { cateringOptions, equipmentOptions, forms, organisationCategories, todayInIndia, validate } from "../../shared/forms.js";
+import { cateringOptions, equipmentOptions, forms, organisationCategories, timeSlots, todayInIndia, validate } from "../../shared/forms.js";
 import { FormError, firstError, prepareProof, sendForm } from "../lib/api.js";
+import { time12 } from "../lib/format.js";
 import FormDialog, { Chips, Field, Honeypot, Toggles } from "./FormDialog.jsx";
 import styles from "./FormDialog.module.css";
 
@@ -22,6 +23,17 @@ const empty = {
 };
 
 const limits = forms.hallBooking.fields;
+const fromSlots = timeSlots(limits.from);
+const toSlots = timeSlots(limits.to);
+
+// Opens the date picker wherever the box is clicked, not only on its calendar icon. Typing still works.
+const openPicker = (e) => {
+  try {
+    e.currentTarget.showPicker?.();
+  } catch {
+    // Some browsers only allow this straight after a click; the box can still be typed into.
+  }
+};
 const companyFields = [
   { name: "pin", label: "PIN", placeholder: "500 004", inputMode: "numeric", autoComplete: "postal-code", maxLength: 7 },
   { name: "phone", label: "Phone (STD)", placeholder: "040-XXXXX", type: "tel", autoComplete: "tel", maxLength: 20 },
@@ -55,6 +67,11 @@ export default function HallBookingForm({ open, onClose }) {
   const toggle = (name, item) =>
     setV((s) => ({ ...s, [name]: s[name].includes(item) ? s[name].filter((x) => x !== item) : [...s[name], item] }));
   const pick = (name, item) => setV((s) => ({ ...s, [name]: s[name] === item ? "" : item }));
+  // A new start time clears an end time that is no longer after it.
+  const chooseStart = (e) => {
+    const from = e.target.value;
+    setV((s) => ({ ...s, from, to: s.to && s.to <= from ? "" : s.to }));
+  };
   const input = (name, extra = {}) => ({
     id: `hb-${name}`,
     name,
@@ -176,8 +193,9 @@ export default function HallBookingForm({ open, onClose }) {
           </fieldset>
           <p className={styles.note}>* Eatables not allowed in Auditorium</p>
           {hallForm && (
-            <a className={styles.requisition} href={hallForm.url} download target="_blank" rel="noreferrer">
+            <a className={styles.requisition} href={hallForm.url} target="_blank" rel="noreferrer">
               Hall Requisition Form
+              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           )}
         </>
@@ -188,16 +206,26 @@ export default function HallBookingForm({ open, onClose }) {
           <p className={styles.hint}>Pick your event date and time slot</p>
           <div className={styles.grid2}>
             <Field id="hb-date" label="Date *">
-              <input {...input("date", { type: "date", required: true, min: todayInIndia() })} className={styles.input} />
+              <input {...input("date", { type: "date", required: true, min: todayInIndia(), onClick: openPicker })} className={styles.input} />
             </Field>
             <Field id="hb-day" label="Day">
               <output id="hb-day" className={styles.readonly}>{day}</output>
             </Field>
             <Field id="hb-from" label="From *">
-              <input {...input("from", { type: "time", required: true })} className={styles.input} />
+              <select {...input("from", { required: true, onChange: chooseStart })} className={styles.input}>
+                <option value="" disabled>Select a time</option>
+                {fromSlots.map((t) => (
+                  <option key={t} value={t}>{time12(t)}</option>
+                ))}
+              </select>
             </Field>
             <Field id="hb-to" label="To *">
-              <input {...input("to", { type: "time", required: true })} className={styles.input} />
+              <select {...input("to", { required: true })} className={styles.input}>
+                <option value="" disabled>Select a time</option>
+                {toSlots.map((t) => (
+                  <option key={t} value={t} disabled={Boolean(v.from) && t <= v.from}>{time12(t)}</option>
+                ))}
+              </select>
             </Field>
           </div>
           <Field id="hb-purpose" label="Purpose of Event" className={styles.section}>

@@ -72,7 +72,7 @@ export async function contentRoutes(app: FastifyInstance, { db, config }: { db: 
         const { total } = await q.select((eb) => eb.fn.countAll<number>().as("total")).executeTakeFirstOrThrow();
         const ascending = type === "event" && when === "upcoming";
         const ordered =
-          type === "publication" || type === "vacancy"
+          type === "publication" || type === "vacancy" || type === "policy"
             ? q.orderBy("sort_order").orderBy("id")
             : q.orderBy("sort_date", ascending ? "asc" : "desc").orderBy("id", ascending ? "asc" : "desc");
         const rows = await ordered.select(["type", "slug", "status", "published_data"]).limit(limit).offset((page - 1) * limit).execute();

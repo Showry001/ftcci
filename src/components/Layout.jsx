@@ -1,18 +1,25 @@
 import { useEffect, useRef } from "react";
 import { Outlet, useLoaderData, useLocation } from "react-router";
-import { adminOrigin, isPreview, single } from "../lib/content.server.js";
+import { adminOrigin, isPreview, list, single } from "../lib/content.server.js";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import { HallBookingProvider } from "./HallBooking.jsx";
 import PreviewBridge from "./PreviewBridge.jsx";
 import useReveal from "./useReveal.js";
 
-// Footer details and the hall list for the booking dialog are needed on every page. Previews also get
-// the admin's address, for the page editor's preview bridge.
+// Footer details, the policy links and the hall list for the booking dialog are needed on every page.
+// Previews also get the admin's address, for the page editor's preview bridge.
 export async function loader({ request }) {
-  const [site, services] = await Promise.all([single("site", request), single("services", request)]);
+  const [site, services, policies] = await Promise.all([single("site", request), single("services", request), list("policy", { limit: 20 })]);
   const preview = isPreview(request);
-  return { site, halls: services.halls, hallForm: services.hallForm, preview, editorOrigin: preview ? adminOrigin() : null };
+  return {
+    site,
+    policies: policies.items.map((p) => ({ title: p.title, slug: p.slug })),
+    halls: services.halls,
+    hallForm: services.hallForm,
+    preview,
+    editorOrigin: preview ? adminOrigin() : null,
+  };
 }
 
 // Shared shell: header + page + footer. Scrolls to top (or to #hash) on navigation.

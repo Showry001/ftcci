@@ -37,8 +37,8 @@ export function LatestIssue({ issue, text, onRead }) {
           <button type="button" className={styles.readNow} aria-haspopup="dialog" onClick={onRead}>
             Read Now <img src={kIcons.arrowDark} alt="" width="14" height="14" />
           </button>
-          <a href={issue.file?.url} download target="_blank" rel="noreferrer" className={styles.downloadBtn}>
-            Download PDF <img src={kIcons.downloadNavy} alt="" width="20" height="20" />
+          <a href={issue.file?.url} target="_blank" rel="noreferrer" className={styles.downloadBtn}>
+            Download PDF <span className="visually-hidden"> (opens in a new tab)</span><img src={kIcons.downloadNavy} alt="" width="20" height="20" />
           </a>
         </div>
       </div>
@@ -52,8 +52,8 @@ export function IssueRow({ issue }) {
       <Img className={styles.issueCover} media={issue.cover} alt="" sizes="120px" />
       <div>
         <h3>{reviewDate(issue.date)}</h3>
-        <a href={issue.file?.url} download target="_blank" rel="noreferrer" className={styles.issueDl}>
-          Download PDF <img src={kIcons.downloadGold} alt="" width="16" height="16" />
+        <a href={issue.file?.url} target="_blank" rel="noreferrer" className={styles.issueDl}>
+          Download PDF <span className="visually-hidden"> (opens in a new tab)</span><img src={kIcons.downloadGold} alt="" width="16" height="16" />
         </a>
       </div>
     </article>

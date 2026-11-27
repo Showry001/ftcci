@@ -117,7 +117,7 @@ export default function EventDetail() {
                 </dl>
               </div>
               {ev.brochure && (
-                <a className={styles.pdf} href={ev.brochure.url} download target="_blank" rel="noreferrer">Download PDF</a>
+                <a className={styles.pdf} href={ev.brochure.url} target="_blank" rel="noreferrer">Download PDF<span className="visually-hidden"> (opens in a new tab)</span></a>
               )}
             </aside>
           </div>

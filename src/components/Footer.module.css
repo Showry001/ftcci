@@ -7,11 +7,11 @@
   width: min(1130.4px, 100% - 2 * var(--gutter));
   margin-inline: auto;
   display: grid;
-  /* The first column is wide enough for the two-line name beside the logo. */
-  grid-template-columns: 310px 198px 246.6px 246.6px;
+  /* Each column is as wide as its content (the first as wide as the two-line name beside the logo),
+     so the space between them is the same everywhere. The social icons sit level with the last link. */
+  grid-template-columns: min-content max-content max-content 247px;
   justify-content: space-between;
   gap: 40px;
-  min-height: 316px;
 }
 .col h4 {
   font-family: var(--font-nav);
@@ -50,7 +50,7 @@
 .tagline {
   padding-top: 16px;
   font-size: 14px;
-  line-height: 22.75px;
+  line-height: 22px;
 }
 .social {
   margin-top: auto;
@@ -102,7 +102,7 @@
 }
 .contactRow:first-child {
   align-items: flex-start;
-  line-height: 22.75px;
+  line-height: 22px;
 }
 .contactRow + .contactRow {
   padding-top: 16px;
@@ -113,12 +113,12 @@
   flex-shrink: 0;
 }
 .pinIcon {
-  margin-top: 2px;
+  margin-top: 4px;
 }
 .informedText {
   padding-top: 20px;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 22px;
 }
 .subscribe {
   padding-top: 16px;
@@ -167,8 +167,9 @@
 .problem {
   color: #ffb4a8;
 }
+/* Same width as the columns above, so both rows share their left and right edges. */
 .legal {
-  width: min(1236px, 100% - 2 * var(--gutter));
+  width: min(1130.4px, 100% - 2 * var(--gutter));
   margin: 48px auto 0;
   padding-top: 32.8px;
   border-top: 0.8px solid rgba(255, 255, 255, 0.1);
@@ -182,7 +183,8 @@
 }
 .legal ul {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 .legal a:hover {
   color: var(--white);

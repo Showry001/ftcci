@@ -74,6 +74,17 @@ export const collectionTypes = {
       { label: "Apply by", value: (d) => day(d.closes) },
     ],
   },
+  policy: {
+    nav: "Policies",
+    title: "Policies",
+    intro: "Privacy Policy, Terms & Conditions and other policies. Each published policy is linked at the bottom of every page, in the order shown here.",
+    add: "Add Policy",
+    addIntro: "Give the policy a name and its full text.",
+    path: (doc) => `/policies/${doc.slug}`,
+    preview: true,
+    orderable: true,
+    columns: [{ label: "Last updated", value: (d) => day(d.updated) }],
+  },
 };
 
 // Media library tabs: files used by these content types (Figma "Manage Media", 2538:44446).

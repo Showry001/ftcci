@@ -89,8 +89,9 @@ export default function FtcciReview() {
                     <h3>{reviewDate(r.date)}</h3>
                     <p>
                       Weekly issue ·{" "}
-                      <a href={r.file?.url} download target="_blank" rel="noreferrer" className={styles.download}>
+                      <a href={r.file?.url} target="_blank" rel="noreferrer" className={styles.download}>
                         Download PDF
+                        <span className="visually-hidden"> (opens in a new tab)</span>
                       </a>
                     </p>
                     <button

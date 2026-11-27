@@ -106,6 +106,17 @@ export const contentTypes = {
       apply: para("How to apply", { required: true, max: 600 }),
     },
   },
+  policy: {
+    label: "Policies",
+    singular: "Policy",
+    collection: true,
+    title: "title",
+    fields: {
+      title: text("Policy name", { required: true, max: 120 }),
+      updated: { kind: "date", label: "Last updated", past: true, help: "Shown under the title. Leave empty to hide it." },
+      body: { kind: "richtext", label: "Policy text", required: true, max: 60_000 },
+    },
+  },
 
   // ---- Singles ----
   hero: {
@@ -180,10 +191,8 @@ export const contentTypes = {
       coPricing: list("Certificate of Origin charges", { sno: text("S. No.", { max: 10 }), form: text("Form", { max: 20 }), price: text("Price (₹)", { max: 20 }) }, { maxItems: 10 }),
       coContact: list("Certificate of Origin contact & payment", { label: text("Label", { required: true, max: 60 }), value: text("Details", { required: true, max: 300 }), href: url("Link") }, { maxItems: 10 }),
       coFiles: list("Certificate of Origin files", { title: text("Title", { required: true }), file: file("File", { required: true }) }, { maxItems: 8 }),
-      liaisonImage: image("Liaison image"),
-      liaisonBullets: strings("Liaison points", { maxItems: 6 }),
-      helpdeskImage: image("Help Desk image"),
-      helpdeskBullets: strings("Help Desk points", { maxItems: 6 }),
+      liaisonImage: image("Policy Advocacy image"),
+      liaisonBullets: strings("Policy Advocacy points", { maxItems: 6 }),
       certificationCards: list("Certification of documents", { icon: icon("Icon", "certification"), text: text("Text", { required: true, max: 160 }) }, { maxItems: 6 }),
       expertBullets: strings("Expert Committee points", { maxItems: 8 }),
       expertCommittees: strings("Expert committees", { maxItems: 30 }),

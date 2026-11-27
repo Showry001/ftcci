@@ -41,7 +41,7 @@ export default function PublicationsPage() {
               <ul className={styles.grid}>
                 {s.items.map((it) => (
                   <li key={it.slug}>
-                    <a className={styles.card} href={it.file?.url} download target="_blank" rel="noreferrer">
+                    <a className={styles.card} href={it.file?.url} target="_blank" rel="noreferrer">
                       <span className={styles.cover}>
                         <Img className={styles.fit} media={it.cover} alt="" sizes="280px" />
                       </span>
@@ -49,6 +49,7 @@ export default function PublicationsPage() {
                         <span className={styles.meta}>{it.meta}</span>
                         <strong>{it.title}</strong>
                         <span className={styles.dl}>Download PDF --&gt;</span>
+                        <span className="visually-hidden"> (opens in a new tab)</span>
                       </span>
                     </a>
                   </li>

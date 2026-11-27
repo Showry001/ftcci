@@ -17,6 +17,7 @@ const contentNav = [
   { to: "/content/publication", label: "Publications", icon: navIcon("nav-book") },
   { to: "/content/review", label: "FTCCI Review", icon: <DocumentIcon /> },
   { to: "/content/vacancy", label: "Careers", icon: <BriefcaseIcon /> },
+  { to: "/content/policy", label: "Policies", icon: <ShieldIcon /> },
   { to: "/pages", label: "Website pages", icon: <PagesIcon /> },
   { to: "/media", label: "Media Library", icon: navIcon("nav-media") },
 ];
@@ -195,6 +196,15 @@ function BriefcaseIcon() {
     <svg {...stroke}>
       <rect x="3" y="7" width="18" height="13" rx="2" />
       <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg {...stroke}>
+      <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" />
+      <path d="M9 12l2 2 4-4" />
     </svg>
   );
 }

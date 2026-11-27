@@ -49,8 +49,9 @@ export const forms = {
       // The halls come from the Services page in the CMS; pass them as options.halls.
       halls: { kind: "choices", label: "Halls", options: [], min: 1, minMessage: "Select at least one hall to continue." },
       date: { kind: "date", label: "Date", required: true },
-      from: { kind: "time", label: "From", required: true, requiredMessage: "Choose a start time." },
-      to: { kind: "time", label: "To", required: true, requiredMessage: "Choose an end time." },
+      // Halls are booked in half-hour slots between 8:00 AM and 10:00 PM.
+      from: { kind: "time", label: "From", required: true, requiredMessage: "Choose a start time.", min: "08:00", max: "21:30", step: 30 },
+      to: { kind: "time", label: "To", required: true, requiredMessage: "Choose an end time.", min: "08:30", max: "22:00", step: 30 },
       purpose: { kind: "text", label: "Purpose of event", max: 500, multiline: true },
       request: { kind: "text", label: "Special request", max: 300 },
       equipment: { kind: "choices", label: "Equipment required", options: equipmentOptions },
@@ -175,6 +176,14 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 
+/** The times a time field offers ("08:00", "08:30", …), from its min, max and step in minutes. */
+export function timeSlots({ min, max, step }) {
+  const minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const slots = [];
+  for (let m = minutes(min); m <= minutes(max); m += step) slots.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+  return slots;
+}
+
 export const isEmail = (s) => typeof s === "string" && s.length <= 254 && EMAIL.test(s);
 export const isPhone = (s) => {
   const digits = s.replace(/\D/g, "").length;
@@ -222,8 +231,11 @@ function checkString(spec, raw, now) {
       return value.length <= 200 && WEBSITE.test(value) ? { value } : { error: "Enter a valid website address, like www.company.com." };
     case "slug":
       return value.length <= 100 && SLUG.test(value) ? { value } : { error: `${spec.label} is not valid.` };
-    case "time":
-      return TIME.test(value) ? { value } : { error: "Choose a valid time." };
+    case "time": {
+      if (!TIME.test(value)) return { error: "Choose a valid time." };
+      const outside = (spec.step && Number(value.slice(3)) % spec.step) || (spec.min && value < spec.min) || (spec.max && value > spec.max);
+      return outside ? { error: "Choose one of the times in the list." } : { value };
+    }
     case "year": {
       const thisYear = Number(todayInIndia(now).slice(0, 4));
       const year = Number(value);

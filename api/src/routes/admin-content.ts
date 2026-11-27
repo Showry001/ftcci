@@ -25,7 +25,7 @@ import { requireStaff, superAdminOnly } from "../staff/sessions.ts";
 
 const PAGE_SIZE = 25;
 // Publications and vacancies are ordered by hand, so they are listed on one page.
-const ORDERED = new Set(["publication", "vacancy"]);
+const ORDERED = new Set(["publication", "vacancy", "policy"]);
 const ORDERED_PAGE_SIZE = 200;
 const idParam = { type: "object", required: ["id"], properties: { id: { type: "integer", minimum: 1 } } } as const;
 

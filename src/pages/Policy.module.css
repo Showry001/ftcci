@@ -1,0 +1,18 @@
+.section {
+  padding: 64px 0 80px;
+}
+/* A comfortable reading width for long legal text. */
+.policy {
+  max-width: 820px;
+  color: var(--slate-700);
+}
+.updated {
+  font-size: 14px;
+  color: var(--slate-500);
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 40px 0 56px;
+  }
+}

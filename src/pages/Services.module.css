@@ -50,6 +50,10 @@
   place-items: center;
   margin-top: 1px;
 }
+.checkIcon img {
+  width: 16px;
+  height: 16px;
+}
 .checklistLg li {
   font-size: 16px;
   line-height: 1.46;
@@ -234,9 +238,6 @@
   align-items: center;
   gap: 80px;
 }
-.splitReverse {
-  gap: 64px;
-}
 .splitText {
   flex: 1;
   display: flex;
@@ -291,41 +292,67 @@
   line-height: 1.4;
   color: #333843;
 }
-.gridLabel {
-  margin-top: 50px;
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: 1.04px;
-  text-transform: uppercase;
-  color: #0d3360;
-}
+/* Each committee is a card: a navy number badge, a gold accent on the left, and a lift on hover. */
 .committees {
   list-style: none;
-  margin: 25px 0 0;
+  margin: 48px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 386px));
-  gap: 20px 24px;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
 }
 .committees li {
+  position: relative;
   display: flex;
-  gap: 16.6px;
-  min-height: 60px;
-  padding: 20.7px;
-  background: var(--white);
-  border: 1.04px solid #d6dee4;
-  border-radius: 6.22px;
-  font-weight: 500;
-  font-size: 14.5px;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+  padding: 16px 20px 16px 22px;
+  background: linear-gradient(180deg, var(--white), var(--gray-50));
+  border: 1px solid #e3e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  font-weight: 600;
+  font-size: 15px;
   line-height: 1.4;
-  color: #4d525e;
+  color: var(--navy-900);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.committees li::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--gold-500);
+}
+.committees li:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-500);
+  box-shadow: 0 12px 24px -12px rgba(21, 42, 94, 0.35);
 }
 .committees span {
-  width: 20.7px;
-  flex-shrink: 0;
-  font-weight: 400;
-  color: #c89547;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-500);
+}
+@media (prefers-reduced-motion: reduce) {
+  .committees li {
+    transition: none;
+  }
+  .committees li:hover {
+    transform: none;
+  }
 }
 
 /* CEO forum */
@@ -573,8 +600,7 @@
   .hallsSide {
     width: 340px;
   }
-  .split,
-  .splitReverse {
+  .split {
     gap: 40px;
   }
   .docCards {
@@ -593,9 +619,6 @@
   .split {
     flex-direction: column;
     align-items: stretch;
-  }
-  .splitReverse {
-    flex-direction: column-reverse;
   }
   .contactCard,
   .hallsSide {

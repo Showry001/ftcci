@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { displayValue, isEmail, todayInIndia, validate } from "../../shared/forms.js";
+import { displayValue, forms, isEmail, timeSlots, todayInIndia, validate } from "../../shared/forms.js";
 
 // 29 Oct 2026, 10:00 IST
 const now = new Date("2026-10-29T04:30:00Z");
@@ -55,6 +55,16 @@ describe("shared form rules", () => {
   it("needs the end time after the start time", () => {
     const { errors } = validate("hallBooking", { from: "14:00", to: "09:30" }, { fields: ["from", "to"] });
     assert.equal(errors.to, "The end time must be after the start time.");
+  });
+
+  it("books halls in half-hour slots between 8:00 AM and 10:00 PM", () => {
+    const times = (from: string, to: string) => validate("hallBooking", { from, to }, { fields: ["from", "to"] });
+    assert.equal(times("08:00", "22:00").ok, true);
+    assert.equal(times("10:30", "11:00").ok, true);
+    assert.equal(times("10:15", "11:00").errors.from, "Choose one of the times in the list.");
+    assert.equal(times("07:30", "09:00").errors.from, "Choose one of the times in the list.");
+    assert.equal(times("21:00", "22:30").errors.to, "Choose one of the times in the list.");
+    assert.equal(timeSlots(forms.hallBooking.fields.from).length, 28);
   });
 
   it("only accepts listed options and validates one step at a time", () => {

@@ -176,8 +176,9 @@ export default function FlipbookReader({ src, title, onClose }) {
             <span className={styles.count} aria-live="polite">
               {last > page + 1 ? `${page + 1}–${last}` : page + 1} / {count}
             </span>
-            <a className={styles.download} href={src} download target="_blank" rel="noreferrer">
-              Download PDF
+            <a className={styles.download} href={src} target="_blank" rel="noreferrer">
+              Open PDF
+              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </div>
         </>

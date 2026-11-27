@@ -440,14 +440,12 @@ input:checked + .box::after {
 .input::placeholder {
   color: var(--hb-placeholder);
 }
-.input[type="date"],
-.input[type="time"] {
+.input[type="date"] {
   min-width: 0;
 }
-/* iPhone and iPad: drop Safari's own date/time box (taller, centred text) so these match the other fields. */
+/* iPhone and iPad: drop Safari's own date box (taller, centred text) so it matches the other fields. */
 @supports (-webkit-touch-callout: none) {
-  .input[type="date"],
-  .input[type="time"] {
+  .input[type="date"] {
     -webkit-appearance: none;
     appearance: none;
   }

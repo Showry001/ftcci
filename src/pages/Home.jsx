@@ -30,6 +30,8 @@ export async function loader({ request }) {
     home,
     hero,
     bearers: about.officeBearers,
+    vision: about.vision?.text,
+    mission: about.mission?.text,
     upcoming: upcoming.items,
     recent: recent.items,
     articles: articles.items,
@@ -39,7 +41,7 @@ export async function loader({ request }) {
 }
 
 export default function Home() {
-  const { home, hero, bearers, upcoming, recent, articles, publications, reviews } = useLoaderData();
+  const { home, hero, bearers, vision, mission, upcoming, recent, articles, publications, reviews } = useLoaderData();
   return (
     <>
         <div className={styles.topBand}>
@@ -55,7 +57,7 @@ export default function Home() {
         </div>
         <div className={`desktop-only ${styles.whoBand}`}>
           <div className={styles.topStack}>
-            <WhoWeAre image={home.whoWeAreImage} photos={home.whoWeArePhotos} />
+            <WhoWeAre image={home.whoWeAreImage} photos={home.whoWeArePhotos} vision={vision} mission={mission} />
           </div>
         </div>
         <QuickActions actions={home.quickActions} />

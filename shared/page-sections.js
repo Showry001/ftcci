@@ -24,6 +24,7 @@ export const pageViews = {
       section("home", "stayConnected", "Stay Connected", ["formPerks"], { note: "The sign-up form itself is fixed; these are the points beside it." }),
       section("home", "kpis", "Numbers", ["kpis"]),
       section("home", "whoWeAre", "Who We Are", ["whoWeAreImage", "whoWeArePhotos"]),
+      section("about", "vision", "Vision & Mission", ["vision", "mission"], { note: "The same text appears on the About page." }),
       section("home", "quickActions", "Quick actions (phones)", ["quickActions"], { note: "Shown on phones only. Switch the preview to Phone to see it." }),
       section("about", "officeBearers", "Leadership (office bearers)", ["officeBearers"], { note: "The same people appear on the About page." }),
       link("event", "Upcoming events", "/content/event", "Events are added and edited under Events."),
@@ -39,7 +40,7 @@ export const pageViews = {
     path: "/about",
     sections: [
       section("about", "history", "History", ["timeline"]),
-      section("about", "vision", "Vision & Mission", ["vision", "mission"]),
+      section("about", "vision", "Vision & Mission", ["vision", "mission"], { note: "The same text appears in Who We Are on the home page." }),
       section("about", "objectives", "Objectives", ["objectivesImage", "objectives"]),
       section("about", "officeBearers", "Office bearers", ["officeBearers"], { note: "The same people appear on the home page." }),
       section("about", "committee", "Managing Committee", ["committeeImage", "committee"]),
@@ -66,8 +67,7 @@ export const pageViews = {
     path: "/services",
     sections: [
       section("services", "co", "Certificate of Origin", ["coImage", "coBullets", "coPricing", "coContact", "coFiles"]),
-      section("services", "liaison", "Liaison with bodies", ["liaisonImage", "liaisonBullets"]),
-      section("services", "helpdesk", "Help Desk", ["helpdeskImage", "helpdeskBullets"]),
+      section("services", "liaison", "Policy Advocacy & Government Liaison", ["liaisonImage", "liaisonBullets"]),
       section("services", "certification", "Certification of documents", ["certificationCards"]),
       section("services", "expert", "Expert committees", ["expertBullets", "expertCommittees"]),
       section("services", "ceo", "CEO Forum", ["ceoImage", "ceoBullets"]),

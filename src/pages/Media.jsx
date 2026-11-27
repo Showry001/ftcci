@@ -106,9 +106,10 @@ export default function Media() {
                 <li key={k.title} className={styles.tile}>
                   <h3>{k.title}</h3>
                   {k.text && <p>{k.text}</p>}
-                  <a href={k.file?.url} download target="_blank" rel="noreferrer" className={styles.dl}>
+                  <a href={k.file?.url} target="_blank" rel="noreferrer" className={styles.dl}>
                     <img src={mediaIcons.download} alt="" width="14" height="14" />
                     Download Assets
+                    <span className="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </li>
               ))}

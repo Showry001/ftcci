@@ -54,10 +54,9 @@ export const navLinks = [
     to: "/services",
     children: [
       ["Certificate of Origin", "/services#certificate-of-origin"],
-      ["Liaison with Bodies", "/services#liaison"],
-      ["Help Desk", "/services#help-desk"],
+      ["Policy Advocacy", "/services#advocacy"],
       ["Certification of Documents", "/services#certification"],
-      ["Expert Committee", "/services#expert-committee"],
+      ["Expert Committees", "/services#expert-committees"],
       ["CEO Forum", "/services#ceo-forum"],
       ["Halls & Booking", "/services#hall-booking"],
       ["Downloads", "/services#downloads"],
@@ -96,12 +95,10 @@ export const quickLinks = [
   { label: "Membership", to: "/membership" },
   { label: "Events & Summits", to: "/events" },
   { label: "Publications", to: "/knowledge/publications" },
-  { label: "Committees", to: "/services#expert-committee" },
+  { label: "Committees", to: "/services#expert-committees" },
   { label: "Media Gallery", to: "/media" },
   { label: "Careers", to: "/careers" },
 ];
-
-export const legalLinks = ["Privacy Policy", "Terms & Conditions", "Sitemap"];
 
 export const subNav = {
   about: [
@@ -144,10 +141,9 @@ export const subNav = {
   ],
   services: [
   { label: "Certificate of Origin", href: "#certificate-of-origin" },
-  { label: "Liaison with Bodies", href: "#liaison" },
-  { label: "Help Desk", href: "#help-desk" },
+  { label: "Policy Advocacy", href: "#advocacy" },
   { label: "Certification of Documents", href: "#certification" },
-  { label: "Expert Committee", href: "#expert-committee" },
+  { label: "Expert Committees", href: "#expert-committees" },
   { label: "CEO Forum", href: "#ceo-forum" },
   { label: "Halls & Booking", href: "#hall-booking" },
   { label: "Downloads", href: "#downloads" },
@@ -183,7 +179,6 @@ export const icons = {
   services: {
     check: a("services/icon-check.svg"),
     checkDark: a("services/icon-check-dark.svg"),
-    checkSm: a("services/icon-check-sm.svg"),
     pdf: a("services/pdf-badge.svg"),
   },
   privilege: {

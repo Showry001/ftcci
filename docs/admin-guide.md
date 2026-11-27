@@ -21,7 +21,7 @@ Good to know:
 
 The first page shows how many events, news stories and publications are on the website, and how many drafts are waiting. **Quick Actions** take you straight to the most common tasks; **Recent Activity** lists the latest edits.
 
-## Adding or editing an event, news story, publication, Review issue or vacancy
+## Adding or editing an event, news story, publication, Review issue, vacancy or policy
 
 1. In the left menu, choose the section (for example **Events**).
 2. Press **+ Add New Event**, or press the title of an existing one (or its pencil icon).
@@ -31,6 +31,8 @@ The first page shows how many events, news stories and publications are on the w
 6. Press **Publish** when it's ready. It appears on the website within a minute.
 
 While you edit an existing item, the admin saves your changes by itself every few seconds ("All changes saved"). Saving never changes the website: only **Publish** (or **Publish changes**) does.
+
+**Policies** (Privacy Policy, Terms & Conditions, Refund Policy, Disclaimer and any you add) are linked at the bottom of every page, in the order of the list. Use the arrows to change the order.
 
 ### Publishing later
 
@@ -63,6 +65,7 @@ Good to know:
 
 - **The hero, the office bearers and the footer** can be edited wherever they appear. The footer is the same on every page, so changing it on one page changes it everywhere.
 - **Who We Are and Member Benefits** on the home page each take up to six photos. With more than one, they change one after another with a slow fade.
+- **Vision and Mission** in Who We Are on the home page are the same text as on the About page, so changing them in one place changes both. Longer text shows the first four lines and a **Read more** link.
 - **The home page's Privilege Card** has its own label, heading, text and two buttons. A button shows only when it has both a label and a link.
 - **Events, news, publications and vacancies** are listed on some pages, but you add and edit them in their own sections. Clicking them in the page editor gives you a button to go there.
 - **"Unpublished changes"** at the top means something on this page hasn't been published yet.

@@ -1241,15 +1241,6 @@
     "Pre-budget recommendations and direct policy critique to finance desks.",
     "Lobbying for developmental infrastructure and regulatory ease of business."
    ],
-   "helpdeskImage": {
-    "$asset": "services/helpdesk.png",
-    "alt": "FTCCI Help Desk flyer"
-   },
-   "helpdeskBullets": [
-    "Direct guidance on GST, Custom duties, and state commercial taxes.",
-    "Assistance with industrial permit bottlenecks and licensing guidance.",
-    "Expert pool access for complex trade-law dispute advisory."
-   ],
    "certificationCards": [
     {
      "icon": "stamp",
@@ -1281,17 +1272,18 @@
     "Information & Communication Technology (ICT) and Startups",
     "Energy (Power & Renewable Energy)",
     "Banking, Finance, Insurance & Capital Markets",
-    "Tourism, Hospitality, Media & Entertainment",
+    "Tourism, Hospitality, Media & Entertainment (MICE) / Events",
     "Direct Taxes",
+    "Corporate Laws, Insolvency and Bankruptcy Code (IBC) & Alternative Dispute Resolutions (ADR)",
     "GST and Customs",
     "International Trade and Business Relations",
     "Shipping and Logistics",
-    "Ladies Wing / Women Empowerment",
+    "FTCCI Women Empowerment",
     "Membership Development & Chamber Networking",
-    "Corporate Laws, Insolvency and Bankruptcy Code (IBC) & Alternative Dispute Redressal (ADR)",
     "Healthcare",
     "Environmental, Social, and Governance (ESG)",
-    "Infrastructure, Real Estate and Smart Cities"
+    "Infrastructure, Real Estate and Smart Cities",
+    "EXPO Committee"
    ],
    "ceoImage": {
     "$asset": "services/ceo-forum.png",
@@ -1663,13 +1655,6 @@
   },
   "media": {
    "pressKit": [
-    {
-     "title": "FTCCI Brand Logos",
-     "text": "Official FTCCI emblem for digital use.",
-     "file": {
-      "$asset": "header/logo.png"
-     }
-    },
     {
      "title": "FTCCI Brochure",
      "text": "Official FTCCI organisation and membership information.",
@@ -4830,6 +4815,36 @@
      "cover": {
       "$ftcci": "ftapcci/FR 2023/FR 2023 10 18.jpg"
      }
+    }
+   }
+  ],
+  "policy": [
+   {
+    "slug": "privacy-policy",
+    "data": {
+     "title": "Privacy Policy",
+     "body": "<p>We The Federation of Telangana and Andhra Pradesh Chambers of Commerce and Industry , Federation House 11-6-841, Red Hills, FAPCCI Marg,Hyderabad 500004, Telangana. India.</p><p>At Publicview, we value your trust &amp; respect your privacy. We are committed to ensuring that your privacy is protected. Should we ask you to provide certain information by which you can be identified when using this website, then you can be assured that it will only be used in accordance with this privacy statement.</p><p><strong>Note:</strong> We reserve the right to modify this privacy policy at any time, so please review it frequently. Changes and clarifications will take effect immediately upon their posting on the website. If we make material changes to this policy, we will notify you here that it has been updated, so that you are aware of what information we collect, how we use it, and under what circumstances, if any, we use and/or disclose it.</p><h3>What we collect</h3><p>At any point, in our website, we may collect following information from you :</p><ul><li>Your Name</li><li>Email Address</li><li>Mobile Number</li></ul><h3>What Do We Do With your Information ?</h3><ul><li>With your permission, we may send emails about the payments, challan information &amp; any other traffic violation updates.</li><li>We may disclose your personal information if we are required by law to do so or if you violate our Terms of Service.</li><li>To protect your personal information, we take reasonable precautions and follow industry best practices to make sure it is not inappropriately lost, misused, accessed, disclosed, altered or destroyed.</li><li>If you provide us with your credit card information, the information is encrypted using secure socket layer technology (SSL) and stored with a AES-256 encryption. Although no method of transmission over the Internet or electronic storage is 100% secure, we follow all PCI-DSS requirements and implement additional generally accepted industry standards.</li><li>By using this site, you represent that you are at least the age of majority in your state or province of residence, or that you are the age of majority in your state or province of residence and you have given us your consent to allow any of your minor dependents to use this site.</li><li>Third-party links on this site may direct you to third-party websites that are not affiliated with us. We are not responsible for examining or evaluating the content or accuracy and we do not warrant and will not have any liability or responsibility for any third-party materials or websites, or for any other materials, products, or services of third-parties.</li></ul><h3>Contact Information</h3><p>Hyderabad : Tel : 91-40-23395515 to 22 (8 lines), Fax : 91-40-23395525<br>E-mail : info@ftcci.com</p>"
+    }
+   },
+   {
+    "slug": "terms-and-conditions",
+    "data": {
+     "title": "Terms & Conditions",
+     "body": "<p>Welcome to FTAPCCI !</p><p>If you continue to browse and use this website, you are agreeing to comply with and be bound by the following terms and conditions of use. Any new features or changes which are added in future shall also be subject to the Terms of Service.<br>You can review the most current version of the Terms of Service at any time on this page.</p><p>We reserve the right to update, change or replace any part of these Terms of Service by posting updates and/or changes to our website. It is your responsibility to check this page periodically for changes.</p><p>Your continued use of or access to the website following the posting of any changes constitutes acceptance of those changes. If at any time you do not agree to these terms and conditions or do not wish to be bound by these terms and conditions, please do not use this website.</p><p>The use of this website is subject to the following terms of use:</p><ul><li>You agree not to reproduce, duplicate, copy, sell, resell or exploit any portion of the Service, use of the Service, or access to the Service or any contact on the website through which the service is provided, without express written permission by us.</li><li>We reserve the right to refuse service to anyone for any reason at any time.</li><li>The content of the pages of this website is for your general information and use only. It is subject to change without notice.</li><li>Third-party links on this site may direct you to third-party websites that are not affiliated with us. We are not responsible for examining or evaluating the content or accuracy and we do not warrant and will not have any liability or responsibility for any third-party materials or websites, or for any other materials, products, or services of third-parties.</li><li>Your submission of personal information through our website is governed by our Privacy Policy. For further details view our privacy policy.</li><li>In addition to other prohibitions as set forth in the Terms of Service, you are prohibited from using the site or its content: (a) for any unlawful purpose; (b) to solicit others to perform or participate in any unlawful acts.</li></ul>"
+    }
+   },
+   {
+    "slug": "refund-policy",
+    "data": {
+     "title": "Refund Policy",
+     "body": "<h3>Returns</h3><ul><li>To be eligible for a return, you have to provide us the receipt of proof of transaction.</li><li>We are not responsible for the transactions completed through the third party links provided in our website.</li></ul><h3>Refunds (if applicable)</h3><ul><li>Once your return is received and inspected, we will send you an email to notify you of the approval or rejection of your refund.</li><li>If you are approved, then your refund will be processed, and a credit will automatically be applied to your credit card or original method of payment, within a certain amount of days.</li><li>Late or missing refunds (if applicable) If you haven\u2019t received a refund yet, first check your bank account again. Then contact your credit card company, it may take some time before your refund is officially posted. Next contact your bank. There is often some processing time before a refund is posted.</li><li>If you\u2019ve done all of this and you still have not received your refund yet, please contact us at <a href=\"mailto:info@ftcci.in\">info@ftcci.in</a> with all the details of the transaction.</li></ul>"
+    }
+   },
+   {
+    "slug": "disclaimer",
+    "data": {
+     "title": "Disclaimer",
+     "body": "<ul><li>The content in this website is for your general information only, please feel free to browse the website.</li><li>Your access and use of the Site is also subject to our terms and conditions (\"Terms and Conditions\") and all applicable laws.</li><li>By accessing and browsing the Site, you accept, without limitation or qualification, the Terms and Conditions</li><li>Through this website you are able to link to other websites which are not under the control of us. We have no control over the nature, content and availability of those sites. The inclusion of any links does not necessarily imply a recommendation or endorse the views expressed within them.</li></ul>"
     }
    }
   ]

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useRouteLoaderData } from "react-router";
 import { socialPlatforms } from "../../shared/icons.js";
 import { validate } from "../../shared/forms.js";
-import { assets, legalLinks, pickIcons, quickLinks } from "../ui/assets.js";
+import { assets, pickIcons, quickLinks } from "../ui/assets.js";
 import { joinNewsletter, prepareProof } from "../lib/api.js";
 import { Honeypot } from "./FormDialog.jsx";
 import styles from "./Footer.module.css";
@@ -11,7 +11,7 @@ import styles from "./Footer.module.css";
 const MAP_URL = "https://www.google.com/maps/search/?api=1&query=FTCCI%2C%20Federation%20House%2C%20Red%20Hills%2C%20Hyderabad%20500004";
 
 export default function Footer() {
-  const { site } = useRouteLoaderData("site");
+  const { site, policies } = useRouteLoaderData("site");
   const [email, setEmail] = useState("");
   const [hp, setHp] = useState("");
   const [status, setStatus] = useState(null);
@@ -119,9 +119,10 @@ export default function Footer() {
       <div className={styles.legal}>
         <p>© {new Date().getFullYear()} Federation of Telangana Chambers of Commerce and Industry. All rights reserved.</p>
         <ul>
-          {legalLinks.map((l) => (
-            <li key={l}><a href="#privacy">{l}</a></li>
+          {policies.map((p) => (
+            <li key={p.slug}><Link to={`/policies/${p.slug}`}>{p.title}</Link></li>
           ))}
+          <li><Link to="/sitemap">Sitemap</Link></li>
         </ul>
       </div>
     </footer>

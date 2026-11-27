@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { contentTypes } from "../../../shared/content.js";
 import { api, formatDateTime, query } from "../api.js";
 import NotFound from "../pages/NotFound.jsx";
 import { icons } from "../sections.js";
@@ -33,10 +34,12 @@ const statuses = [
   { value: "archived", label: "Archived" },
 ];
 
-// Events, news, publications, Review issues or vacancies (Figma "Desktop - 217" Events list).
+// Events, news, publications, Review issues, vacancies or policies (Figma "Desktop - 217" Events list).
 export default function ContentList() {
   const { type } = useParams();
   const meta = collectionTypes[type];
+  // Rows show a picture only for kinds of content that have one (not vacancies or policies).
+  const hasImage = Object.values(contentTypes[type]?.fields ?? {}).some((f) => f.kind === "image");
   const location = useLocation();
   const [params, setParams] = useSearchParams();
   const status = params.get("status") ?? "";
@@ -137,7 +140,7 @@ export default function ContentList() {
                 <tr key={d.id}>
                   <td data-label={`${singular(type)} details`}>
                     <div className={styles.details}>
-                      {d.thumb ? <img className={styles.thumb} src={d.thumb.url} srcSet={d.thumb.srcset} sizes="98px" alt="" loading="lazy" /> : <span className={styles.thumb} />}
+                      {hasImage && (d.thumb ? <img className={styles.thumb} src={d.thumb.url} srcSet={d.thumb.srcset} sizes="98px" alt="" loading="lazy" /> : <span className={styles.thumb} />)}
                       <div className={styles.text}>
                         <Link to={`/content/${type}/${d.id}`} className={styles.title}>
                           {d.title || `Untitled ${noun}`}
