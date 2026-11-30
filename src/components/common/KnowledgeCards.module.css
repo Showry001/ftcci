@@ -8,21 +8,22 @@
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 38px;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .title span {
-  color: var(--gold-600);
+  color: var(--text-accent);
 }
 .blurb {
   margin-top: 8px;
   max-width: 600px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--slate-500);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-muted);
 }
 .blurbDark {
-  color: #4e4f4f;
+  color: var(--text-body);
 }
 .viewAll {
   flex-shrink: 0;
@@ -32,10 +33,10 @@
   padding: 8px 16px;
   border: 0.5px solid #3a5495;
   border-radius: var(--radius-md);
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 16px;
-  color: #132775;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
   transition: background 0.15s;
 }
 .viewAll:hover {
@@ -65,23 +66,26 @@
   max-width: 484px;
 }
 .latestEyebrow {
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 34px;
-  color: #d79a26;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  color: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 .latestBody h3 {
   margin-top: 8px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 28px;
-  color: var(--navy-900);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .latestText {
   margin-top: 7px;
-  font-size: 16px;
+  font-size: var(--fs-body);
   line-height: 1.5;
-  color: #4a5873;
+  color: var(--text-body);
 }
 .latestActions {
   margin-top: 28px;
@@ -98,7 +102,7 @@
   border: 0;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: #102249;
   transition: filter 0.15s;
 }
@@ -138,8 +142,10 @@
 }
 .issue h3 {
   font-weight: 600;
-  font-size: 20px;
-  color: #1e2e5d;
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  font-family: var(--font-display);
+  line-height: var(--lh-heading);
 }
 .issueDl {
   margin-top: 12px;
@@ -147,8 +153,8 @@
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 15px;
-  color: var(--gold-600);
+  font-size: var(--fs-body);
+  color: var(--text-label);
 }
 .issueDl:hover {
   text-decoration: underline;
@@ -180,7 +186,7 @@
 .quick strong {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: #0b153e;
   white-space: nowrap;
   overflow: hidden;
@@ -188,8 +194,8 @@
 }
 .quick small {
   font-weight: 500;
-  font-size: 11px;
-  color: var(--slate-500);
+  font-size: var(--fs-label);
+  color: var(--text-muted);
 }
 .quick img {
   margin-top: 10px;
@@ -236,24 +242,24 @@
 }
 .pubBody span {
   display: block;
-  font-size: 10.75px;
+  font-size: var(--fs-label);
   line-height: 16.13px;
-  color: #000;
+  color: var(--text-body);
 }
 .pubBody h3 {
   padding-top: 4.3px;
   font-weight: 700;
-  font-size: 15.06px;
+  font-size: var(--fs-body);
   line-height: 21.5px;
-  color: #000;
+  color: var(--text-heading);
 }
 .pubBody a {
   display: inline-flex;
   align-items: center;
   height: 30.1px;
   font-weight: 600;
-  font-size: 12.9px;
-  color: var(--gold-600);
+  font-size: var(--fs-small);
+  color: var(--text-label);
   text-decoration: underline;
 }
 
@@ -272,9 +278,6 @@
     flex-direction: column;
     align-items: flex-start;
   }
-  .title {
-    font-size: 28px;
-  }
   .latest {
     flex-direction: column;
     align-items: flex-start;
@@ -285,9 +288,6 @@
     height: auto;
     aspect-ratio: 231 / 302;
   }
-  .latestBody h3 {
-    font-size: 24px;
-  }
   .issue {
     gap: 14px;
     padding: 14px;
@@ -295,8 +295,5 @@
   .issueCover {
     width: 110px;
     height: 61px;
-  }
-  .issue h3 {
-    font-size: 17px;
   }
 }

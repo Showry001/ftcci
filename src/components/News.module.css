@@ -10,21 +10,21 @@
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 42px;
-  line-height: 55.56px;
-  color: var(--ink-800);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .title span {
-  color: var(--gold-600);
+  color: var(--text-accent);
 }
 .outline {
   padding: 10.78px 21.57px;
   border: 1.02px solid var(--navy-900);
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 15.1px;
+  font-size: var(--fs-body);
   line-height: 21.57px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   transition: background 0.15s, color 0.15s;
 }
 .outline:hover {
@@ -73,36 +73,36 @@
   background: var(--navy-900);
   border-radius: var(--radius-xs);
   padding: 2.5px 10px;
-  font-family: var(--font-sf);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 12.49px;
-  line-height: 18.74px;
-  letter-spacing: 1.4px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--white);
 }
 .date {
-  font-family: var(--font-sf);
-  font-size: 13.74px;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
   line-height: 20.61px;
   letter-spacing: 0.08px;
-  color: var(--gray-500);
+  color: var(--text-muted);
 }
 .featuredTitle {
   padding-top: 10px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 19.99px;
-  line-height: 27.48px;
-  color: var(--gray-950);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .excerpt {
   padding-top: 7.5px;
-  font-family: var(--font-sf);
-  font-size: 16.24px;
-  line-height: 26.39px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   letter-spacing: -0.1px;
-  color: var(--gray-600);
+  color: var(--text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -152,19 +152,19 @@
 }
 .tagSm {
   padding: 2px 8px;
-  font-size: 10px;
+  font-size: var(--fs-label);
 }
 .dateSm {
-  font-size: 12.49px;
+  font-size: var(--fs-small);
   line-height: 18.74px;
   letter-spacing: 0.15px;
 }
 .itemTitle {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 22.33px;
-  color: var(--gray-900);
+  color: var(--text-heading);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -172,9 +172,6 @@
 }
 
 @media (max-width: 1199px) {
-  .title {
-    font-size: clamp(30px, 3.4vw, 42px);
-  }
   .grid {
     grid-template-columns: 1.5fr 1fr;
   }
@@ -185,13 +182,9 @@
   .featured {
     min-height: 0;
   }
-  .featuredTitle {
-    font-size: 17px;
-    line-height: 1.4;
-  }
   .excerpt {
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
   }
   .item {
     min-height: 0;
@@ -203,7 +196,21 @@
     height: 72px;
   }
   .itemTitle {
-    font-size: 13px;
+    font-size: var(--fs-small);
     line-height: 1.4;
+  }
+}
+/* Phones: the featured story, then the others below it */
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0;
+  }
+  .head {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
   }
 }

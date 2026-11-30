@@ -46,7 +46,7 @@
   font-size: 14px;
   line-height: 18px;
   white-space: nowrap;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 .nav {
@@ -70,7 +70,7 @@
   font-weight: 600;
   font-size: 14px;
   line-height: 22px;
-  color: var(--gray-875);
+  color: var(--text-body);
   white-space: nowrap;
   transition: color var(--dur-hover) var(--ease-figma), background-color var(--dur-hover) var(--ease-figma);
 }
@@ -78,11 +78,11 @@
 .navItem:hover > a,
 .navItem:has(:focus-visible) > a {
   background: rgba(21, 42, 94, 0.07);
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .navItem > a.navActive {
   background: rgba(240, 184, 77, 0.22);
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .dropdown {
   position: absolute;
@@ -118,7 +118,7 @@
   font-weight: 500;
   font-size: 14px;
   line-height: 22px;
-  color: #595959;
+  color: var(--text-body);
   white-space: nowrap;
   transition: color var(--dur-hover) var(--ease-figma);
 }
@@ -158,7 +158,7 @@
 }
 .btnGold {
   background: var(--gold-500);
-  color: var(--navy-950);
+  color: var(--text-heading);
 }
 .btnNavy {
   background: var(--navy-950);
@@ -168,7 +168,7 @@
 .btnGold:hover,
 .btnNavy:hover {
   background: transparent;
-  color: var(--navy-950);
+  color: var(--text-heading);
   box-shadow: inset 0 0 0 1px var(--navy-950);
 }
 
@@ -230,7 +230,7 @@
     font-size: 14px;
     line-height: 20px;
     text-align: left;
-    color: var(--gray-875);
+    color: var(--text-body);
   }
   .groupPanel {
     display: flex;
@@ -245,10 +245,10 @@
     font-weight: 600;
     font-size: 14px;
     line-height: 20px;
-    color: #656565;
+    color: var(--text-body);
   }
   .groupPanel a:hover {
-    color: var(--navy-900);
+    color: var(--text-heading);
   }
   .drawerCtas {
     display: none;

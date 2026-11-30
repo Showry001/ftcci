@@ -16,9 +16,9 @@
   padding: 4px 12px;
   border: 1px solid var(--yellow-500);
   border-radius: 4px;
-  font-family: var(--font-sf);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 16.5px;
   color: var(--gold-500);
 }
@@ -26,16 +26,16 @@
   max-width: 548px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36px;
-  line-height: 45px;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
   letter-spacing: 0.37px;
-  color: var(--white);
+  color: var(--text-on-dark);
 }
 .heroText p {
   max-width: 561px;
   margin-top: -7px;
-  font-size: 14px;
-  line-height: 28px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #ebebeb;
 }
 .heroImg {
@@ -57,17 +57,17 @@
   align-items: center;
   gap: 4px;
   padding: 12px 24px;
-  font-family: var(--font-sf);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
   line-height: 18px;
-  color: var(--gray-400);
+  color: var(--text-muted);
 }
 .crumbs a:hover {
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .crumbs [aria-current] {
   font-weight: 500;
-  color: #1a3a6b;
+  color: var(--text-heading);
 }
 /* Event pages: a short navy banner with the name (news articles keep the photo banner above). */
 .banner {
@@ -86,15 +86,15 @@
   max-width: 820px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36px;
-  line-height: 45px;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
   letter-spacing: 0.37px;
-  color: var(--white);
+  color: var(--text-on-dark);
 }
 .bannerText p {
   max-width: 720px;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #ebebeb;
 }
 
@@ -142,11 +142,11 @@
   border: 0;
   background: var(--yellow-500);
   border-radius: 10.6px;
-  font-family: var(--font-sf);
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 17px;
   line-height: 24px;
-  color: var(--navy-950);
+  color: var(--text-heading);
   transition: filter 0.15s;
 }
 .register:hover {
@@ -168,11 +168,11 @@
   filter: drop-shadow(0 1.3px 2px rgba(0, 0, 0, 0.1));
 }
 .details h2 {
-  font-family: var(--font-sf);
-  font-weight: 700;
-  font-size: 18.55px;
-  line-height: 26.5px;
-  color: var(--gray-900);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .details dl {
   margin: 21.2px 0 0;
@@ -197,18 +197,18 @@
 .details dt {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--fs-body);
   line-height: 21.9px;
-  color: #1a3a6b;
+  color: var(--text-heading);
 }
 .details dd {
   margin: 2.65px 0 0;
-  font-size: 15px;
-  line-height: 23.85px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #6e6e6e;
 }
 .details dl > div:first-child dd {
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 @media (min-width: 1200px) {
   .details dd {
@@ -222,8 +222,8 @@
   border: 1.5px solid var(--navy-900);
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 15.1px;
-  color: var(--navy-900);
+  font-size: var(--fs-body);
+  color: var(--text-heading);
   transition: background 0.15s;
 }
 .pdf:hover {
@@ -275,13 +275,11 @@
     gap: 12px;
   }
   .bannerText h1 {
-    font-size: 24px;
-    line-height: 32px;
     letter-spacing: 0;
   }
   .bannerText p {
-    font-size: 14px;
-    line-height: 22px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
   }
   .layout {
     margin-top: 24px;
@@ -290,15 +288,13 @@
   }
   .register {
     border-radius: 8px;
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
   .heroText {
     padding: 57px var(--gutter) 70px;
     gap: 16px;
   }
   .heroText h1 {
-    font-size: 24px;
-    line-height: 36px;
     letter-spacing: 0;
   }
   .heroText p {
@@ -317,10 +313,10 @@
     padding: 12px var(--gutter);
     background: #f8f9fa;
     border-bottom: 1px solid var(--slate-200);
-    font-size: 12px;
+    font-size: var(--fs-small);
     line-height: normal;
     white-space: nowrap;
-    color: #4a5565;
+    color: var(--text-body);
   }
   .crumbs [aria-current] {
     overflow: hidden;
@@ -328,10 +324,6 @@
   }
   .details {
     padding: 24px;
-  }
-  .details h2 {
-    font-size: 15.8px;
-    line-height: 22.6px;
   }
   .factIcon {
     width: 26px;
@@ -342,19 +334,19 @@
     height: 15px;
   }
   .details dt {
-    font-size: 13.6px;
+    font-size: var(--fs-small);
     line-height: 18.6px;
   }
   .details dd {
-    font-size: 12.8px;
-    line-height: 20.3px;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
   }
   .details dl > div:first-child dd {
-    font-size: 11.5px;
+    font-size: var(--fs-label);
   }
   .pdf {
     padding: 10px 16px;
-    font-size: 16px;
+    font-size: var(--fs-body);
     line-height: 18.4px;
   }
 }

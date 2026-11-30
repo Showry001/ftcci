@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  color: var(--indigo-900);
+  color: var(--text-heading);
 }
 .copy {
   max-width: 800px;
@@ -18,21 +18,23 @@
   gap: 8px;
 }
 .copy h2 {
-  font-weight: 700;
-  font-size: 28px;
+  font-weight: 500;
+  font-size: var(--fs-section-title);
+  font-family: var(--font-display);
+  line-height: var(--lh-heading);
 }
 .copy p {
-  font-family: var(--font-public);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
 }
 .btn {
   flex-shrink: 0;
   padding: 14px 24px;
   border-radius: var(--radius-md);
   background: var(--indigo-900);
-  font-family: var(--font-public);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--fs-body);
   color: var(--white);
   transition: filter 0.15s;
 }
@@ -56,14 +58,12 @@
   }
   .copy h2 {
     font-weight: 600;
-    font-size: 20px;
-    line-height: normal;
-    color: #001973;
+    color: var(--text-heading);
   }
   .copy p {
     font-family: var(--font-body);
     line-height: 18px;
-    color: #001973;
+    color: var(--text-heading);
   }
   .btn {
     padding: 12px 16px;

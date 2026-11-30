@@ -191,7 +191,6 @@ export const icons = {
 // Icons staff choose in the admin (keys from shared/icons.js), with their drawn sizes.
 const set = (dir, keys, prefix = "icon-") => Object.fromEntries(keys.map((k) => [k, a(`${dir}/${prefix}${k}.svg`)]));
 export const pickIcons = {
-  quickAction: set("mobile", ["user-plus", "calendar", "file-text", "bell"]),
   homeBenefit: set("benefits", ["networking", "policy", "events", "insights", "trade", "awards"]),
   memberBenefit: set("membership", ["users", "file-text", "calendar", "briefcase"]),
   membershipOption: set("membership", ["building", "group", "briefcase-gold", "user-check", "factory"]),

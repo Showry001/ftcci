@@ -22,7 +22,7 @@
   outline: none;
   background: transparent;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--fs-body);
 }
 .search input::placeholder {
   color: var(--slate-500);
@@ -38,9 +38,9 @@
   border-bottom: 1px solid var(--slate-200);
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 32px;
-  line-height: 38px;
-  color: #12225b;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .cards {
   margin-top: 24px;
@@ -72,20 +72,20 @@
 .cardHead strong {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16px;
-  color: #141414;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
 }
 .cardHead img {
   margin-top: 3px;
   flex-shrink: 0;
 }
 .cardText {
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 18px;
-  color: var(--slate-500);
+  color: var(--text-muted);
 }
 .empty {
-  color: var(--slate-600);
+  color: var(--text-body);
 }
 @media (max-width: 1023px) {
   .cards {
@@ -104,8 +104,6 @@
     gap: 32px;
   }
   .group h2 {
-    font-size: 24px;
-    line-height: 30px;
     padding-bottom: 16px;
   }
   .cards {

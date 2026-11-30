@@ -11,22 +11,23 @@
   padding-inline: var(--inset) 38px;
 }
 .eyebrow {
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 22px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--text-on-dark-accent);
+  letter-spacing: var(--tracking-label);
 }
 .title {
   margin-top: 6px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36px;
-  line-height: 50px;
-  color: var(--white);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
 }
 .title span {
-  color: var(--gold-600);
+  color: var(--text-on-dark-accent);
 }
 .arrows {
   align-self: flex-end;
@@ -118,13 +119,13 @@
 }
 .copy h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 30px;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
 }
 .copy p {
-  font-size: 15px;
-  line-height: 25px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 .more {
   align-self: flex-start;
@@ -132,7 +133,7 @@
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 20px;
   color: var(--gold-500);
 }
@@ -227,21 +228,48 @@
   opacity: 1;
 }
 
+/* Tablets and phones: the carousel fills the History section's fixed height (80% of the screen).
+   The cards take the room left after the heading and the year scrubber; the text shows three lines,
+   and Read more opens the rest. */
 @media (max-width: 1199px) {
+  .wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .track {
+    flex: 1;
+    min-height: 0;
+    margin-top: 28px;
+  }
   .slide {
-    min-height: 340px;
+    min-height: 0;
+  }
+  .panel {
+    min-height: 0;
+    overflow: hidden;
+    gap: 12px;
+    padding: 24px 24px 20px;
   }
   .year {
     font-size: 44px;
     line-height: 52px;
   }
+  .copy h3,
+  .copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   .copy h3 {
-    font-size: 22px;
-    line-height: 28px;
+    -webkit-line-clamp: 2;
   }
   .copy p {
-    font-size: 14px;
-    line-height: 24px;
+    -webkit-line-clamp: 3;
+  }
+  .years {
+    margin-top: 28px;
   }
 }
 
@@ -254,14 +282,6 @@
     gap: 16px;
     padding-inline: var(--gutter);
   }
-  .eyebrow {
-    font-weight: 500;
-    font-size: 12px;
-  }
-  .title {
-    font-size: 24px;
-    line-height: 30px;
-  }
   .arrows {
     align-self: auto;
     flex-shrink: 0;
@@ -273,41 +293,32 @@
     height: 40px;
   }
   .track {
-    margin-top: 28px;
+    margin-top: 20px;
     gap: 16px;
   }
+  /* The photo takes whatever height the text leaves */
   .slide {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   .photo {
-    aspect-ratio: 4 / 3;
     border-radius: 12px 12px 0 0;
   }
   .panel {
     justify-content: flex-start;
-    gap: 16px;
-    padding: 24px 20px 28px;
+    gap: 10px;
+    padding: 16px 20px 18px;
     border-radius: 0 0 12px 12px;
   }
   .year {
-    font-size: 40px;
-    line-height: 48px;
+    font-size: 32px;
+    line-height: 38px;
   }
   .copy {
-    gap: 12px;
-  }
-  .copy h3 {
-    font-size: 22px;
-    line-height: 28px;
-  }
-  .copy p {
-    font-size: 14px;
-    line-height: 24px;
+    gap: 8px;
   }
   .years {
-    margin-top: 32px;
+    margin-top: 20px;
     padding-inline: var(--gutter);
   }
   .years li {

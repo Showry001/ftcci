@@ -1,6 +1,7 @@
 import { useState } from "react";
 import InfoDialog from "./InfoDialog.jsx";
 import { CoverImage } from "./Img.jsx";
+import { seniority } from "../lib/format.js";
 import styles from "./Leadership.module.css";
 
 export default function Leadership({ bearers }) {
@@ -19,7 +20,7 @@ export default function Leadership({ bearers }) {
         </div>
         <ul className={styles.cards}>
           {bearers.map((l) => (
-            <li key={l.name} className={styles.card}>
+            <li key={l.name} className={styles.card} style={{ "--rank": seniority(l.role) }}>
               <CoverImage media={l.image} alt={`Portrait of ${l.name}`} className={styles.photo} sizes="180px" />
               <div className={styles.caption}>
                 <div className={styles.captionInner}>

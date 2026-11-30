@@ -5,7 +5,7 @@ import styles from "./SubNav.module.css";
 // Sticky pill navigation under the page hero.
 // Items with href "#id" scroll within the page (with scroll-spy); other hrefs are routes.
 // With `tabs`, "#id" items switch the page's visible section instead (see useTab).
-// With `mobile`, the bar stays visible on phones as wrapping pills (Publications).
+// With `mobile`, the bar wraps its pills on phones instead of scrolling sideways (Publications).
 export default function SubNav({ items, label = "Section navigation", variant = "light", tabs = false, mobile = false }) {
   const anchors = items.filter((i) => i.href.startsWith("#")).map((i) => i.href.slice(1));
   const [spied, setSpied] = useState(anchors[0]);

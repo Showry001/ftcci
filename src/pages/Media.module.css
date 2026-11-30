@@ -9,18 +9,18 @@
 .h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 39.36px;
-  line-height: 1.2;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .sub {
   margin-top: 9px;
   max-width: 536px;
-  font-family: var(--font-geist);
+  font-family: var(--font-body);
   font-weight: 500;
   font-size: 18.64px;
   line-height: 29px;
-  color: rgba(26, 45, 90, 0.5);
+  color: var(--text-muted);
 }
 /* Featured story: full-width photo with tag, date and title below */
 .lead {
@@ -69,10 +69,10 @@
   max-width: 756px;
   margin-top: 15.12px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 28.07px;
-  line-height: 36.5px;
-  color: var(--ink-800);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .meta {
   display: flex;
@@ -83,15 +83,15 @@
   padding: 3.25px 8.66px;
   background: var(--ink-800);
   border-radius: 2.16px;
-  font-weight: 700;
-  font-size: 10.82px;
-  line-height: 16.2px;
-  letter-spacing: 1.08px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--white);
 }
 .meta time {
-  font-size: 12.98px;
+  font-size: var(--fs-small);
   line-height: 17.8px;
   color: #999;
 }
@@ -100,11 +100,11 @@
 }
 .metaSm span {
   padding-inline: 7.57px;
-  font-size: 9.74px;
+  font-size: var(--fs-label);
   line-height: 14.6px;
 }
 .metaSm time {
-  font-size: 11.9px;
+  font-size: var(--fs-label);
   color: #aaa;
 }
 .grid {
@@ -142,14 +142,14 @@
   margin-top: 13px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16.23px;
+  font-size: var(--fs-body);
   line-height: 21.9px;
-  color: var(--ink-800);
+  color: var(--text-heading);
 }
 .cardBody p {
   margin-top: 10.8px;
-  font-size: 14.07px;
-  line-height: 23.2px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #2a6496;
 }
 .pager {
@@ -187,16 +187,16 @@
 .kitTitle {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36px;
-  line-height: 48px;
-  color: var(--navy-950);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .kitSub {
   margin-top: 8px;
   font-weight: 500;
   font-size: 18px;
   line-height: 20px;
-  color: rgba(26, 45, 90, 0.6);
+  color: var(--text-muted);
 }
 .kitGrid {
   margin-top: 52px;
@@ -221,15 +221,16 @@
 }
 .tile h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  color: var(--navy-950);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .tile p {
-  font-family: var(--font-geist);
-  font-size: 13px;
-  line-height: 20px;
-  color: rgba(26, 45, 90, 0.5);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-muted);
 }
 .dl {
   width: 203px;
@@ -240,10 +241,10 @@
   padding: 10px 16px;
   border: 1px solid var(--navy-900);
   border-radius: 6px;
-  font-family: var(--font-geist);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 13px;
-  color: var(--navy-900);
+  font-size: var(--fs-small);
+  color: var(--text-heading);
   transition: background 0.15s;
 }
 .dl:hover {
@@ -251,13 +252,6 @@
 }
 
 @media (max-width: 1199px) {
-  .h2 {
-    font-size: clamp(28px, 3.2vw, 38px);
-  }
-  .leadBody h3 {
-    font-size: 22px;
-    line-height: 1.35;
-  }
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -275,12 +269,8 @@
     padding: 40px 0 84px;
   }
   .sub {
-    font-size: 16px;
-    line-height: 28px;
-  }
-  .h2 {
-    font-size: 24px;
-    line-height: 30px;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
   }
   .lead {
     margin-top: 20px;
@@ -297,9 +287,7 @@
   }
   .leadBody h3 {
     margin-top: 8px;
-    font-size: 13.2px;
-    line-height: 15.1px;
-    color: var(--gray-950);
+    color: var(--text-body);
   }
   .grid {
     margin-top: 12px;
@@ -326,12 +314,9 @@
   }
   .cardBody h3 {
     margin-top: 8px;
-    font-size: 12.3px;
+    font-size: var(--fs-small);
     line-height: 17px;
-    color: var(--gray-900);
-  }
-  .cardBody p {
-    display: none;
+    color: var(--text-body);
   }
   /* Mobile press kit: white band, Inter type, full-width download buttons */
   .kit {
@@ -340,16 +325,14 @@
   }
   .kitTitle {
     font-family: var(--font-body);
-    font-size: 24px;
-    line-height: 30px;
-    color: #001973;
+    color: var(--text-heading);
   }
   .kitSub {
     margin-top: 10px;
     font-weight: 400;
-    font-size: 14px;
+    font-size: var(--fs-body);
     line-height: 20px;
-    color: #656565;
+    color: var(--text-body);
   }
   .kitGrid {
     margin-top: 20px;
@@ -362,17 +345,17 @@
   }
   .tile h3 {
     font-family: var(--font-body);
-    color: var(--ink-800);
+    color: var(--text-heading);
   }
   .tile p {
     font-family: var(--font-body);
-    font-size: 12px;
-    line-height: 18px;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
     color: #858585;
   }
   .dl {
     align-self: stretch;
     width: auto;
-    font-family: var(--font-nav);
+    font-family: var(--font-body);
   }
 }

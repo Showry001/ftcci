@@ -19,12 +19,12 @@
   align-self: start;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 40.76px;
-  line-height: 38.82px;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .title span {
-  color: var(--gold-600);
+  color: var(--text-accent);
 }
 .outline {
   grid-area: see;
@@ -36,9 +36,9 @@
   border: 1.02px solid var(--navy-900);
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 15.1px;
+  font-size: var(--fs-body);
   line-height: 21.57px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   transition: background 0.15s, color 0.15s;
 }
 .outline:hover {
@@ -98,10 +98,10 @@
 }
 .name {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 28px;
-  color: var(--white);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -123,7 +123,7 @@
   display: flex;
   align-items: center;
   gap: 8.63px;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 20px;
   color: #d1d5dc;
 }
@@ -143,9 +143,9 @@
   border-radius: var(--radius-pill);
   background: var(--gold-500);
   font-weight: 600;
-  font-size: 15.1px;
+  font-size: var(--fs-body);
   line-height: 21.57px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   white-space: nowrap;
   transition: filter var(--dur-hover) var(--ease-out);
 }
@@ -248,20 +248,20 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 2.17px;
-  font-family: var(--font-nunito);
+  font-family: var(--font-body);
   text-align: right;
 }
 .when strong {
   font-weight: 700;
-  font-size: 15.22px;
+  font-size: var(--fs-body);
   line-height: 21.74px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   white-space: nowrap;
 }
 .when span {
-  font-size: 13.04px;
+  font-size: var(--fs-small);
   line-height: 17.39px;
-  color: var(--gray-400);
+  color: var(--text-muted);
 }
 .thumb {
   width: 60.86px;
@@ -274,24 +274,24 @@
 .what {
   flex: 1;
   min-width: 0;
-  font-family: var(--font-nunito);
+  font-family: var(--font-body);
 }
 .what h3 {
   max-height: 41.84px;
   overflow: hidden;
   font-weight: 700;
-  font-size: 15.22px;
+  font-size: var(--fs-body);
   line-height: 20.92px;
-  color: var(--gray-900);
+  color: var(--text-heading);
 }
 .what p {
   display: flex;
   align-items: center;
   gap: 4.35px;
   padding-top: 4.35px;
-  font-size: 13.04px;
-  line-height: 17.39px;
-  color: var(--gray-400);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-muted);
 }
 .what p img {
   width: 13.04px;
@@ -303,17 +303,17 @@
   padding: 6.52px 17.39px;
   border: 1px solid var(--gold-500);
   border-radius: var(--radius-pill);
-  font-family: var(--font-nunito);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 13.04px;
+  font-size: var(--fs-small);
   line-height: 17.39px;
-  color: var(--gold-600);
+  color: var(--text-label);
   white-space: nowrap;
   transition: background var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
 }
 .join:hover {
   background: var(--gold-500);
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 /* Tablet: carousel and list stack at full width */
@@ -325,9 +325,6 @@
       "flyers flyers"
       "schedule schedule";
     row-gap: 24px;
-  }
-  .title {
-    font-size: clamp(30px, 3.3vw, 40.76px);
   }
   .carousel {
     height: 560px;
@@ -355,14 +352,12 @@
   }
   .title {
     font-family: var(--font-body);
-    font-size: 32px;
-    line-height: 38px;
   }
   .outline {
     justify-self: center;
     padding: 10px 16px;
-    font-family: var(--font-nunito);
-    font-size: 14px;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
     line-height: 20px;
   }
   /* The flyer gets a tall frame; the navy bar sits under it. */
@@ -386,7 +381,6 @@
   .name {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 20px;
   }
   .overlayRow {
     flex-direction: column;
@@ -400,7 +394,7 @@
   .meta {
     align-items: flex-start;
     gap: 8px;
-    font-size: 14px;
+    font-size: var(--fs-body);
     line-height: 20px;
   }
   .meta img {
@@ -445,13 +439,13 @@
     text-align: left;
   }
   .when strong {
-    font-size: 14px;
+    font-size: var(--fs-body);
     line-height: 20px;
     white-space: normal;
   }
   .when span {
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: var(--fs-small);
     line-height: 16px;
   }
   .thumb {
@@ -461,15 +455,15 @@
   }
   .what h3 {
     max-height: none;
-    font-size: 15px;
+    font-size: var(--fs-body);
     line-height: 20px;
   }
   .what p {
     gap: 4px;
     padding-top: 4px;
     font-family: var(--font-body);
-    font-size: 12px;
-    line-height: 16px;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
   }
   .what p img {
     width: 12px;
@@ -479,7 +473,7 @@
     grid-column: 1 / -1;
     justify-self: start;
     padding: 8px 14px;
-    font-size: 12px;
+    font-size: var(--fs-small);
     line-height: 16px;
   }
 }

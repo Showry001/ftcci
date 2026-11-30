@@ -36,29 +36,30 @@
 }
 .eyebrow {
   font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 16px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   text-transform: uppercase;
-  color: var(--gold-500);
+  color: var(--text-on-dark-accent);
+  letter-spacing: var(--tracking-label);
 }
 .title {
   margin-top: 22px;
   max-width: 548.5px;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 45px;
-  color: var(--white);
+  font-weight: 500;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
 }
 .title span {
-  color: var(--gold-500);
+  color: var(--text-on-dark-accent);
 }
 .body {
   margin-top: 25px;
   max-width: 448px;
-  font-size: 14px;
-  line-height: 22.75px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--white);
 }
 .cards {
@@ -79,20 +80,21 @@
 }
 .card h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 16px;
+  font-weight: 600;
+  font-size: var(--fs-item-title);
   line-height: 16.15px;
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--text-label);
+  letter-spacing: var(--tracking-label);
 }
 /* Up to four lines; the rest fades out until "Read more" opens it. */
 .statement {
   margin-top: 8px;
   max-height: 80px;
   overflow: hidden;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 20px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   transition: max-height 0.35s ease;
 }
 .clipped {
@@ -104,14 +106,14 @@
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 16px;
-  color: var(--gold-600);
+  color: var(--text-label);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .more:hover {
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .photo {
   grid-area: photo;
@@ -136,24 +138,24 @@
 }
 .quoteLabel {
   display: block;
-  font-weight: 700;
-  font-size: 10px;
-  line-height: 15px;
-  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 .quote blockquote {
   margin: 8px 0 6px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 19.25px;
-  color: var(--ink-900);
+  color: var(--text-heading);
 }
 .quote figcaption {
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 16px;
-  color: var(--gray-400);
+  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -176,10 +178,6 @@
   .quote {
     margin-left: 16px;
   }
-  .title {
-    font-size: clamp(26px, 3vw, 36px);
-    line-height: 1.25;
-  }
   .cards {
     grid-template-columns: 1fr 1fr;
   }
@@ -198,11 +196,21 @@
   .photo {
     margin: 8px 0 -80px;
   }
+  /* Evenly inset over the photo's foot */
+  .quote {
+    margin-inline: 16px;
+  }
   .title,
   .body {
     max-width: 640px;
   }
   .cards {
     max-width: none;
+  }
+}
+/* Narrow phones: Vision and Mission one above the other */
+@media (max-width: 479px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

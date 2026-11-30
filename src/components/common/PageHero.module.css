@@ -38,6 +38,11 @@
 }
 .title {
   animation-delay: 0.22s;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-title);
+  color: var(--text-on-dark);
 }
 @keyframes hero-rise {
   from {
@@ -52,31 +57,12 @@
 }
 .crumb {
   font-weight: 500;
-  font-size: 16px;
-  line-height: 16px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-small);
   text-transform: capitalize;
-}
-.title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 44px;
-  line-height: 48px;
-}
-@media (max-width: 1199px) {
-  .title {
-    font-size: clamp(32px, 4.4vw, 44px);
-    line-height: 1.1;
-  }
 }
 @media (max-width: 767px) {
   .crumb {
-    font-size: 13px;
-  }
-}
-
-/* Mobile frames have no banner/tab bar; section navigation lives in the menu accordion. */
-@media (max-width: 767px) {
-  .hero {
-    display: none;
+    font-size: var(--fs-small);
   }
 }

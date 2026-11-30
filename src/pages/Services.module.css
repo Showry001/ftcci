@@ -17,16 +17,14 @@
 .h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 38px;
-  color: #133063;
-}
-.h2Sm {
-  font-size: 32px;
+  font-size: var(--fs-section-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .lead {
-  font-size: 14.57px;
-  line-height: 1.6;
-  color: #606877;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 
 /* Checklists */
@@ -103,10 +101,12 @@
   background: #fffaed;
   border-bottom: 0.97px solid #dce1e8;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--text-heading);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .pricing table,
 .venueTable table {
@@ -117,16 +117,18 @@
   padding: 11.66px 23.3px;
   border-bottom: 0.97px solid #dce1e8;
   text-align: left;
-  font-weight: 700;
-  font-size: 10.69px;
+  font-weight: 600;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: #606877;
+  color: var(--text-muted);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .pricing td {
   padding: 15.5px 23.3px;
-  font-family: var(--font-nav);
-  font-size: 13.6px;
-  color: #333843;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--text-body);
 }
 .pricing th:first-child,
 .pricing td:first-child {
@@ -151,9 +153,10 @@
 }
 .contactCard h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 24px;
-  color: #133063;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .contactCard dl {
   margin: 0;
@@ -162,16 +165,18 @@
   gap: 19.4px;
 }
 .contactCard dt {
-  font-weight: 700;
-  font-size: 10.69px;
+  font-weight: 600;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: #606877;
+  color: var(--text-muted);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .contactCard dd {
   margin: 3.9px 0 0;
-  font-size: 12.63px;
-  line-height: 1.4;
-  color: #333843;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-body);
 }
 .contactCard dd a:hover {
   text-decoration: underline;
@@ -183,10 +188,12 @@
 }
 .filesLabel {
   margin-bottom: -7.8px;
-  font-weight: 700;
-  font-size: 10.69px;
+  font-weight: 600;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: #606877;
+  color: var(--text-muted);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .files {
   display: flex;
@@ -207,8 +214,8 @@
 .files a {
   position: relative; /* keeps the screen-reader file type inside the clipped link */
   font-weight: 500;
-  font-size: 12.63px;
-  color: #133063;
+  font-size: var(--fs-small);
+  color: var(--text-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -224,7 +231,7 @@
   background: #133063;
   border-radius: 5.83px;
   font-weight: 700;
-  font-size: 13.6px;
+  font-size: var(--fs-small);
   color: var(--white);
   transition: filter 0.15s;
 }
@@ -245,9 +252,9 @@
   gap: 24px;
 }
 .split .lead {
-  font-size: 14px;
-  line-height: 1.5;
-  color: #4b5563;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .splitImg {
   flex: 1;
@@ -275,9 +282,9 @@
   border-radius: var(--radius-lg);
 }
 .docCards p {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--navy-900);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-heading);
 }
 
 /* Expert committee */
@@ -288,9 +295,9 @@
   display: flex;
   flex-direction: column;
   gap: 16.6px;
-  font-size: 16px;
+  font-size: var(--fs-body);
   line-height: 1.4;
-  color: #333843;
+  color: var(--text-body);
 }
 /* Each committee is a card: a navy number badge, a gold accent on the left, and a lift on hover. */
 .committees {
@@ -313,9 +320,9 @@
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
   font-weight: 600;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--navy-900);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-heading);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .committees li::before {
@@ -342,7 +349,7 @@
   border-radius: 50%;
   background: var(--navy-900);
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;
   color: var(--gold-500);
 }
@@ -398,9 +405,9 @@
   display: flex;
   align-items: center;
   gap: 12.4px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #22252a;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .dots li::before {
   content: "";
@@ -419,26 +426,28 @@
 .venueTitle {
   padding: 14.5px 16.5px;
   background: #f4f1ea;
-  font-weight: 700;
-  font-size: 12.4px;
+  font-weight: 600;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: #5f646d;
+  color: var(--text-body);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .venueTable th,
 .venueTable td {
   padding: 14.5px 16.5px;
   border-bottom: 1.03px solid #dce1e6;
   text-align: left;
-  font-size: 13.43px;
+  font-size: var(--fs-small);
 }
 .venueTable th {
   font-weight: 700;
   text-transform: uppercase;
-  color: #5f646d;
+  color: var(--text-body);
 }
 .venueTable td {
   font-weight: 500;
-  color: #22252a;
+  color: var(--text-heading);
 }
 .venueTable tr:last-child td {
   border-bottom: 0;
@@ -449,9 +458,9 @@
 .venueTable td small {
   display: block;
   margin-top: 2px;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   font-weight: 400;
-  color: #5f646d;
+  color: var(--text-body);
 }
 .venueTable th:not(:first-child),
 .venueTable td:not(:first-child) {
@@ -474,9 +483,9 @@
   padding: 12px 16.5px;
   background: #fbfaf7;
   border-top: 1.03px solid #dce1e6;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 18px;
-  color: #5f646d;
+  color: var(--text-body);
 }
 .venueNotes li::before {
   content: "• ";
@@ -511,20 +520,20 @@
   gap: 25px;
 }
 .hallCard dt {
-  font-weight: 800;
-  font-size: 11.37px;
-  color: #5f646d;
+  font-weight: 700;
+  font-size: var(--fs-label);
+  color: var(--text-body);
 }
 .hallCard .filesLabel {
-  font-weight: 800;
-  font-size: 11.37px;
-  color: #5f646d;
+  font-weight: 700;
+  font-size: var(--fs-label);
+  color: var(--text-body);
 }
 .hallCard dd {
   margin-top: 6.2px;
   font-weight: 600;
-  font-size: 14.47px;
-  color: #22252a;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
 }
 .ddAccent {
   color: #0f2c52 !important;
@@ -538,17 +547,18 @@
   height: 46.9px;
   align-items: center;
   background: #0f2c52;
-  font-size: 14.47px;
+  font-size: var(--fs-body);
   border-radius: 6.2px;
 }
 
 /* Downloads */
 .attachEyebrow {
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 1.5px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--text-label);
+  line-height: var(--lh-small);
 }
 .attachments {
   margin-top: 48px;
@@ -567,9 +577,9 @@
   border-radius: var(--radius-md);
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.04));
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 1.4;
-  color: #1d263b;
+  color: var(--text-heading);
   transition: filter 0.15s;
 }
 .attachments a:hover {
@@ -583,8 +593,8 @@
   place-items: center;
   background: var(--navy-900);
   border-radius: 4px;
-  font-weight: 800;
-  font-size: 10px;
+  font-weight: 700;
+  font-size: var(--fs-label);
   color: var(--white);
 }
 
@@ -608,9 +618,6 @@
   }
   .committees {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .h2 {
-    font-size: clamp(28px, 3.2vw, 38px);
   }
 }
 @media (max-width: 1023px) {
@@ -640,17 +647,13 @@
     scroll-margin-top: calc(var(--header-h) + 56px);
   }
   .h2,
-  .h2Sm {
-    font-size: 24px;
-    line-height: 32px;
-  }
   .coMain .lead {
-    font-size: 14px;
-    line-height: 22px;
-    color: #5f646d;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--text-body);
   }
   .coMain .checklist li {
-    font-family: var(--font-nav);
+    font-family: var(--font-body);
     line-height: 20px;
     color: #22252a;
   }
@@ -674,22 +677,21 @@
   }
   .contactCard h3 {
     font-family: var(--font-body);
-    font-size: 20px;
   }
   .contactCard dt,
   .filesLabel {
-    font-size: 10px;
-    color: #5f646d;
+    font-size: var(--fs-label);
+    color: var(--text-body);
   }
   .contactCard dd {
-    font-size: 13px;
-    line-height: 18px;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
   }
   .files a {
-    font-size: 12px;
+    font-size: var(--fs-small);
   }
   .enquire {
-    font-size: 13px;
+    font-size: var(--fs-small);
   }
   .docCards,
   .committees,
@@ -705,12 +707,12 @@
   .venueTable th,
   .venueTable td {
     padding: 12px;
-    font-size: 12.5px;
+    font-size: var(--fs-small);
   }
   .venueTable th:not(:first-child),
   .venueTable td:not(:first-child) {
     padding-inline: 5px;
-    font-size: 12px;
+    font-size: var(--fs-small);
   }
   .banner {
     aspect-ratio: 16 / 7;

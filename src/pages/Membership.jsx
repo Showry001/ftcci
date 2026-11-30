@@ -55,7 +55,7 @@ export default function Membership() {
 
       <section id="benefits" className={styles.benefits} data-edit="membership.benefits">
         <div className={styles.benefitsInner}>
-          <SectionTitle eyebrow="Membership Benefits" title="Everything you need to move business forward." className={styles.titleBenefits} />
+          <SectionTitle eyebrow="Membership Benefits" title="Everything you need to move business forward." />
           <div className={styles.benefitsRow}>
             <Img media={page.benefitsPhoto} sizes="(min-width: 1200px) 600px, 100vw" />
             <ul className={styles.benefitList}>
@@ -78,7 +78,7 @@ export default function Membership() {
       <section id="options" className={styles.options} data-edit="membership.options">
         <div className="container">
           <div className={styles.optionsHead}>
-            <SectionTitle eyebrow="Membership Options" title="A Membership that fits your business." className={styles.titleOptions} />
+            <SectionTitle eyebrow="Membership Options" title="A Membership that fits your business." />
             <p>
               Whether you're an established enterprise, growing company or emerging entrepreneur, FTCCI offers membership
               opportunities designed around your business journey.

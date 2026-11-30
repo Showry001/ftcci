@@ -12,9 +12,9 @@
 .h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36px;
-  line-height: 1.33;
-  color: #0c1931;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .h2 span {
   color: #dc9e24;
@@ -24,11 +24,12 @@
 }
 .eyebrow {
   margin-bottom: 16px;
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 17px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   text-transform: uppercase;
-  color: #a97700;
+  color: var(--text-label);
+  letter-spacing: var(--tracking-label);
 }
 
 /* Hero */
@@ -49,9 +50,9 @@
 .heroCopy h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 44px;
-  line-height: 48px;
-  color: var(--navy-950);
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-title);
+  color: var(--text-heading);
 }
 .heroCopy h1 span {
   color: #dc9e24;
@@ -61,13 +62,13 @@
   font-family: var(--font-display);
   font-size: 20px;
   line-height: 27.5px;
-  color: var(--navy-950);
+  color: var(--text-heading);
 }
 .heroText {
   margin-top: 15px;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 20.4px;
-  color: var(--navy-950);
+  color: var(--text-heading);
 }
 .heroCtas {
   margin-top: 27px;
@@ -84,7 +85,7 @@
   min-height: 38px;
   padding: 0 18px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 15px;
   white-space: nowrap;
   transition: background-color 0.15s, filter 0.15s;
@@ -99,19 +100,19 @@
 .lineBtn {
   background: rgba(255, 255, 255, 0.06);
   border: 0.8px solid #c3c3c3;
-  color: var(--navy-950);
+  color: var(--text-heading);
 }
 .lineBtn:hover {
   background: var(--white);
 }
 .logins {
   margin-top: 16px;
-  font-size: 13px;
-  color: #677083;
+  font-size: var(--fs-small);
+  color: var(--text-body);
 }
 .logins a {
   font-weight: 600;
-  color: var(--navy-950);
+  color: var(--text-heading);
   text-decoration: underline;
 }
 .heroCard {
@@ -143,14 +144,14 @@
 }
 .features h2 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 1.2;
-  color: #101e32;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .features p {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: var(--fs-small);
   color: #888e95;
 }
 
@@ -177,10 +178,12 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 10px;
+  font-weight: 600;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: #b7c0cf;
+  color: var(--text-on-dark-accent);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .advEyebrow::before {
   content: "";
@@ -192,9 +195,9 @@
   margin-top: 22px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 34px;
-  line-height: 39.3px;
-  color: var(--white);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
 }
 .advCopy h2 span {
   color: var(--gold-hero-text);
@@ -202,8 +205,8 @@
 .advCopy p {
   margin-top: 20px;
   max-width: 430px;
-  font-size: 14px;
-  line-height: 19.8px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #e4e4e4;
 }
 /* Numbered lists keep the browser's 40px indent unless reset (the global reset covers only ul). */
@@ -236,19 +239,20 @@
   background: #173457;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: #f3ad10;
 }
 .advList h3 {
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 21px;
-  color: var(--white);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
+  font-family: var(--font-display);
 }
 .advList p {
   margin-top: 8px;
-  font-size: 15px;
-  line-height: 17px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #c3c3c3;
 }
 
@@ -262,15 +266,11 @@
   justify-content: space-between;
   gap: 32px;
 }
-.benefitsHead .h2 {
-  font-size: 41px;
-  line-height: 47.8px;
-}
 .benefitsHead > p {
   max-width: 331px;
-  font-size: 16px;
-  line-height: 22.5px;
-  color: #677083;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .benefitGrid {
   margin-top: 46px;
@@ -302,21 +302,21 @@
   border: 0.96px solid #f0d88c;
 }
 .benefitNo {
-  font-size: 9.6px;
+  font-size: var(--fs-label);
   color: #c7c9ce;
 }
 .benefitGrid h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 28px;
-  color: #0c1931;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .benefitGrid p {
   margin-top: 13px;
-  font-size: 14px;
-  line-height: 24px;
-  color: #677083;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .benefitLink {
   margin-top: auto;
@@ -328,8 +328,8 @@
   border-top: 0.96px solid #e8ebef;
   background: none;
   font-weight: 600;
-  font-size: 16px;
-  color: var(--navy-900);
+  font-size: var(--fs-body);
+  color: var(--text-heading);
   text-align: left;
 }
 .benefitLink:hover {
@@ -381,15 +381,16 @@
 .stepRow h3 {
   margin-top: 20px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 20px;
-  color: #101e32;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .stepRow p {
   margin-top: 10px;
   max-width: 330px;
-  font-size: 14px;
-  line-height: 24px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: #666;
 }
 .reminder {
@@ -397,10 +398,10 @@
   max-width: 1120px;
   padding-top: 24px;
   border-top: 0.8px solid #ddd7cd;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 22px;
   text-align: center;
-  color: #677083;
+  color: var(--text-body);
 }
 
 /* Eligibility */
@@ -416,9 +417,9 @@
 }
 .communityCopy > p:not(.eyebrow) {
   margin-top: 24px;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 23px;
-  color: #677083;
+  color: var(--text-body);
 }
 .outlineBtn {
   margin-top: 32px;
@@ -426,8 +427,8 @@
   padding: 0 21.7px;
   gap: 18px;
   border: 0.96px solid #bd9c3b;
-  font-size: 16px;
-  color: #0c1931;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
 }
 .outlineBtn:hover {
   background: var(--white);
@@ -463,16 +464,16 @@
 }
 .eligibleList h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 27px;
-  color: #0c1931;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .eligibleList p {
   margin-top: 4.8px;
-  font-size: 12px;
-  line-height: 16.25px;
-  color: #677083;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-body);
 }
 .check {
   font-size: 19px;
@@ -486,13 +487,11 @@
 .eyebrowSm {
   margin-bottom: 12px;
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #a97700;
-}
-.partners .h2 {
-  font-size: 34px;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-label);
+  line-height: var(--lh-small);
 }
 .partnerBar {
   margin-top: 38px;
@@ -514,8 +513,8 @@
   border-radius: 6px;
   background: var(--white);
   font-weight: 500;
-  font-size: 16px;
-  color: #0c1931;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 .filters button:hover {
@@ -545,7 +544,7 @@
   border: 0;
   outline: none;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-body);
   background: transparent;
 }
 .search:focus-within {
@@ -554,7 +553,7 @@
 .empty {
   padding: 48px 0;
   text-align: center;
-  color: #677083;
+  color: var(--text-body);
 }
 .partnerGrid {
   margin-top: 32px;
@@ -581,25 +580,27 @@
 }
 .category {
   margin-top: 14px;
-  font-size: 10px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: #f58a00;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-label);
+  font-weight: 600;
+  line-height: var(--lh-small);
 }
 .partner h3 {
   margin-top: 10px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 17px;
-  line-height: 1.2;
-  color: #09204b;
+  font-weight: 600;
+  font-size: var(--fs-item-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .location {
   margin-top: 10px;
   display: flex;
   align-items: flex-start;
   gap: 6.5px;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 1.35;
   color: #68738a;
 }
@@ -613,8 +614,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: #09204b;
+  font-size: var(--fs-small);
+  color: var(--text-heading);
 }
 .privileges:hover {
   text-decoration: underline;
@@ -627,8 +628,8 @@
   border-radius: 6px;
   background: var(--white);
   font-weight: 500;
-  font-size: 15px;
-  color: #09204b;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
 }
 .viewMore:hover {
   border-color: var(--navy-900);
@@ -643,10 +644,10 @@
 }
 .cta h2 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 40px;
-  line-height: 1.4;
-  color: var(--white);
+  font-weight: 500;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
 }
 .cta p {
   margin-top: 9px;
@@ -671,12 +672,12 @@
   padding: 0 40px;
   border-radius: 7px;
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--fs-body);
   transition: filter 0.15s, background-color 0.15s;
 }
 .ctaGold {
   background: var(--gold-400);
-  color: #000;
+  color: var(--text-body);
 }
 .ctaGold span {
   font-size: 28px;
@@ -701,10 +702,10 @@
 .faqTitle {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36px;
-  line-height: 37px;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
   letter-spacing: -1.44px;
-  color: #071c3b;
+  color: var(--text-heading);
 }
 .faqTitle span {
   color: #f3ad10;
@@ -728,11 +729,11 @@
   gap: 16px;
   min-height: 57px;
   padding: 8px 22px 8px 20px;
-  font-family: var(--font-public);
+  font-family: var(--font-body);
   font-weight: 500;
-  font-size: 15.5px;
-  line-height: 22px;
-  color: #000;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-heading);
   cursor: pointer;
   list-style: none;
 }
@@ -753,19 +754,19 @@
 }
 .faq p {
   padding: 0 20px 18px;
-  font-size: 14px;
-  line-height: 22px;
-  color: #475569;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .help {
   margin-top: 40px;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 22px;
-  color: #677083;
+  color: var(--text-body);
 }
 .help a {
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 /* Tablet */
@@ -779,9 +780,6 @@
   .features li {
     padding: 0 16px;
     gap: 14px;
-  }
-  .features h2 {
-    font-size: 17px;
   }
   .advPanel {
     padding: 48px;
@@ -847,16 +845,8 @@
   .h2,
   .benefitsHead .h2,
   .partners .h2,
-  .faqTitle {
-    font-size: 26px;
-    line-height: 32px;
-  }
   .hero {
     padding: 40px 0 32px;
-  }
-  .heroCopy h1 {
-    font-size: 34px;
-    line-height: 38px;
   }
   .heroSub {
     font-size: 18px;
@@ -870,13 +860,9 @@
   .advPanel {
     padding: 32px 20px;
   }
-  .advCopy h2 {
-    font-size: 28px;
-    line-height: 33px;
-  }
   .advList p {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
   }
   .benefitsHead {
     flex-direction: column;
@@ -909,15 +895,12 @@
   .eligibleList li {
     padding: 14px 16px;
   }
-  .eligibleList h3 {
-    font-size: 17px;
-  }
   .partners {
     padding: 56px 0 48px;
   }
   .filters button {
     padding: 5px 9px;
-    font-size: 14px;
+    font-size: var(--fs-body);
   }
   .search {
     width: 100%;
@@ -928,12 +911,9 @@
   .cta {
     padding: 56px 0;
   }
-  .cta h2 {
-    font-size: 26px;
-  }
   .cta p {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
   }
   .ctaBtns {
     margin-top: 32px;
@@ -953,7 +933,7 @@
     gap: 12px;
   }
   .faq summary {
-    font-size: 14.5px;
+    font-size: var(--fs-body);
     padding: 8px 16px;
   }
 }

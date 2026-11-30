@@ -5,42 +5,6 @@
   overflow: hidden;
 }
 
-/* Heading line heights per section (Figma desktop / mobile frames) */
-.titleVision {
-  --eyebrow-lh: 26px;
-  --title-lh: 40px;
-  --eyebrow-size-m: 14px;
-  --eyebrow-lh-m: 26px;
-  --title-lh-m: 40px;
-}
-.titleObjectives {
-  --eyebrow-lh: 25px;
-  --title-lh: 56px;
-  --eyebrow-weight-m: 700;
-}
-.titleBearers {
-  --eyebrow-lh: 28px;
-  --title-lh: 42px;
-  --eyebrow-size-m: 14px;
-  --eyebrow-lh-m: 28px;
-  --title-lh-m: 42px;
-}
-.titleCommittee {
-  --eyebrow-lh: 28px;
-  --title-lh: 46px;
-  --eyebrow-lh-m: 16px;
-  --eyebrow-weight-m: 600;
-  --title-lh-m: 46px;
-  --accent: #d79a26;
-}
-.titleSecretariat {
-  --title-lh: 42px;
-}
-.titlePresidents {
-  --title-lh: 52px;
-  --title-lh-m: 52px;
-}
-
 /* ---------- Vision & mission ---------- */
 .vision {
   background: var(--white);
@@ -73,12 +37,12 @@
   background: #d4a20b;
 }
 .visionCard h3 {
-  font-family: var(--font-lato);
-  font-weight: 900;
-  font-size: 32px;
-  line-height: 42.49px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
   letter-spacing: -1.42px;
-  color: var(--white);
+  color: var(--text-on-dark);
 }
 .ornament {
   height: 62.72px;
@@ -104,7 +68,7 @@
   border-top: 0.81px solid rgba(255, 255, 255, 0.25);
 }
 .visionCard p {
-  font-family: var(--font-lato);
+  font-family: var(--font-body);
   font-size: 20px;
   line-height: 36.72px;
   color: rgba(255, 255, 255, 0.9);
@@ -138,15 +102,15 @@
 .objectiveGrid h3 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16px;
-  color: var(--indigo-900);
+  font-size: var(--fs-body);
+  color: var(--text-heading);
 }
 .objectiveGrid p {
   margin-top: 11px;
-  font-family: var(--font-public);
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--slate-600);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 
 /* ---------- Office bearers ---------- */
@@ -196,15 +160,15 @@
 }
 .bearerCaption h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 21.46px;
-  line-height: 15.2px;
-  color: var(--white);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
 }
 .bearerCaption p {
   margin-top: 8.34px;
-  font-size: 11.62px;
-  line-height: 21.23px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   color: var(--white);
 }
 .bearerProfile {
@@ -213,7 +177,7 @@
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 18px;
   color: var(--gold-500);
 }
@@ -272,16 +236,16 @@
   background: transparent;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--fs-body);
   letter-spacing: 0.5px;
-  color: var(--slate-500);
+  color: var(--text-muted);
 }
 .panelTabActive {
   padding-inline: 20px;
   background: var(--gray-100);
   border-color: #c9a84c;
   font-weight: 700;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .memberGrid {
   margin: 36px 20px 0;
@@ -300,16 +264,17 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 .member h3 {
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 26px;
-  color: var(--navy-900);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
+  font-family: var(--font-display);
 }
 .member p {
-  font-family: var(--font-public);
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--slate-700);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .member span {
   margin-top: 12px;
@@ -318,10 +283,10 @@
   background: var(--slate-100);
   border: 1px solid var(--slate-200);
   border-radius: 6px;
-  font-family: var(--font-public);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 12px;
-  color: var(--navy-900);
+  font-size: var(--fs-small);
+  color: var(--text-heading);
 }
 /* ---------- Secretariat ---------- */
 .secretariat {
@@ -331,10 +296,10 @@
 .secretariatIntro {
   margin-top: 15px;
   max-width: 910px;
-  font-family: var(--font-public);
-  font-size: 16px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
   line-height: 24px;
-  color: var(--slate-600);
+  color: var(--text-body);
 }
 .staffGrid {
   margin-top: 37px;
@@ -371,15 +336,15 @@
 }
 .staffHead h3 {
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--fs-body);
   line-height: 22px;
 }
 .staffHead p {
   margin-top: 4px;
   font-weight: 600;
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0.8px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 /* Style A: navy band, white name, gold role. */
@@ -399,10 +364,10 @@
   box-shadow: inset 4px 0 0 var(--gold-500);
 }
 .staffB .staffHead h3 {
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .staffB .staffHead p {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 .staffBadge {
   flex: none;
@@ -413,7 +378,7 @@
   border-radius: 50%;
   background: var(--navy-900);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--fs-body);
   letter-spacing: 0.5px;
   color: var(--gold-500);
 }
@@ -428,9 +393,9 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 18px;
-  color: var(--slate-600);
+  color: var(--text-body);
 }
 .staffSubjects li {
   position: relative;
@@ -454,17 +419,17 @@
   gap: 4px;
   padding-top: 12px;
   border-top: 1px solid var(--slate-200);
-  font-size: 12.5px;
+  font-size: var(--fs-small);
   line-height: 18px;
-  color: var(--slate-600);
+  color: var(--text-body);
   overflow-wrap: anywhere;
 }
 .staffContact a {
   font-weight: 500;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .staffContact a:hover {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 .staffMore {
   display: flex;
@@ -479,14 +444,14 @@
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 18px;
-  color: var(--gold-600);
+  color: var(--text-label);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .staffToggle:hover {
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 @media (prefers-reduced-motion: reduce) {
   .staff {
@@ -524,19 +489,21 @@
 .president h3 {
   grid-area: name;
   font-weight: 600;
-  font-size: 20px;
+  font-size: var(--fs-card-title);
+  font-family: var(--font-display);
+  line-height: var(--lh-heading);
 }
 .president p {
   grid-area: company;
   margin-top: 9px;
-  font-size: 14px;
+  font-size: var(--fs-body);
 }
 .president span {
   grid-area: term;
   flex-shrink: 0;
-  font-family: var(--font-public);
+  font-family: var(--font-body);
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--fs-body);
   color: var(--gold-500);
 }
 
@@ -552,14 +519,18 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1199px) {
+  /* History fills 80% of the screen height, and at least 600px so the photo keeps a useful size on
+     short phones; the carousel fits inside it. */
   .history {
-    padding: 64px 0 96px;
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+    height: 80svh;
+    min-height: 600px;
+    padding: 40px 0 36px;
   }
   .visionCard {
     padding: 40px 36px 36px 40px;
-  }
-  .visionCard h3 {
-    font-size: 28px;
   }
   .visionCard p {
     font-size: 17px;
@@ -573,9 +544,6 @@
   }
   .bearerRow {
     gap: 20px;
-  }
-  .bearerCaption h3 {
-    font-size: clamp(15px, 1.8vw, 21px);
   }
   .committePhoto {
     height: auto;
@@ -614,7 +582,7 @@
 /* ---------- Mobile (390 frames) ---------- */
 @media (max-width: 767px) {
   .history {
-    padding: 50px 0 60px;
+    padding: 28px 0 24px;
   }
   .vision {
     padding: 50px 0;
@@ -643,13 +611,9 @@
     height: 28px;
     padding: 0;
   }
-  .visionCard h3 {
-    font-size: 26px;
-    line-height: 29px;
-  }
   .visionCard p {
-    font-size: 15px;
-    line-height: 24px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
   }
   .objectives,
   .committee,
@@ -681,22 +645,35 @@
   .objectiveGrid h3 {
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 15px;
-    color: #001973;
+    font-size: var(--fs-body);
+    color: var(--text-heading);
   }
   .objectiveGrid p {
     margin-top: 0;
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: var(--fs-small);
     line-height: normal;
-    color: var(--slate-700);
+    color: var(--text-body);
   }
+  /* By seniority (President first), each card a short row: portrait left, name and role beside it */
   .bearerRow {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
   }
-  .bearerCaption h3 {
-    font-size: 21.5px;
+  .bearer {
+    order: var(--rank);
+    display: flex;
+  }
+  .bearerPhoto {
+    flex: none;
+    width: 36%;
+    aspect-ratio: 4 / 5;
+  }
+  .bearerCaption {
+    flex: 1;
+    align-self: center;
+    margin: 12px 14px;
+    padding: 6px 0 6px 14px;
   }
   .committePhoto {
     margin-top: 25px;
@@ -720,14 +697,14 @@
     padding: 8px;
     border: 0;
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: var(--fs-small);
     letter-spacing: 0;
   }
   .panelTabActive {
     padding: 8px 12px;
     background: var(--navy-900);
     font-weight: 700;
-    font-size: 12px;
+    font-size: var(--fs-small);
     color: var(--white);
   }
   .memberGrid {
@@ -739,12 +716,10 @@
   }
   .member h3 {
     font-weight: 600;
-    font-size: 18px;
-    line-height: 24px;
   }
   .member p {
-    font-size: 13px;
-    line-height: 18px;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
   }
   .member span {
     margin-top: 6px;
@@ -752,9 +727,9 @@
   .secretariatIntro {
     margin-top: 16px;
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: var(--fs-body);
     line-height: 18px;
-    color: var(--slate-700);
+    color: var(--text-body);
   }
   .staffGrid {
     margin-top: 25px;
@@ -778,13 +753,10 @@
       "company term";
     padding: 0 0 11px;
   }
-  .president h3 {
-    font-size: 15px;
-  }
   .president p {
     margin-top: 4px;
-    font-size: 12px;
-    line-height: 16.8px;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
     color: var(--slate-200);
   }
   .president span {
@@ -795,7 +767,7 @@
     border-radius: 6px;
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 11px;
+    font-size: var(--fs-label);
     line-height: normal;
   }
 }

@@ -1,6 +1,6 @@
 import styles from "./SectionTitle.module.css";
 
-// Eyebrow (gold, uppercase) + Neue Montreal heading with a gold accent word.
+// A section heading: optional eyebrow (uppercase label) and the heading, with an accent word in gold.
 export default function SectionTitle({ eyebrow, title, accent, as: Tag = "h2", light = false, className = "" }) {
   return (
     <div className={`${styles.wrap} ${className}`}>

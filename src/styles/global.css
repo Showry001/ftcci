@@ -11,7 +11,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  color: var(--gray-900);
+  color: var(--text-body);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -51,7 +51,7 @@ ul {
 }
 
 .accent {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 
 .visually-hidden {
@@ -63,17 +63,6 @@ ul {
   white-space: nowrap;
 }
 
-/* Sections that exist only in the desktop/tablet frames or only in the mobile frame */
-@media (max-width: 767px) {
-  .desktop-only {
-    display: none !important;
-  }
-}
-@media (min-width: 768px) {
-  .mobile-only {
-    display: none !important;
-  }
-}
 
 :focus-visible {
   outline: 2px solid var(--gold-500);

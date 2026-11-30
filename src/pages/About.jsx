@@ -9,6 +9,7 @@ import InfoDialog from "../components/InfoDialog.jsx";
 import HistoryCarousel from "../components/HistoryCarousel.jsx";
 import Img, { CoverImage } from "../components/Img.jsx";
 import { single } from "../lib/content.server.js";
+import { seniority } from "../lib/format.js";
 import { subNav } from "../ui/assets.js";
 import styles from "./About.module.css";
 
@@ -42,7 +43,7 @@ export default function About() {
       {/* Vision & Mission */}
       <section id="vision" className={styles.vision} data-edit="about.vision">
         <div className="container">
-          <SectionTitle eyebrow="Core Values" title="Our Vision &" accent="Mission" className={styles.titleVision} />
+          <SectionTitle eyebrow="Core Values" title="Our Vision &" accent="Mission" />
           <div className={styles.visionRow}>
             {[vision, mission].map((v) => (
               <article key={v.title} className={styles.visionCard}>
@@ -60,7 +61,7 @@ export default function About() {
       {/* Objectives */}
       <section id="objectives" className={styles.objectives} data-edit="about.objectives">
         <div className="container">
-          <SectionTitle eyebrow="Objectives" title="How We Empower" accent="Industry" className={styles.titleObjectives} />
+          <SectionTitle eyebrow="Objectives" title="How We Empower" accent="Industry" />
           <div className={styles.objectivesRow}>
             <Img media={objectivesImage} sizes="(min-width: 1200px) 560px, 100vw" />
             <ul className={styles.objectiveGrid}>
@@ -78,10 +79,10 @@ export default function About() {
       {/* Office bearers */}
       <section id="office-bearers" className={styles.bearers} data-edit="about.officeBearers">
         <div className="container">
-          <SectionTitle eyebrow="Leadership" title="Office" accent="Bearers" className={styles.titleBearers} />
+          <SectionTitle eyebrow="Leadership" title="Office" accent="Bearers" />
           <ul className={styles.bearerRow}>
             {officeBearers.map((l) => (
-              <li key={l.name} className={styles.bearer}>
+              <li key={l.name} className={styles.bearer} style={{ "--rank": seniority(l.role) }}>
                 <CoverImage media={l.image} alt={`Portrait of ${l.name}`} className={styles.bearerPhoto} sizes="200px" />
                 <div className={styles.bearerCaption}>
                   <h3>{l.name}</h3>
@@ -102,7 +103,7 @@ export default function About() {
       {/* Managing committee */}
       <section id="managing-committee" className={styles.committee} data-edit="about.committee">
         <div className="container">
-          <SectionTitle eyebrow="Managing Committee" title="Meet the Managing" accent="Committee" className={styles.titleCommittee} />
+          <SectionTitle eyebrow="Managing Committee" title="Meet the Managing" accent="Committee" />
           <div className={styles.committePhoto}>
             <Img media={about.committeeImage} sizes="(min-width: 1200px) 1240px, 100vw" />
           </div>
@@ -135,7 +136,7 @@ export default function About() {
       {/* Secretariat */}
       <section id="secretariat" className={styles.secretariat} data-edit="about.secretariat">
         <div className="container">
-          <SectionTitle title="FTCCI" accent="Secretariat" className={styles.titleSecretariat} />
+          <SectionTitle title="FTCCI" accent="Secretariat" />
           <p className={styles.secretariatIntro}>
             The work of the Federation is carried out by a Secretariat consisting of Secretary, Sr.Director, Director,
             Joint Directors, Deputy Director, Assistant Directors and Junior Officers in various Departments.
@@ -153,7 +154,7 @@ export default function About() {
       {/* Past presidents */}
       <section id="past-presidents" className={styles.presidents} data-edit="about.pastPresidents">
         <div className="container">
-          <SectionTitle title="Past" accent="Presidents" light className={styles.titlePresidents} />
+          <SectionTitle title="Past" accent="Presidents" light />
           <ul className={styles.presidentGrid}>
             {pastPresidents.map((p) => (
               <li key={p.name} className={styles.president}>

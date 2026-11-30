@@ -182,7 +182,7 @@ export default function Services() {
       <section id="ceo-forum" className={`${styles.section} ${styles.grey} ${styles.ceoForum}`} data-edit="services.ceo">
         <div className="container">
           <Img className={styles.banner} media={d.ceoImage} sizes="(min-width: 1200px) 1240px, 100vw" />
-          <h2 className={`${styles.h2} ${styles.h2Sm}`} style={{ marginTop: 42 }}>CEO Forum</h2>
+          <h2 className={styles.h2} style={{ marginTop: 42 }}>CEO Forum</h2>
           <p className={styles.lead} style={{ maxWidth: 873, marginTop: 24, fontSize: 15, lineHeight: "22.5px", color: "#4b5563" }}>
             A platform for CEOs and senior business leaders to connect, exchange perspectives and discuss key industry and
             economic issues.

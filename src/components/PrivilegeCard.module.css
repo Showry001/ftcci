@@ -15,26 +15,27 @@
   flex-shrink: 0;
 }
 .eyebrow {
-  font-family: var(--font-segoe);
-  font-weight: 700;
-  font-size: 13.53px;
-  line-height: 20.29px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--text-label);
+  letter-spacing: var(--tracking-label);
 }
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36.07px;
-  line-height: 54.11px;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .body {
   margin-top: 20px;
-  font-family: var(--font-segoe);
-  font-size: 15.78px;
-  line-height: 26.83px;
-  color: var(--gray-850);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .ctas {
   margin-top: 24px;
@@ -48,14 +49,14 @@
   justify-content: center;
   padding: 12.4px 30px;
   border-radius: var(--radius-md);
-  font-size: 14.66px;
+  font-size: var(--fs-body);
   line-height: 21.98px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   transition: filter 0.15s, background 0.15s;
 }
 .primary {
   background: var(--gold-500);
-  font-family: var(--font-segoe);
+  font-family: var(--font-body);
   font-weight: 700;
 }
 .primary:hover {
@@ -99,10 +100,6 @@
   .cardDesktop {
     width: 46%;
   }
-  .title {
-    font-size: clamp(28px, 3vw, 36px);
-    line-height: 1.5;
-  }
 }
 
 /* Mobile: card image sits between the heading and the copy */
@@ -129,8 +126,6 @@
     margin-bottom: 12px;
   }
   .title {
-    font-size: 24px;
-    line-height: 52px;
     white-space: nowrap;
   }
   .cardDesktop {
@@ -154,7 +149,7 @@
   }
   .body {
     margin-top: 13px;
-    font-size: 15px;
+    font-size: var(--fs-body);
   }
   .ctas {
     margin-top: 42px;

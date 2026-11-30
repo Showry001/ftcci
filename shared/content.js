@@ -143,7 +143,6 @@ export const contentTypes = {
     label: "Home page",
     fields: {
       kpis: list("Numbers strip", { value: text("Number", { required: true, max: 20 }), label: text("Label", { required: true, max: 60 }) }, { maxItems: 4 }),
-      quickActions: list("Quick actions (mobile)", { label: text("Label", { required: true, max: 40 }), icon: icon("Icon", "quickAction"), href: url("Link", { required: true }) }, { maxItems: 4 }),
       whoWeAreImage: image("Who We Are background"),
       whoWeArePhotos: list("Who We Are photos", { image: image("Photo", { required: true }) }, { maxItems: 6, help: "Shown one after another with a slow fade" }),
       venueHighlights: strings("Hall highlights", { maxItems: 6 }),

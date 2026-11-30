@@ -21,8 +21,8 @@
   outline: none;
   background: transparent;
   font-family: var(--font-display);
-  font-size: 15px;
-  color: var(--gray-900);
+  font-size: var(--fs-body);
+  color: var(--text-body);
 }
 .search input::placeholder {
   color: var(--slate-500);
@@ -38,10 +38,10 @@
   background: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: 20px;
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 500;
-  font-size: 13px;
-  color: var(--slate-500);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
   transition: border-color 0.15s;
 }
 .chip:hover {
@@ -51,7 +51,7 @@
   background: #f2b205;
   border-color: #f2b205;
   font-weight: 700;
-  color: #0e2570;
+  color: var(--text-heading);
 }
 .gridSection {
   padding-top: 40px;
@@ -79,10 +79,10 @@
   padding: 3.7px 9.3px;
   background: #f2b205;
   border-radius: 3.7px;
-  font-family: var(--font-nav);
-  font-weight: 800;
-  font-size: 9.3px;
-  color: #0e2570;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  color: var(--text-heading);
   z-index: 1;
 }
 .cover {
@@ -96,22 +96,22 @@
   padding: 8.6px 16.4px;
 }
 .bottom h3 {
-  font-family: var(--font-nav);
-  font-weight: 800;
-  font-size: 12.87px;
-  color: #1a202c;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  color: var(--text-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .bottom p {
   margin-top: 8px;
-  font-family: var(--font-nav);
-  font-size: 10.46px;
-  color: var(--slate-500);
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  color: var(--text-muted);
 }
 .download {
-  color: #0e2570;
+  color: var(--text-heading);
   text-decoration: underline;
 }
 .read {
@@ -123,10 +123,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 12px;
-  color: #0e2570;
+  font-size: var(--fs-small);
+  color: var(--text-heading);
 }
 .read:hover {
   text-decoration: underline;
@@ -134,7 +134,7 @@
 .empty {
   padding: 40px 0;
   text-align: center;
-  color: var(--slate-600);
+  color: var(--text-body);
 }
 
 @media (max-width: 1199px) {
@@ -166,7 +166,7 @@
   }
   .search input {
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: var(--fs-body);
   }
   .chips {
     margin-top: 20px;
@@ -192,7 +192,7 @@
     align-self: flex-end;
     padding: 4px 10px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: var(--fs-label);
     line-height: 15px;
   }
   .cover {
@@ -205,18 +205,18 @@
     padding: 4px 10px 0;
   }
   .bottom h3 {
-    font-size: 15px;
+    font-size: var(--fs-body);
     line-height: 22px;
     white-space: normal;
   }
   .bottom p {
     margin-top: 6px;
-    font-size: 12px;
-    line-height: 16px;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
   }
   .read {
     margin-top: 6px;
     height: 38px;
-    font-size: 13px;
+    font-size: var(--fs-small);
   }
 }

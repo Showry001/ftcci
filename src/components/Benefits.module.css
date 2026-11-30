@@ -54,50 +54,50 @@
   display: flex;
   flex-direction: column;
   gap: 1.89px;
-  font-family: var(--font-arimo);
+  font-family: var(--font-body);
 }
 .badgeEyebrow {
-  font-weight: 700;
-  font-size: 9.45px;
-  line-height: 14.18px;
-  letter-spacing: 0.95px;
-  color: var(--yellow-400);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-on-dark-accent);
 }
 .badgeTitle {
   font-weight: 700;
-  font-size: 13.23px;
+  font-size: var(--fs-small);
   line-height: 16.54px;
   color: var(--white);
 }
 .badgeSub {
-  font-size: 9.45px;
+  font-size: var(--fs-label);
   line-height: 14.18px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-on-dark-body);
 }
 .copy {
   width: 469px;
   flex-shrink: 0;
 }
 .eyebrow {
-  font-family: var(--font-nunito);
-  font-weight: 700;
-  font-size: 11.34px;
-  line-height: 15.12px;
-  letter-spacing: 1.13px;
-  color: var(--orange-400);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-on-dark-accent);
 }
 .title {
   margin-top: 9px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 34.03px;
-  line-height: 37.81px;
-  color: var(--white);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
 }
 .lead {
   margin-top: 9px;
-  font-size: 14px;
-  line-height: 18.9px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--white);
 }
 .grid {
@@ -117,9 +117,9 @@
   background: rgba(255, 255, 255, 0.97);
   border: 0.76px solid rgba(13, 27, 94, 0.08);
   border-radius: var(--radius-md);
-  font-family: var(--font-arimo);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 11.34px;
+  font-size: var(--fs-label);
   line-height: 15.12px;
   color: var(--navy-800);
   white-space: nowrap;
@@ -158,9 +158,6 @@
     width: auto;
     flex: 1;
   }
-  .title {
-    font-size: clamp(26px, 3vw, 34px);
-  }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;
@@ -186,5 +183,24 @@
   }
   .section:hover .copy {
     transform: translateX(-12px);
+  }
+}
+/* Phones: the photo above the text, benefits in two columns */
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0;
+  }
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .media {
+    width: 100%;
+    padding: 0;
+  }
+  .grid {
+    column-gap: 10px;
+    row-gap: 10px;
   }
 }

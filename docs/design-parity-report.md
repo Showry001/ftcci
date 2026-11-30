@@ -1,5 +1,7 @@
 # Design parity report — Phase 1
 
+> **Superseded for type and colour (30 Nov 2026).** At FTCCI's request the site now uses one type scale and one set of text colours on every page and screen size (`src/styles/tokens.css`: `--fs-*`, `--lh-*`, `--text-*`), with Inter as the only font. Phones show the same sections as desktop. The per-frame font sizes, line heights and fonts below are the Figma values this replaced; the layout findings still apply.
+
 Figma file `t9b9zYDpdHGkd2FKMt2n0T`, page **FTCCI UI Final Design** (`1873:22181`), checked on 28 Oct 2026.
 
 ## How this was checked

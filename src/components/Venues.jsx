@@ -1,20 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { assets } from "../ui/assets.js";
 import Img, { CoverImage } from "./Img.jsx";
 import Dots from "./Dots.jsx";
 import styles from "./Venues.module.css";
 
-const PER_VIEW = 3;
+// Halls in view at once: three, or one on phones.
+function usePerView() {
+  const [per, setPer] = useState(3);
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 767px)");
+    const update = () => setPer(phone.matches ? 1 : 3);
+    update();
+    phone.addEventListener("change", update);
+    return () => phone.removeEventListener("change", update);
+  }, []);
+  return per;
+}
 
 export default function Venues({ highlights, featured, venues }) {
-  // Three halls at a time. The strip stays still; the dots move it to the next three.
-  const pages = Math.ceil(venues.length / PER_VIEW);
+  // The strip stays still; the dots move it to the next halls.
+  const per = usePerView();
+  const pages = Math.ceil(venues.length / per);
   const [page, setPage] = useState(0);
   const current = Math.min(page, Math.max(0, pages - 1));
-  const first = Math.min(current * PER_VIEW, Math.max(0, venues.length - PER_VIEW));
+  const first = Math.min(current * per, Math.max(0, venues.length - per));
   return (
-    <section className={`${styles.section} desktop-only`} id="venues" aria-labelledby="venues-title" data-edit="home.halls">
+    <section className={styles.section} id="venues" aria-labelledby="venues-title" data-edit="home.halls">
       <div className="container">
         <div className={styles.top}>
           <div className={styles.copy}>
@@ -39,7 +51,7 @@ export default function Venues({ highlights, featured, venues }) {
         </div>
 
         <div className={styles.track}>
-          <div className={styles.strip} style={{ "--first": first }}>
+          <div className={styles.strip} style={{ "--first": first, "--per": per }}>
             {venues.map((v, i) => (
               <article key={i} className={styles.card}>
                 <CoverImage media={v.image} alt={v.name} className={styles.photo} sizes="300px" />

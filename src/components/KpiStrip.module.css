@@ -22,15 +22,16 @@
 }
 .kpi strong {
   font-weight: 700;
-  font-size: 36px;
+  font-size: var(--fs-stat);
   color: var(--indigo-900);
   /* Equal-width digits, so the figure doesn't jitter while it rolls. */
   font-variant-numeric: tabular-nums;
+  line-height: var(--lh-title);
 }
 .kpi > span {
-  font-family: var(--font-public);
-  font-size: 15px;
-  color: var(--slate-600);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text-body);
 }
 
 @media (max-width: 1199px) {
@@ -40,9 +41,6 @@
   .row {
     width: min(var(--content-max), 100% - 2 * var(--gutter));
     gap: 20px;
-  }
-  .kpi strong {
-    font-size: 28px;
   }
 }
 @media (max-width: 1023px) {

@@ -25,7 +25,6 @@ export const pageViews = {
       section("home", "kpis", "Numbers", ["kpis"]),
       section("home", "whoWeAre", "Who We Are", ["whoWeAreImage", "whoWeArePhotos"]),
       section("about", "vision", "Vision & Mission", ["vision", "mission"], { note: "The same text appears on the About page." }),
-      section("home", "quickActions", "Quick actions (phones)", ["quickActions"], { note: "Shown on phones only. Switch the preview to Phone to see it." }),
       section("about", "officeBearers", "Leadership (office bearers)", ["officeBearers"], { note: "The same people appear on the About page." }),
       link("event", "Upcoming events", "/content/event", "Events are added and edited under Events."),
       section("home", "halls", "Halls", ["venueHighlights", "venueFeatured", "venues"]),

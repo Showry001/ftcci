@@ -4,17 +4,17 @@
   margin-top: 30px;
   padding: 0 24px 40px;
   font-family: var(--font-body);
-  color: var(--slate-700);
+  color: var(--text-body);
 }
 .lead {
   font-size: 18px;
   line-height: 30px;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .body {
   margin-top: 24px;
-  font-size: 16px;
-  line-height: 28px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 .body > * + * {
   margin-top: 16px;
@@ -24,7 +24,7 @@
   margin-top: 32px;
   font-family: var(--font-display);
   font-weight: 500;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .body h2 {
   font-size: 24px;
@@ -43,14 +43,14 @@
   margin-top: 6px;
 }
 .body a {
-  color: var(--navy-900);
+  color: var(--text-heading);
   font-weight: 500;
   text-decoration: underline;
 }
 .body blockquote {
   padding-left: 18px;
   border-left: 3px solid var(--gold-500);
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .body hr {
   border: 0;
@@ -60,11 +60,11 @@
   display: inline-block;
   margin-top: 40px;
   font-weight: 600;
-  font-size: 14px;
-  color: var(--navy-900);
+  font-size: var(--fs-body);
+  color: var(--text-heading);
 }
 .back:hover {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 
 @media (max-width: 767px) {
@@ -72,7 +72,7 @@
     padding: 0 0 32px;
   }
   .lead {
-    font-size: 16px;
-    line-height: 26px;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
   }
 }

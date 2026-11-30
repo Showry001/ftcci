@@ -67,7 +67,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 20px;
   letter-spacing: 0.35px;
   color: var(--white);
@@ -82,7 +82,7 @@
   border-radius: var(--radius-pill);
   background: var(--gold-500);
   font-weight: 700;
-  font-size: 10px;
+  font-size: var(--fs-label);
   line-height: 15px;
   color: var(--hb-ink);
   white-space: nowrap;
@@ -117,7 +117,7 @@
   border-bottom: 1.6px solid transparent;
   background: transparent;
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 16.5px;
   text-align: center;
   white-space: nowrap;
@@ -130,7 +130,7 @@
   color: var(--hb-ink);
 }
 .tabDone {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 .tabDone:not(:disabled) {
   cursor: pointer;
@@ -148,7 +148,7 @@
 .hint {
   margin: 0;
   padding: 0;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 16px;
   color: var(--hb-muted);
 }
@@ -156,8 +156,8 @@
   margin: 0;
   padding-top: 12px;
   font-style: italic;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   color: rgba(26, 45, 90, 0.35);
 }
 .noteTight {
@@ -166,9 +166,9 @@
 .doneTitle {
   margin: 0 0 8px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 24px;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
 }
 .reference {
   margin: 16px 0;
@@ -180,9 +180,9 @@
 .reference span {
   display: block;
   font-weight: 600;
-  font-size: 10px;
-  line-height: 15px;
-  letter-spacing: 0.5px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--hb-muted);
 }
@@ -237,7 +237,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #152a5e;
+  color: var(--text-heading);
   transition: background-color 0.15s;
 }
 .info:hover {
@@ -284,13 +284,13 @@ input:checked + .box::after {
 .hallName {
   display: block;
   font-weight: 500;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 13.75px;
 }
 .hallCap {
   display: block;
   padding-top: 2px;
-  font-size: 10px;
+  font-size: var(--fs-label);
   line-height: 15px;
   color: var(--hb-faint);
 }
@@ -302,12 +302,13 @@ input:checked + .box::after {
   background: #f0b84d;
   border-radius: 4px;
   font-weight: 600;
-  font-size: 12px;
-  line-height: 17px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   text-transform: uppercase;
   text-decoration: underline;
-  color: #152a5e;
+  color: var(--text-heading);
   transition: filter 0.15s;
+  letter-spacing: var(--tracking-label);
 }
 .requisition:hover {
   filter: brightness(0.95);
@@ -321,7 +322,7 @@ input:checked + .box::after {
   border-radius: 8px;
   background: var(--white);
   box-shadow: 0 24px 48px -12px rgba(0, 18, 46, 0.35);
-  color: #152a5e;
+  color: var(--text-heading);
   font-family: var(--font-body);
 }
 .tariff:popover-open {
@@ -342,8 +343,8 @@ input:checked + .box::after {
 }
 .tariffHead p {
   font-weight: 600;
-  font-size: 16px;
-  line-height: 22.75px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--white);
 }
 .tariffHead button {
@@ -373,13 +374,13 @@ input:checked + .box::after {
   border-top: 0.5px solid #152a5e;
 }
 .tariffLabel {
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 22.75px;
-  color: #434343;
+  color: var(--text-body);
 }
 .tariffValue {
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 22.75px;
 }
 .rates {
@@ -388,7 +389,7 @@ input:checked + .box::after {
   justify-content: start;
   gap: 4px 22px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 22.75px;
 }
 .rates strong {
@@ -397,9 +398,9 @@ input:checked + .box::after {
 .tariffNote {
   margin-top: 12px;
   padding: 0 28px;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 16px;
-  color: rgba(26, 45, 90, 0.6);
+  color: var(--text-muted);
 }
 
 /* Fields */
@@ -412,10 +413,12 @@ input:checked + .box::after {
 .label,
 .labelStrong {
   margin: 0;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   text-transform: uppercase;
   color: var(--hb-muted);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
 }
 .label {
   font-weight: 600;
@@ -433,7 +436,7 @@ input:checked + .box::after {
   border-radius: 6px;
   background: var(--white);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 18px;
   color: var(--hb-ink);
 }
@@ -484,9 +487,9 @@ input:checked + .box::after {
   border-radius: 6px;
   background: #f7f8fc;
   font-weight: 500;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 18px;
-  color: rgba(26, 45, 90, 0.6);
+  color: var(--text-muted);
 }
 /* minmax(0, …): phone date and time inputs have a wide built-in minimum that pushed the columns
    into each other and past the dialog's edge. */
@@ -529,7 +532,7 @@ input:checked + .box::after {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.7);
   font-weight: 500;
-  font-size: 10px;
+  font-size: var(--fs-label);
   line-height: 11px;
   color: var(--hb-ink);
   transition: border-color 0.15s, background-color 0.15s;
@@ -556,7 +559,7 @@ input:checked + .box::after {
   border-radius: var(--radius-md);
   background: var(--white);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 16.5px;
   text-transform: capitalize;
   color: var(--hb-ink);
@@ -565,7 +568,7 @@ input:checked + .box::after {
 /* Footer */
 .error {
   margin: 0 20px 12px;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 16px;
   color: #b42318;
 }
@@ -582,7 +585,7 @@ input:checked + .box::after {
   border-radius: var(--radius-md);
   background: transparent;
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 18px;
   color: var(--hb-gold-text);
 }
@@ -613,7 +616,7 @@ input:checked + .box::after {
 .submit {
   border: 0;
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--fs-small);
   line-height: 18px;
   transition: filter 0.15s;
 }
@@ -632,14 +635,14 @@ input:checked + .box::after {
   padding: 8px 20px;
   border-radius: 4px;
   background: var(--gold-500);
-  color: var(--navy-950);
+  color: var(--text-heading);
   filter: drop-shadow(0 6px 6.45px rgba(196, 154, 42, 0.3));
 }
 .submit:hover {
   filter: drop-shadow(0 6px 6.45px rgba(196, 154, 42, 0.3)) brightness(1.05);
 }
 .submit span {
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 .submit:disabled,
 .back:disabled {

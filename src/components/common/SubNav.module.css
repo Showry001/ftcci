@@ -28,21 +28,23 @@
   border: 1px solid transparent;
   border-radius: 20px;
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: var(--slate-550);
+  color: var(--text-muted);
   white-space: nowrap;
   transition: color 0.15s;
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .item:hover {
-  color: var(--indigo-900);
+  color: var(--text-heading);
 }
 .active {
   padding-inline: 19px;
   background: #fffcf8;
   border-color: var(--indigo-900);
   font-weight: 700;
-  color: var(--indigo-900);
+  color: var(--text-heading);
 }
 @media (max-width: 767px) {
   .track {
@@ -64,18 +66,18 @@
 .titleCase .item {
   padding: 6.75px 6.75px 6.75px 10.625px;
   font-weight: 500;
-  font-size: 13.56px;
+  font-size: var(--fs-small);
   text-transform: none;
-  color: var(--indigo-900);
+  color: var(--text-heading);
 }
 .titleCase .item:hover {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 .titleCase .active {
   background: transparent;
   border-color: var(--indigo-900);
   font-weight: 600;
-  color: var(--indigo-900);
+  color: var(--text-heading);
 }
 /* Eight Services pills: tighten them so they stay on one line down to 1200px */
 @media (max-width: 1365px) {
@@ -84,19 +86,15 @@
   }
   .titleCase .item {
     padding: 6px 8px;
-    font-size: 12.5px;
+    font-size: var(--fs-small);
   }
 }
 
-/* Mobile frames have no banner/tab bar; section navigation lives in the menu accordion.
-   Exception: the mobile Publications frame keeps the bar as wrapping pills. */
+/* Phones: the bar scrolls sideways and stays where it is (a sticky bar would take too much of a
+   small screen). Publications wraps its pills instead. */
 @media (max-width: 767px) {
   .bar {
-    display: none;
-  }
-  .bar.mobile {
-    display: block;
-    position: static; /* a 96px sticky bar would take too much of a phone screen */
+    position: static;
   }
   .mobile .track {
     flex-wrap: wrap;
@@ -106,7 +104,7 @@
   }
   .mobile .item {
     padding: 7px 11px; /* 28px pills, border inside Figma's 8 × 12 padding */
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 12px;
   }
 }

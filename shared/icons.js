@@ -2,7 +2,6 @@
 // files); SVG uploads are not accepted because SVG can carry scripts.
 export const iconSets = {
   homeBenefit: { networking: "Networking", policy: "Policy", events: "Events", insights: "Insights", trade: "Trade", awards: "Awards" },
-  quickAction: { "user-plus": "Add member", calendar: "Calendar", "file-text": "Document", bell: "Bell" },
   memberBenefit: { users: "People", "file-text": "Document", calendar: "Calendar", briefcase: "Briefcase" },
   membershipOption: { building: "Building", group: "Group", "briefcase-gold": "Briefcase", "user-check": "Person", factory: "Factory" },
   certification: { stamp: "Stamp", "file-text": "Document", globe: "Globe", handshake: "Handshake" },

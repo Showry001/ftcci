@@ -11,9 +11,9 @@
 .section h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 32px;
-  line-height: 20.3px;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .grid {
   margin-top: 54px;
@@ -71,16 +71,16 @@
   padding: 13px 16px 12px;
 }
 .body .meta {
-  font-size: 10.15px;
+  font-size: var(--fs-label);
   line-height: 15.2px;
-  color: #000;
+  color: var(--text-body);
 }
 .body strong {
   padding-top: 4.1px;
   font-weight: 700;
-  font-size: 13.22px;
+  font-size: var(--fs-small);
   line-height: 20.3px;
-  color: #000;
+  color: var(--text-heading);
 }
 @media (min-width: 1200px) {
   .body strong {
@@ -92,18 +92,15 @@
 .dl {
   padding: 6.1px 0;
   font-weight: 600;
-  font-size: 12.18px;
+  font-size: var(--fs-small);
   line-height: 16.2px;
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 .card:hover .dl {
   text-decoration: underline;
 }
 
 @media (max-width: 1199px) {
-  .section h2 {
-    line-height: 1.2;
-  }
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
@@ -124,8 +121,6 @@
   }
   .section h2 {
     font-family: var(--font-body);
-    font-size: 26px;
-    line-height: 34px;
   }
   .grid {
     margin-top: 24px;
@@ -143,19 +138,19 @@
     padding: 16px;
   }
   .body .meta {
-    font-size: 12px;
+    font-size: var(--fs-small);
     line-height: 18px;
-    color: #141414;
+    color: var(--text-body);
   }
   .body strong {
     padding-top: 0;
-    font-size: 15px;
+    font-size: var(--fs-body);
     line-height: 22px;
-    color: #141414;
+    color: var(--text-body);
   }
   .dl {
     padding: 0;
-    font-size: 14px;
+    font-size: var(--fs-body);
     line-height: 24px;
   }
 }

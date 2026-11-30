@@ -8,10 +8,10 @@
 }
 .group h2 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 28px;
-  color: var(--navy-900);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .group ul {
   margin-top: 12px;
@@ -22,12 +22,12 @@
   margin-top: 8px;
 }
 .group li a {
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 22px;
-  color: var(--slate-700);
+  color: var(--text-body);
 }
 .group a:hover {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 
 @media (max-width: 767px) {

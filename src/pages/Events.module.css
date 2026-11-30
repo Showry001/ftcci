@@ -13,9 +13,9 @@
   padding: 10px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 40px;
-  line-height: 60px;
-  color: #000;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 /* Upcoming / Past switch */
 .toggle {
@@ -33,9 +33,9 @@
   background: transparent;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 20px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   transition: background-color 0.2s, color 0.2s;
 }
 .toggle button:hover {
@@ -85,25 +85,25 @@ a.card:hover {
 }
 .body h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17.36px;
-  line-height: 23.9px;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
   letter-spacing: -0.19px;
-  color: #1a3a6b;
+  color: var(--text-heading);
 }
 .subtitle {
   padding: 5px 0 14.9px;
-  font-size: 14.88px;
-  line-height: 22.3px;
-  color: var(--gray-400);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-muted);
 }
 .meta {
   display: flex;
   align-items: flex-start;
   gap: 9.9px;
-  font-size: 14.88px;
+  font-size: var(--fs-body);
   line-height: 22.3px;
-  color: #4a5565;
+  color: var(--text-body);
 }
 .meta + .meta {
   margin-top: 7.4px;
@@ -118,10 +118,10 @@ a.card:hover {
   grid-column: 1 / -1;
   padding: 40px 0;
   text-align: center;
-  color: var(--slate-600);
+  color: var(--text-body);
 }
 .empty a {
-  color: var(--navy-900);
+  color: var(--text-heading);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -142,11 +142,11 @@ a.card:hover {
   background: var(--white);
   border: 1.2px solid var(--slate-200);
   border-radius: 6px;
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 500;
-  font-size: 15.68px;
+  font-size: var(--fs-body);
   line-height: 21px;
-  color: var(--navy-900);
+  color: var(--text-heading);
   white-space: nowrap;
   transition: border-color 0.15s;
 }
@@ -179,7 +179,7 @@ a.card:hover {
   min-width: 0;
 }
 .pastLink:hover h3 {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 .pastRow + .pastRow {
   border-top: 1px solid rgba(39, 39, 39, 0.21);
@@ -199,11 +199,11 @@ a.card:hover {
   max-width: 939px;
   padding-left: 5px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 23.88px;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
   letter-spacing: -0.19px;
-  color: #1a3a6b;
+  color: var(--text-heading);
 }
 .pastDate {
   margin-top: 16.1px;
@@ -211,9 +211,9 @@ a.card:hover {
   display: flex;
   align-items: flex-start;
   gap: 9.92px;
-  font-size: 14.88px;
+  font-size: var(--fs-body);
   line-height: 22.33px;
-  color: #4a5565;
+  color: var(--text-body);
 }
 .pastDate img {
   width: 17.36px;
@@ -249,16 +249,14 @@ a.card:hover {
   .toggle button {
     min-width: 96px;
     padding: 7px 18px;
-    font-size: 14px;
+    font-size: var(--fs-body);
   }
   .heading {
     padding: 0;
-    font-family: var(--font-nav);
+    font-family: var(--font-body);
     font-weight: 700;
-    font-size: 24px;
-    line-height: normal;
     text-align: center;
-    color: var(--navy-900);
+    color: var(--text-heading);
   }
   .grid {
     margin-top: 27px;
@@ -278,24 +276,22 @@ a.card:hover {
   }
   .body h3 {
     font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 22px;
     letter-spacing: 0;
   }
   .subtitle {
     margin-bottom: 12px;
     padding: 6px 0 12px;
     border-bottom: 1px solid var(--gray-200);
-    font-family: var(--font-nav);
-    font-size: 13px;
-    line-height: 18px;
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
   }
   .meta {
     align-items: center;
     gap: 8px;
-    font-family: var(--font-nav);
+    font-family: var(--font-body);
     font-weight: 500;
-    font-size: 12px;
+    font-size: var(--fs-small);
     line-height: normal;
   }
   .meta + .meta {
@@ -315,7 +311,7 @@ a.card:hover {
     font-size: 22px;
     line-height: 26px;
     text-align: left;
-    color: var(--navy-900);
+    color: var(--text-heading);
   }
   .periods {
     margin-top: 13px;
@@ -356,15 +352,13 @@ a.card:hover {
   }
   .pastBody h3 {
     padding-left: 0;
-    font-size: 14.34px;
-    line-height: 17.1px;
     letter-spacing: -0.13px;
   }
   .pastDate {
     margin-top: 10px;
     padding-left: 0;
     gap: 7px;
-    font-size: 10.68px;
+    font-size: var(--fs-label);
     line-height: 16px;
   }
   .pastDate img {

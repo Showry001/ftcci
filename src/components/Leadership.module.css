@@ -17,19 +17,19 @@
 .title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 36px;
-  line-height: 58px;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
   white-space: nowrap;
 }
 .title span {
-  color: var(--gold-600);
+  color: var(--text-accent);
 }
 .body {
-  font-family: var(--font-segoe);
-  font-size: 16px;
-  line-height: 28px;
-  color: var(--gray-850);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .cards {
   flex: 1;
@@ -76,16 +76,15 @@
 }
 .captionInner h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 16.97px;
-  line-height: 12px;
-  color: var(--white);
-  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
 }
 .captionInner p {
   padding-top: 2.4px;
-  font-size: 9.19px;
-  line-height: 16.8px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
   color: var(--white);
 }
 .profile {
@@ -94,7 +93,7 @@
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 16px;
   color: var(--gold-500);
 }
@@ -129,22 +128,23 @@
     width: 26%;
   }
   .title {
-    font-size: clamp(26px, 3vw, 36px);
-    line-height: 1.4;
-    white-space: normal;
-  }
-  .body {
-    font-size: 14px;
-    line-height: 24px;
-  }
-  .captionInner h3 {
-    font-size: clamp(13px, 1.4vw, 16.97px);
-    line-height: 1.2;
     white-space: normal;
   }
 }
+/* Small tablets: the intro above, so the three cards get the full width */
+@media (max-width: 1023px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .intro {
+    width: 100%;
+  }
+}
 
-/* Mobile leadership: stacked, full-width cards on a lavender band */
+/* Phones: on a lavender band, by seniority (President first), each card a short row with the
+   portrait on the left and the name and role beside it. */
 @media (max-width: 767px) {
   .section {
     background: var(--surface-lavender-3);
@@ -158,27 +158,26 @@
   .intro {
     width: 100%;
   }
-  .title {
-    font-size: 24px;
-    line-height: 58px;
-  }
-  .body {
-    font-size: 16px;
-    line-height: 28px;
-  }
   .cards {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
+  }
+  .card {
+    order: var(--rank);
+    flex-direction: row;
   }
   .photo {
-    aspect-ratio: 330 / 206.6;
+    flex: none;
+    width: 36%;
+    aspect-ratio: 4 / 5;
   }
-  .captionInner h3 {
-    font-size: 20.3px;
-    line-height: 14.4px;
+  .caption {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
   }
-  .captionInner p {
-    font-size: 11px;
-    line-height: 20.1px;
+  .captionInner {
+    padding: 6px 0 6px 14px;
   }
 }

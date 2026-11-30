@@ -11,12 +11,12 @@
   max-width: 640px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 38px;
-  line-height: 1.2;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .bigTitle span {
-  color: var(--gold-600);
+  color: var(--text-accent);
 }
 .pillars {
   list-style: none;
@@ -59,26 +59,16 @@
 .pillars h3 {
   margin-top: 16px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 20px;
-  color: #0b1b33;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .pillars p {
   margin-top: 8px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #5c6a79;
-}
-
-/* Heading line heights per section (Figma desktop / mobile frames) */
-.titleBenefits {
-  --eyebrow-lh: 24px;
-  --eyebrow-size-m: 14px;
-  --eyebrow-lh-m: 24px;
-}
-.titleOptions {
-  --title-lh-m: 32px;
-  --eyebrow-weight-m: 700;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 
 /* Benefits */
@@ -135,15 +125,16 @@
 }
 .benefitList h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  color: #000;
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .benefitList p {
   margin-top: 8px;
   max-width: 300px;
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
   color: #515151;
 }
 
@@ -159,13 +150,17 @@
   gap: 40px;
 }
 .optionsHead > :first-child h2 {
-  font-size: 38px;
+  font-size: var(--fs-section-title);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
 }
 .optionsHead > p {
   max-width: 480px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #5c6a79;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .optionGrid {
   margin-top: 56px;
@@ -196,14 +191,16 @@
 }
 .option h3 {
   font-weight: 600;
-  font-size: 18px;
-  color: var(--navy-900);
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  font-family: var(--font-display);
+  line-height: var(--lh-heading);
 }
 .option p {
   flex: 1;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #5c6a79;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .optionBtn {
   margin-top: 12px;
@@ -214,10 +211,10 @@
   padding: 14px 24px;
   border: 1px solid var(--navy-900);
   border-radius: var(--radius-md);
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 14px;
-  color: var(--navy-900);
+  font-size: var(--fs-body);
+  color: var(--text-heading);
   transition: background 0.15s;
 }
 .optionBtn:hover {
@@ -233,18 +230,20 @@
   text-align: center;
 }
 .stepsHead p {
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 1.5px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--text-label);
+  line-height: var(--lh-small);
 }
 .stepsHead h2 {
   margin-top: 16px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 40px;
-  color: var(--navy-900);
+  font-size: var(--fs-section-title);
+  color: var(--text-heading);
+  line-height: var(--lh-heading);
 }
 .stepRow {
   list-style: none;
@@ -283,16 +282,16 @@
   color: #d4a843;
 }
 .step h3 {
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 16px;
-  color: #0c1835;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
 }
 .step p {
-  font-family: var(--font-nav);
-  font-size: 13px;
-  line-height: 1.5;
-  color: #6b7280;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-muted);
 }
 .stepLine {
   width: 64px;
@@ -326,11 +325,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-nav);
-  font-weight: 700;
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  color: #d4a843;
+  color: var(--text-on-dark-accent);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
 }
 .expEyebrow::before {
   content: "";
@@ -343,13 +344,13 @@
   max-width: 680px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 40px;
-  line-height: 1.2;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
 }
 .expText {
   margin-top: 20px;
   max-width: 680px;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 .expStats {
@@ -360,14 +361,15 @@
 }
 .expStats dt {
   font-family: var(--font-display);
-  font-size: 44px;
+  font-size: var(--fs-stat);
   color: #d4a843;
+  line-height: var(--lh-title);
 }
 .expStats dd {
   margin: 8px 0 0;
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--fs-small);
 }
 
 /* CTA */
@@ -387,13 +389,14 @@
 .ctaInner h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 24px;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
 }
 .ctaInner > div:first-child p {
   margin-top: 10px;
   max-width: 780px;
-  font-family: var(--font-nav);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
   opacity: 0.8;
 }
 .ctaActions {
@@ -411,9 +414,9 @@
   border: 0;
   background: #0a1b3d;
   border-radius: 6px;
-  font-family: var(--font-nav);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--fs-body);
   color: var(--white);
 }
 
@@ -428,15 +431,17 @@
 }
 .docsHead h3 {
   font-weight: 600;
-  font-size: 22px;
-  color: var(--navy-900);
+  font-size: var(--fs-card-title);
+  color: var(--text-heading);
+  font-family: var(--font-display);
+  line-height: var(--lh-heading);
 }
 .docsHead p {
   margin: 8px auto 0;
   max-width: 620px;
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--slate-600);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
 }
 .docsGrid {
   margin-top: 28px;
@@ -458,18 +463,18 @@
 }
 .docsCard h4 {
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 20px;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .docsCard ul {
   margin-top: 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 19px;
-  color: var(--slate-600);
+  color: var(--text-body);
 }
 .docsCard li {
   position: relative;
@@ -496,18 +501,19 @@
 }
 .applyInfo h4 {
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-label);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--navy-900);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-heading);
+  line-height: var(--lh-small);
 }
 .applyInfo p,
 .applyFiles,
 .applyContacts {
   margin-top: 10px;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 22px;
-  color: var(--slate-600);
+  color: var(--text-body);
 }
 .applyFiles,
 .applyContacts li {
@@ -523,11 +529,11 @@
 .applyFiles a,
 .applyContacts a {
   font-weight: 500;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 .applyFiles a:hover,
 .applyContacts a:hover {
-  color: var(--gold-600);
+  color: var(--text-label);
 }
 
 /* Tablet */
@@ -561,9 +567,6 @@
   .stepLine {
     display: none;
   }
-  .expStats dt {
-    font-size: 36px;
-  }
 }
 @media (max-width: 1023px) {
   .benefitsRow {
@@ -594,10 +597,6 @@
   .options {
     padding: 50px 0;
   }
-  .bigTitle {
-    font-size: 24px;
-    line-height: 34px;
-  }
   .pillars {
     margin-top: 32px;
     grid-template-columns: 1fr;
@@ -615,15 +614,14 @@
   .pillars h3 {
     margin-top: 12px;
     font-family: var(--font-body);
-    font-size: 18px;
-    color: #0c1835;
+    color: var(--text-heading);
   }
   .pillars p {
     margin-top: 12px;
-    font-family: var(--font-nav);
-    font-size: 13px;
-    line-height: 20px;
-    color: #6b7280;
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    color: var(--text-muted);
   }
   .benefits {
     padding: 50px 0;
@@ -646,23 +644,17 @@
     width: 22px;
     height: 22px;
   }
-  .benefitList h3 {
-    font-size: 16px;
-  }
   .optionsHead {
     gap: 12px;
   }
-  .optionsHead > :first-child h2 {
-    font-size: 24px;
-  }
   .optionsHead > :first-child p {
-    font-family: var(--font-nav);
+    font-family: var(--font-body);
     color: #d4a843;
   }
   .optionsHead > p {
-    font-family: var(--font-nav);
+    font-family: var(--font-body);
     line-height: 22px;
-    color: #6b7280;
+    color: var(--text-muted);
   }
   .optionGrid {
     margin-top: 32px;
@@ -679,11 +671,10 @@
   }
   .option h3 {
     font-weight: 500;
-    font-size: 20px;
     text-transform: uppercase;
   }
   .option p {
-    font-size: 14px;
+    font-size: var(--fs-body);
   }
   .optionBtn {
     align-self: stretch;
@@ -697,13 +688,8 @@
     padding: 50px 0 60px;
   }
   .stepsHead p {
-    font-family: var(--font-nav);
-    font-size: 12px;
-    letter-spacing: 0;
+    font-family: var(--font-body);
     color: #d4a843;
-  }
-  .stepsHead h2 {
-    font-size: 28px;
   }
   .stepRow {
     grid-template-columns: 1fr;
@@ -724,22 +710,19 @@
   }
   .expInner h2 {
     font-family: var(--font-body);
-    font-size: 26px;
-    line-height: 32px;
   }
   .expText {
-    font-family: var(--font-nav);
-    font-size: 14px;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
     line-height: 22px;
   }
   .expStats dt {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 32px;
   }
   .expStats dd {
     font-weight: 500;
-    font-size: 12px;
+    font-size: var(--fs-small);
   }
   .ctaInner {
     flex-direction: column;
@@ -748,14 +731,8 @@
   .ctaActions {
     align-items: flex-start;
   }
-  .ctaInner h2 {
-    font-size: 22px;
-  }
   .docsHead {
     margin-top: 56px;
-  }
-  .docsHead h3 {
-    font-size: 20px;
   }
   .docsGrid,
   .applyInfo {

@@ -26,3 +26,14 @@ export const scheduleDate = (iso) => `${fmt(iso, { day: "2-digit" })} ${fmt(iso,
 
 /** "October 28, 2026" */
 export const reviewDate = (iso) => fmt(iso, { month: "long", day: "numeric", year: "numeric" });
+
+/**
+ * Office bearers' rank by role, for phones, which list them by seniority: President, Senior Vice
+ * President, Vice President, then anyone else. Wider screens keep the order set in the admin.
+ */
+export function seniority(role = "") {
+  if (/\b(senior|sr\.?)\s*vice[\s-]*president/i.test(role)) return 2;
+  if (/vice[\s-]*president/i.test(role)) return 3;
+  if (/president/i.test(role)) return 1;
+  return 4;
+}
