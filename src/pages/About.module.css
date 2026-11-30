@@ -160,13 +160,22 @@
   grid-template-columns: repeat(3, minmax(0, 348.8px));
   gap: 68px;
 }
+/* The card under the pointer (or keyboard focus) lifts; a card with a bio opens it when clicked. */
 .bearer {
+  position: relative;
   background: var(--navy-900);
   border-radius: var(--radius-md);
   overflow: hidden;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
-.bearerRaised {
-  box-shadow: 0 0 8.94px rgba(0, 0, 0, 0.2);
+.bearer:hover,
+.bearer:has(.bearerProfile:focus-visible) {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -14px rgba(0, 18, 46, 0.5);
+}
+.bearer:has(.bearerProfile:focus-visible) {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
 }
 .bearerPhoto {
   width: 100%;
@@ -197,6 +206,34 @@
   font-size: 11.62px;
   line-height: 21.23px;
   color: var(--white);
+}
+.bearerProfile {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--gold-500);
+}
+/* Stretches the button over the whole card. */
+.bearerProfile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bearerProfile:focus-visible {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bearer {
+    transition: none;
+  }
+  .bearer:hover,
+  .bearer:has(.bearerProfile:focus-visible) {
+    transform: none;
+  }
 }
 
 /* ---------- Managing committee ---------- */
@@ -305,44 +342,119 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 37px 23px;
 }
+/* Secretariat cards share a white body (subjects, then contact) under a highlighted header. Two header
+   styles are on show for the client to choose from: A, a navy band; B, a cream band with an initials
+   badge and a gold edge. */
+/* Each card takes two rows of the grid (header, body), so the headers in a row share one height. */
 .staff {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  background: var(--slate-50);
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  overflow: hidden;
+  background: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
-.staff h3 {
+.staff:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -16px rgba(0, 18, 46, 0.35);
+}
+.staffHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 84px;
+  padding: 16px 20px;
+}
+.staffHead h3 {
   font-weight: 600;
   font-size: 16px;
-  color: var(--neutral-900);
+  line-height: 22px;
 }
-.staff p {
-  font-family: var(--font-public);
-  font-weight: 500;
-  font-size: 10px;
+.staffHead p {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: var(--neutral-550);
+}
+/* Style A: navy band, white name, gold role. */
+.staffA .staffHead {
+  background: var(--navy-900);
+}
+.staffA .staffHead h3 {
+  color: var(--white);
+}
+.staffA .staffHead p {
+  color: var(--gold-500);
+}
+/* Style B: cream band with a gold edge and an initials badge. */
+.staffB .staffHead {
+  background: var(--surface-cream-2);
+  border-bottom: 1px solid #f1e3c0;
+  box-shadow: inset 4px 0 0 var(--gold-500);
+}
+.staffB .staffHead h3 {
+  color: var(--navy-900);
+}
+.staffB .staffHead p {
+  color: var(--gold-600);
+}
+.staffBadge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--gold-500);
+}
+.staffBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px 20px;
 }
 .staffSubjects {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--slate-200);
+  gap: 6px;
   font-size: 13px;
   line-height: 18px;
   color: var(--slate-600);
+}
+.staffSubjects li {
+  position: relative;
+  padding-left: 14px;
+}
+.staffSubjects li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-500);
 }
 .staffContact {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding-top: 8px;
-  font-size: 12px;
+  align-items: flex-start;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--slate-200);
+  font-size: 12.5px;
   line-height: 18px;
   color: var(--slate-600);
   overflow-wrap: anywhere;
@@ -353,6 +465,36 @@
 }
 .staffContact a:hover {
   color: var(--gold-600);
+}
+.staffMore {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.staffMore[hidden] {
+  display: none;
+}
+.staffToggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--gold-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.staffToggle:hover {
+  color: var(--navy-900);
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff {
+    transition: none;
+  }
+  .staff:hover {
+    transform: none;
+  }
 }
 
 /* ---------- Past presidents ---------- */
@@ -617,17 +759,6 @@
   .staffGrid {
     margin-top: 25px;
     gap: 24px;
-  }
-  .staff {
-    gap: 10px;
-    padding: 16px;
-    background: var(--white);
-    border-radius: 6px;
-  }
-  .staff p {
-    font-family: var(--font-body);
-    font-size: 12px;
-    color: var(--slate-500);
   }
   .memberGrid,
   .staffGrid,

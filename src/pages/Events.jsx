@@ -83,9 +83,9 @@ function PastEvents({ events, period, current }) {
         <p className={styles.empty}>No past events are listed for this period yet.</p>
       ) : (
         <ul className={styles.pastList}>
-          {events.map((e) => {
-            const body = (
-              <>
+          {events.map((e) => (
+            <li key={e.slug} className={styles.pastRow}>
+              <Link to={`/events/${e.slug}`} className={styles.pastLink}>
                 <CoverImage media={e.image} className={styles.pastImg} sizes="240px" />
                 <div className={styles.pastBody}>
                   <h3>{e.title}</h3>
@@ -94,14 +94,9 @@ function PastEvents({ events, period, current }) {
                     <time dateTime={e.date}>{dayMonthYear(e.date)}</time>
                   </p>
                 </div>
-              </>
-            );
-            return (
-              <li key={e.slug} className={styles.pastRow}>
-                {e.intro || e.about ? <Link to={`/events/${e.slug}`} className={styles.pastLink}>{body}</Link> : body}
-              </li>
-            );
-          })}
+              </Link>
+            </li>
+          ))}
         </ul>
       )}
     </>

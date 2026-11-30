@@ -232,6 +232,7 @@ export function newsletterNotification(s: {
   last_name: string;
   phone: string;
   business: string;
+  query: string;
   source: "home" | "footer";
   confirmed_at: Date | null;
 }): Email {
@@ -247,6 +248,7 @@ export function newsletterNotification(s: {
         ["Email", s.email],
         ["Phone", s.phone],
         ["Business / occupation", s.business],
+        ["Query", s.query],
         ["Signed up from", s.source === "home" ? "Home page" : "Footer"],
         ["Confirmed", s.confirmed_at ? formatIst(s.confirmed_at) : ""],
       ] as Row[]

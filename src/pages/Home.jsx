@@ -20,7 +20,8 @@ export async function loader({ request }) {
     single("home", request),
     single("hero", request),
     single("about", request),
-    list("event", { when: "upcoming", limit: 5 }),
+    // Up to eight upcoming events fill the home page carousel and list.
+    list("event", { when: "upcoming", limit: 8 }),
     list("event", { when: "past", limit: 5 }),
     list("article", { limit: 4 }),
     list("publication", { limit: 4 }),

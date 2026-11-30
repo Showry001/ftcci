@@ -1,7 +1,10 @@
+import { useState } from "react";
+import InfoDialog from "./InfoDialog.jsx";
 import { CoverImage } from "./Img.jsx";
 import styles from "./Leadership.module.css";
 
 export default function Leadership({ bearers }) {
+  const [shown, setShown] = useState(null);
   return (
     <section className={styles.section} aria-labelledby="leadership-title" data-edit="about.officeBearers">
       <div className={`container ${styles.inner}`}>
@@ -15,19 +18,26 @@ export default function Leadership({ bearers }) {
           </p>
         </div>
         <ul className={styles.cards}>
-          {bearers.map((l, i) => (
-            <li key={l.name} className={`${styles.card} ${i === 1 ? styles.raised : ""}`}>
+          {bearers.map((l) => (
+            <li key={l.name} className={styles.card}>
               <CoverImage media={l.image} alt={`Portrait of ${l.name}`} className={styles.photo} sizes="180px" />
               <div className={styles.caption}>
                 <div className={styles.captionInner}>
                   <h3>{l.name}</h3>
                   <p>{l.role}</p>
+                  {/* The whole card opens the bio; this button is what keyboards and screen readers reach. */}
+                  {l.bio && (
+                    <button type="button" className={styles.profile} aria-haspopup="dialog" onClick={() => setShown(l)}>
+                      View profile<span className="visually-hidden"> of {l.name}</span> <span aria-hidden="true">→</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </li>
           ))}
         </ul>
       </div>
+      <InfoDialog item={shown && { image: shown.image, imageAlt: `Portrait of ${shown.name}`, eyebrow: shown.role, title: shown.name, text: shown.bio }} onClose={() => setShown(null)} />
     </section>
   );
 }

@@ -16,6 +16,7 @@ export interface SignUp {
   lastName?: string;
   phone?: string;
   business?: string;
+  query?: string;
 }
 
 export async function subscribe(db: Db, config: Config, input: SignUp, source: "home" | "footer"): Promise<void> {
@@ -30,6 +31,7 @@ export async function subscribe(db: Db, config: Config, input: SignUp, source: "
       last_name: input.lastName || existing?.last_name || "",
       phone: input.phone || existing?.phone || "",
       business: input.business || existing?.business || "",
+      query: input.query || existing?.query || "",
       source,
       status: "pending" as const,
       token_hash: hashToken(token),

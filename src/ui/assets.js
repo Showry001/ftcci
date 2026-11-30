@@ -155,7 +155,6 @@ export const icons = {
   event: {
     calendar: a("events/icon-calendar-gold.svg"),
     pin: a("events/icon-pin-gold.svg"),
-    check: a("events/detail-check.svg"),
     detailCalendar: a("events/detail-calendar.svg"),
     detailPin: a("events/detail-pin.svg"),
     detailStatus: a("events/detail-status.svg"),

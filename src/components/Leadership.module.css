@@ -37,15 +37,20 @@
   grid-template-columns: repeat(3, minmax(0, 275.3px));
   gap: 16px;
 }
+/* The card under the pointer (or keyboard focus) lifts; a card with a bio opens it when clicked. */
 .card {
+  position: relative;
   background: var(--navy-900);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
-.raised {
-  box-shadow: 0 0 7.07px rgba(0, 0, 0, 0.2);
+.card:hover,
+.card:has(.profile:focus-visible) {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -14px rgba(0, 18, 46, 0.5);
 }
 .photo {
   width: 100%;
@@ -82,6 +87,38 @@
   font-size: 9.19px;
   line-height: 16.8px;
   color: var(--white);
+}
+.profile {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--gold-500);
+}
+/* Stretches the button over the whole card. */
+.profile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.profile:focus-visible {
+  outline: none;
+}
+.card:has(.profile:focus-visible) {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover,
+  .card:has(.profile:focus-visible) {
+    transform: none;
+  }
 }
 
 @media (max-width: 1199px) {

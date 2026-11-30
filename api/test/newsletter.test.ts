@@ -37,6 +37,21 @@ describe("newsletter double opt-in", () => {
     assert.equal(again.statusCode, 400);
   });
 
+  it("keeps the visitor's query and passes it to staff", async () => {
+    const { app, mailer, transport } = await makeApp();
+    const query = "Looking for export promotion events.";
+    const res = await app.inject({ method: "POST", url: "/api/newsletter", payload: { data: { ...signUp, query }, source: "home", altcha: await proof(app) } });
+    assert.equal(res.statusCode, 202);
+    await mailer.flush();
+    assert.equal((await db.selectFrom("newsletter_subscribers").select("query").executeTakeFirstOrThrow()).query, query);
+    await app.inject({ method: "POST", url: "/api/newsletter/confirm", payload: { token: tokenFrom(transport.sent[0].text) } });
+    await mailer.flush();
+    assert.match(transport.sent[1].text, /Looking for export promotion events\./);
+
+    const tooLong = await app.inject({ method: "POST", url: "/api/newsletter", payload: { data: { ...signUp, query: "x".repeat(501) }, source: "home", altcha: await proof(app) } });
+    assert.equal(tooLong.statusCode, 400);
+  });
+
   it("answers the same way for addresses already on the list, without emailing them", async () => {
     const { app, mailer, transport } = await makeApp();
     await app.inject({ method: "POST", url: "/api/newsletter", payload: { data: { email: "x@example.com" }, source: "footer", altcha: await proof(app) } });

@@ -41,10 +41,6 @@
   background: none;
   transition: opacity var(--dur-hover) var(--ease-out);
 }
-.arrows button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
 .arrows img {
   width: 50px;
   height: 50px;
@@ -79,6 +75,7 @@
   user-select: none;
 }
 .slide {
+  position: relative;
   flex: 0 0 var(--slide-w);
   scroll-snap-align: start;
   display: grid;
@@ -128,6 +125,33 @@
 .copy p {
   font-size: 15px;
   line-height: 25px;
+}
+.more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--gold-500);
+}
+/* Stretches the button over the whole card. */
+.more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.more:focus-visible {
+  outline: none;
+}
+.slide:has(.more:focus-visible) {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 4px;
+}
+.slide:hover .more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Year scrubber: 316px per year, dot under each label, 278px rule between dots */

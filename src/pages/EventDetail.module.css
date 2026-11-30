@@ -69,81 +69,93 @@
   font-weight: 500;
   color: #1a3a6b;
 }
-.grid {
-  margin-top: 30px;
-  display: grid;
-  grid-template-columns: minmax(0, 710px) 387px;
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "about side"
-    "expect side";
-  gap: 0 42.4px;
-  padding: 0 15.8px 53px 31.8px; /* Figma's grid runs 16px past its right padding, keeping the text column at 710px */
+/* Event pages: a short navy banner with the name (news articles keep the photo banner above). */
+.banner {
+  background: var(--navy-900);
 }
-.aboutBlock {
-  grid-area: about;
-}
-.expectBlock {
-  grid-area: expect;
-}
-.grid h2 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 32px;
-  line-height: 59.85px;
-  color: var(--navy-900);
-}
-.about {
-  padding-top: 15.9px;
-  font-size: 16px;
-  line-height: 30.15px;
-  letter-spacing: -0.2px;
-  color: #4a5565;
-}
-.expectTitle {
-  margin-top: 48px;
-}
-.expect {
-  padding: 15.9px 0 42.4px;
+.bannerText {
+  width: min(1187px, 100% - 2 * var(--gutter));
+  margin-left: max(var(--gutter), calc((100% - 1440px) / 2 + 98px));
+  padding: 48px 24px 44px;
   display: flex;
   flex-direction: column;
-  gap: 10.6px;
+  align-items: flex-start;
+  gap: 16px;
 }
-.expect li {
-  display: flex;
-  gap: 10.6px;
-  font-size: 16px;
-  line-height: 26.5px;
-  letter-spacing: -0.2px;
-  color: #4a5565;
+.bannerText h1 {
+  max-width: 820px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 45px;
+  letter-spacing: 0.37px;
+  color: var(--white);
 }
-.expect img {
-  width: 18.55px;
-  height: 18.55px;
-  margin-top: 2.65px;
-  flex-shrink: 0;
+.bannerText p {
+  max-width: 720px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #ebebeb;
+}
+
+/* The flyer, in a tall 9:16 frame, beside the details card. */
+.layout {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 387px);
+  gap: 48px;
+  align-items: start;
+  padding: 0 24px 56px;
+}
+.flyer {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--navy-900);
+  box-shadow: 0 20px 40px -24px rgba(0, 18, 46, 0.45);
+}
+/* A flyer of another shape is shown whole, on a soft blurred copy of itself. */
+.flyerBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px) brightness(0.6);
+  transform: scale(1.15);
+}
+.flyerImg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .register {
-  display: inline-flex;
+  display: flex;
+  justify-content: center;
   align-items: center;
   gap: 10.6px;
-  padding: 13.25px 26.5px;
+  width: 100%;
+  margin-top: 26px;
+  padding: 13px 24px;
   border: 0;
   background: var(--yellow-500);
   border-radius: 10.6px;
   font-family: var(--font-sf);
   font-weight: 600;
-  font-size: 18.55px;
-  line-height: 26.5px;
+  font-size: 17px;
+  line-height: 24px;
   color: var(--navy-950);
   transition: filter 0.15s;
 }
 .register:hover {
   filter: brightness(0.95);
 }
+/* Stays in view while the flyer scrolls past. */
 .side {
-  grid-area: side;
-  align-self: start;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
   display: flex;
   flex-direction: column;
   gap: 21px;
@@ -155,7 +167,7 @@
   border-radius: 15.9px;
   filter: drop-shadow(0 1.3px 2px rgba(0, 0, 0, 0.1));
 }
-.details h3 {
+.details h2 {
   font-family: var(--font-sf);
   font-weight: 700;
   font-size: 18.55px;
@@ -222,10 +234,14 @@
   .inner {
     margin-inline: auto;
   }
-  .grid {
-    grid-template-columns: minmax(0, 1fr) 320px;
+  .layout {
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 32px;
     padding-inline: 0;
-    column-gap: 32px;
+  }
+  .bannerText {
+    margin-inline: auto;
+    padding-inline: 0;
   }
 }
 @media (max-width: 1023px) {
@@ -242,22 +258,40 @@
     min-height: 0;
     aspect-ratio: 16 / 9;
   }
-  /* Mobile frame order: about, event details + PDF, what to expect */
-  .grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    grid-template-areas:
-      "about"
-      "side"
-      "expect";
-    row-gap: 32px;
+  /* One column: the details card (date, venue, register) first, so it isn't below a tall flyer. */
+  .layout {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
   }
-  .expectTitle {
-    margin-top: 0;
+  .side {
+    position: static;
+    order: -1;
   }
 }
 /* Mobile event frame (390): Inter section headings, grey breadcrumb strip, full-width actions */
 @media (max-width: 767px) {
+  .bannerText {
+    padding: 36px 0 32px;
+    gap: 12px;
+  }
+  .bannerText h1 {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0;
+  }
+  .bannerText p {
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .layout {
+    margin-top: 24px;
+    gap: 24px;
+    padding-bottom: 40px;
+  }
+  .register {
+    border-radius: 8px;
+    font-size: 16px;
+  }
   .heroText {
     padding: 57px var(--gutter) 70px;
     gap: 16px;
@@ -292,29 +326,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .grid {
-    margin-top: 37px;
-    row-gap: 24px;
-  }
-  .grid h2 {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 20px;
-    line-height: 28px;
-  }
-  .grid .expectTitle {
-    margin-top: 36px;
-    font-size: 22px;
-  }
-  .about {
-    padding-top: 16px;
-    font-size: 14px;
-    line-height: 22px;
-  }
   .details {
     padding: 24px;
   }
-  .details h3 {
+  .details h2 {
     font-size: 15.8px;
     line-height: 22.6px;
   }
@@ -341,26 +356,5 @@
     padding: 10px 16px;
     font-size: 16px;
     line-height: 18.4px;
-  }
-  .expect {
-    padding: 16px 0 24px;
-    gap: 12px;
-  }
-  .expect li {
-    gap: 8px;
-    font-size: 14px;
-    line-height: 20px;
-  }
-  .expect img {
-    width: 14px;
-    height: 14px;
-    margin-top: 3px;
-  }
-  .register {
-    display: flex;
-    justify-content: center;
-    padding: 12.75px 24px;
-    border-radius: 8px;
-    font-size: 16px;
   }
 }

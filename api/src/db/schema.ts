@@ -38,6 +38,7 @@ export interface NewsletterSubscribersTable {
   last_name: string;
   phone: string;
   business: string;
+  query: string;
   source: "home" | "footer";
   status: ColumnType<SubscriberStatus, SubscriberStatus | undefined, SubscriberStatus>;
   token_hash: string | null;

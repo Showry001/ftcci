@@ -34,6 +34,8 @@ While you edit an existing item, the admin saves your changes by itself every fe
 
 **Policies** (Privacy Policy, Terms & Conditions, Refund Policy, Disclaimer and any you add) are linked at the bottom of every page, in the order of the list. Use the arrows to change the order.
 
+**Events** need a flyer: ideally portrait (9:16), for example 1080 × 1920 px. The event's page shows the flyer, never cropped, beside the date, venue and register button. Add a **Short description** too: search engines, link previews and screen readers use it, because they can't read the text on a flyer. The home page shows up to eight upcoming events in a sliding carousel; tick **Show first on the home page** to put an event at the front.
+
 ### Publishing later
 
 In the **Publishing** panel, choose a date and time under **Publish later** and press **Schedule**. The item publishes itself at that time. **Cancel schedule** stops it.
@@ -64,6 +66,7 @@ Every button that removes something asks you to confirm first.
 Good to know:
 
 - **The hero, the office bearers and the footer** can be edited wherever they appear. The footer is the same on every page, so changing it on one page changes it everywhere.
+- **Office bearers** can each have a **Short bio**. With one, visitors can click the card (home page and About page) to read it beside the photo.
 - **Who We Are and Member Benefits** on the home page each take up to six photos. With more than one, they change one after another with a slow fade.
 - **Vision and Mission** in Who We Are on the home page are the same text as on the About page, so changing them in one place changes both. Longer text shows the first four lines and a **Read more** link.
 - **The home page's Privilege Card** has its own label, heading, text and two buttons. A button shows only when it has both a label and a link.
@@ -92,6 +95,8 @@ Good to know:
 3. Set the status to **Contacted** or **Closed**, and add notes for your colleagues.
 
 If an email to the visitor couldn't be sent, the page says so; press **Try again**.
+
+**Newsletter** lists everyone who signed up for FTCCI updates, from the home page's Stay Connected form (with their query, if they wrote one) and from the footer.
 
 ## For Super Admins
 

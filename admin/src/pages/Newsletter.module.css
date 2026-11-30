@@ -1,0 +1,6 @@
+/* A visitor's query can run to a few lines; keep the column readable. */
+.query {
+  max-width: 280px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

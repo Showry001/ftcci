@@ -2,7 +2,7 @@ import { useState } from "react";
 import { isRouteErrorResponse, Link, useLoaderData, useRouteError } from "react-router";
 import { todayInIndia } from "../../shared/forms.js";
 import EventInterestForm from "../components/EventInterestForm.jsx";
-import { CoverImage } from "../components/Img.jsx";
+import Img from "../components/Img.jsx";
 import { isPreview, item } from "../lib/content.server.js";
 import { dayMonthYear, timeRange } from "../lib/format.js";
 import { icons } from "../ui/assets.js";
@@ -33,6 +33,8 @@ export function ErrorBoundary() {
   throw error;
 }
 
+// An event: a short banner with its name, then the flyer (shown whole) beside a card with the date, venue,
+// status and the way to register, as on the old ftcci.in event pages.
 export default function EventDetail() {
   const { event: ev, upcoming } = useLoaderData();
   const [registering, setRegistering] = useState(false);
@@ -45,13 +47,12 @@ export default function EventDetail() {
 
   return (
     <>
-      <section className={styles.hero}>
-        <div className={styles.heroText}>
+      <section className={styles.banner}>
+        <div className={styles.bannerText}>
           {ev.category && <span className={styles.tag}>{ev.category}</span>}
           <h1>{ev.title}</h1>
-          {(ev.intro || ev.subtitle) && <p>{ev.intro || ev.subtitle}</p>}
+          {ev.subtitle && <p>{ev.subtitle}</p>}
         </div>
-        <CoverImage media={ev.image} alt={ev.title} className={styles.heroImg} sizes="(min-width: 1200px) 727px, 100vw" loading="eager" />
       </section>
 
       <section className={styles.body}>
@@ -64,44 +65,22 @@ export default function EventDetail() {
             <span aria-current="page">{ev.title}</span>
           </nav>
 
-          <div className={styles.grid}>
-            <div className={styles.aboutBlock}>
-              {ev.about && (
-                <>
-                  <h2>About This Event</h2>
-                  <p className={styles.about}>{ev.about}</p>
-                </>
-              )}
-            </div>
-            <div className={styles.expectBlock}>
-              {ev.expect?.length > 0 && (
-                <>
-                  <h2 className={styles.expectTitle}>What to Expect</h2>
-                  <ul className={styles.expect}>
-                    {ev.expect.map((x) => (
-                      <li key={x}>
-                        <img src={eventIcons.check} alt="" width="18.5" height="18.5" />
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {upcoming &&
-                (ev.registrationUrl ? (
-                  <a className={styles.register} href={ev.registrationUrl} target="_blank" rel="noreferrer">
-                    Register <span aria-hidden="true">→</span>
-                  </a>
-                ) : (
-                  <button type="button" className={styles.register} onClick={() => setRegistering(true)}>
-                    Register Interest <span aria-hidden="true">→</span>
-                  </button>
-                ))}
+          <div className={styles.layout}>
+            {/* The flyer carries the event's details; its description is read out to screen readers. */}
+            <div className={styles.flyer}>
+              <Img className={styles.flyerBg} media={ev.image} alt="" aria-hidden="true" loading="eager" sizes="(min-width: 768px) 420px, 100vw" />
+              <Img
+                className={styles.flyerImg}
+                media={ev.image}
+                alt={ev.intro ? `Flyer for ${ev.title}: ${ev.intro}` : `Flyer for ${ev.title}`}
+                loading="eager"
+                sizes="(min-width: 768px) 420px, 100vw"
+              />
             </div>
 
             <aside className={styles.side}>
               <div className={styles.details}>
-                <h3>Event Details</h3>
+                <h2>Event Details</h2>
                 <dl>
                   {facts.map((f) => (
                     <div key={f.label}>
@@ -115,6 +94,17 @@ export default function EventDetail() {
                     </div>
                   ))}
                 </dl>
+                {upcoming &&
+                  (ev.registrationUrl ? (
+                    <a className={styles.register} href={ev.registrationUrl} target="_blank" rel="noreferrer">
+                      Register <span aria-hidden="true">→</span>
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <button type="button" className={styles.register} onClick={() => setRegistering(true)}>
+                      Register Interest <span aria-hidden="true">→</span>
+                    </button>
+                  ))}
               </div>
               {ev.brochure && (
                 <a className={styles.pdf} href={ev.brochure.url} target="_blank" rel="noreferrer">Download PDF<span className="visually-hidden"> (opens in a new tab)</span></a>

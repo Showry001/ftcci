@@ -429,21 +429,24 @@
      "role": "Senior Vice President, FTCCI",
      "image": {
       "$asset": "leadership/senior-vice-president.png"
-     }
+     },
+     "bio": "Srinivas Garimella was elected Senior Vice President of FTCCI in July 2026, after serving as Vice President in 2025\u201326. An entrepreneur, industrialist and strategic advisor, he brings wide experience across manufacturing, automation, logistics and food technology, and is a Director of Daifuku Intralogistics India Pvt Ltd. He has served FTCCI as a Managing Committee member and as Chairman of its Industrial Development Committee."
     },
     {
      "name": "Mr. K. K. Maheshwari",
      "role": "President, FTCCI",
      "image": {
       "$asset": "leadership/president.png"
-     }
+     },
+     "bio": "Krishna Kumar Maheshwari was elected President of FTCCI in July 2026, after serving as Vice-President (2024\u201325) and Senior Vice-President (2025\u201326). An entrepreneur and financial-sector leader with over four decades of business experience, he is Chairman and Managing Director of CIL Securities, a diversified financial services company. He is a Past President and Director of the Association of National Stock Exchange Members of India (ANMI) and a Past President of the Depository Participants Association of India."
     },
     {
      "name": "Mr. Vinod Kumar Agarwal",
      "role": "Vice President, FTCCI",
      "image": {
       "$asset": "leadership/vice-president.png"
-     }
+     },
+     "bio": "Vinod Kumar Agarwal is Vice President of FTCCI and a long-standing member of its Managing Committee, where he represents Mahalakshmi Profiles Pvt. Ltd., a metals manufacturing company."
     }
    ],
    "committeeImage": {
@@ -2263,13 +2266,6 @@
       "$asset": "events/women-empowerment.png"
      },
      "intro": "A platform bringing together business leaders, entrepreneurs, policymakers, and professionals to discuss women\u2019s leadership, entrepreneurship, economic participation, and opportunities for inclusive growth.",
-     "about": "The International Conference on Women Empowerment brings together women entrepreneurs, policymakers, MSMEs, industry leaders, investors, academicians, innovators and global experts to explore new pathways for women\u2019s economic empowerment and leadership.",
-     "expect": [
-      "Keynote addresses from industry leaders and policymakers",
-      "Panel discussions on current business trends and opportunities",
-      "Networking sessions with 500+ business professionals",
-      "Exhibition area showcasing innovative products and services"
-     ],
      "featured": true
     }
    },
@@ -2292,14 +2288,7 @@
        "h": 0.8845643520566121
       }
      },
-     "intro": "Discover innovative urban farming and kitchen gardening solutions for healthier, more sustainable city living.",
-     "about": "Urban Farming & Kitchen Gardening Expo 2026 brings together urban farming enthusiasts, growers, businesses, and experts to explore sustainable ways of growing fresh food in urban spaces.",
-     "expect": [
-      "Urban farming and kitchen gardening solutions",
-      "Innovative gardening products and techniques",
-      "Expert insights on sustainable cultivation",
-      "Ideas for growing fresh food at home"
-     ]
+     "intro": "Discover innovative urban farming and kitchen gardening solutions for healthier, more sustainable city living."
     }
    },
    {
@@ -2319,14 +2308,7 @@
        "h": 0.9852216748768474
       }
      },
-     "intro": "Annual General Meeting 2026 brings FTCCI members together to review the Chamber\u2019s activities and achievements, discuss key priorities, and outline the direction for the year ahead.",
-     "about": "The Annual General Meeting brings FTCCI members together to review the Federation\u2019s activities and achievements, consider the annual report and financial statements, and discuss key matters concerning the Federation.",
-     "expect": [
-      "Keynote addresses from industry leaders and policymakers",
-      "Panel discussions on current business trends and opportunities",
-      "Networking sessions with 500+ business professionals",
-      "Exhibition area showcasing innovative products and services"
-     ]
+     "intro": "Annual General Meeting 2026 brings FTCCI members together to review the Chamber\u2019s activities and achievements, discuss key priorities, and outline the direction for the year ahead."
     }
    },
    {

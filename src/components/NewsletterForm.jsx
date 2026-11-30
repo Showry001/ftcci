@@ -13,7 +13,7 @@ const fields = [
   { name: "email", placeholder: "Email Address *", icon: "✉", iconLarge: true, required: true, type: "email", autoComplete: "email", maxLength: 254 },
   { name: "business", placeholder: "Business / Occupation", icon: "🏢", required: false, type: "text", autoComplete: "organization", maxLength: 150 },
 ];
-const order = [...fields.map((f) => f.name), "consent"];
+const order = [...fields.map((f) => f.name), "query", "consent"];
 
 export default function NewsletterForm({ perks }) {
   const [values, setValues] = useState({});
@@ -81,6 +81,21 @@ export default function NewsletterForm({ perks }) {
             <Field key={f.name} f={f} values={values} setValues={setValues} invalid={status?.field === f.name} />
           ))}
         </div>
+        {/* Why the visitor is signing up; FTCCI sees it in the admin's Newsletter list. */}
+        <label className={`${styles.field} ${styles.queryField}`}>
+          <span className="visually-hidden">Your query (optional)</span>
+          <span className={styles.icon} aria-hidden="true">💬</span>
+          <textarea
+            name="query"
+            rows={2}
+            maxLength={500}
+            placeholder="Your query (optional): what would you like to hear from FTCCI about?"
+            aria-invalid={status?.field === "query" || undefined}
+            aria-describedby={status?.field === "query" ? "newsletter-status" : undefined}
+            value={values.query || ""}
+            onChange={(e) => setValues((v) => ({ ...v, query: e.target.value }))}
+          />
+        </label>
         <div className={styles.bottom}>
           <label className={styles.consent}>
             <input name="consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)}

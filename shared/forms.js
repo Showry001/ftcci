@@ -145,6 +145,7 @@ export const forms = {
       phone: { kind: "phone", label: "Phone number", required: true },
       email: { kind: "email", label: "Email address", required: true },
       business: { kind: "text", label: "Business / occupation", max: 150 },
+      query: { kind: "text", label: "Your query", max: 500, multiline: true },
       consent: { kind: "accept", label: "Consent", message: "Please agree to receive updates to continue." },
     },
   },

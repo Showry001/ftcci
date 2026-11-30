@@ -7,6 +7,9 @@ import * as m003 from "./migrations/003_staff.ts";
 import * as m004 from "./migrations/004_home_photo_lists.ts";
 import * as m005 from "./migrations/005_home_privilege_card_text.ts";
 import * as m006 from "./migrations/006_services_and_press_kit.ts";
+import * as m007 from "./migrations/007_office_bearer_bios.ts";
+import * as m008 from "./migrations/008_event_flyer_pages.ts";
+import * as m009 from "./migrations/009_newsletter_query.ts";
 import type { Database, Db } from "./schema.ts";
 
 // Dates stay "YYYY-MM-DD" strings (no time zone shifts) and byte counts come back as numbers.
@@ -19,7 +22,7 @@ export function createDb(connectionString: string): Db {
 }
 
 // Migrations are listed here rather than read from disk, so a deploy can't pick up stray files.
-const migrations = { "001_forms": m001, "002_content": m002, "003_staff": m003, "004_home_photo_lists": m004, "005_home_privilege_card_text": m005, "006_services_and_press_kit": m006 };
+const migrations = { "001_forms": m001, "002_content": m002, "003_staff": m003, "004_home_photo_lists": m004, "005_home_privilege_card_text": m005, "006_services_and_press_kit": m006, "007_office_bearer_bios": m007, "008_event_flyer_pages": m008, "009_newsletter_query": m009 };
 
 export async function migrate(db: Db): Promise<string[]> {
   const migrator = new Migrator({ db, provider: { getMigrations: async () => migrations } });

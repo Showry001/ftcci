@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { api, formatDate, query } from "../api.js";
 import { Message, PageHead, Pagination, Pill, SearchBox, Select } from "../ui.jsx";
 import ui from "../ui.module.css";
+import styles from "./Newsletter.module.css";
 
 const statuses = [
   { value: "confirmed", label: "Confirmed" },
@@ -53,7 +54,7 @@ export default function Newsletter() {
 
   return (
     <>
-      <PageHead title="Newsletter" intro="People who signed up for FTCCI updates. Only confirmed addresses have clicked the link in their confirmation email." />
+      <PageHead title="Newsletter" intro="People who signed up for FTCCI updates, from the home page's Stay Connected form and the footer. Only confirmed addresses have clicked the link in their confirmation email." />
       <div className={ui.filters}>
         <SearchBox label="Search subscribers" value={search} onChange={setSearch} />
         <Select label="Status" value={status} onChange={(v) => update({ status: v, page: "" })} options={options} />
@@ -69,6 +70,7 @@ export default function Newsletter() {
               <th scope="col">Email</th>
               <th scope="col">Phone</th>
               <th scope="col">Business / occupation</th>
+              <th scope="col">Query</th>
               <th scope="col">Signed up</th>
               <th scope="col">Status</th>
             </tr>
@@ -82,6 +84,7 @@ export default function Newsletter() {
                 <td data-label="Email">{s.email}</td>
                 <td data-label="Phone">{s.phone || "—"}</td>
                 <td data-label="Business / occupation">{s.business || "—"}</td>
+                <td data-label="Query" className={styles.query}>{s.query || "—"}</td>
                 <td data-label="Signed up">
                   <span>{formatDate(s.created_at)}</span>
                   <span className={ui.secondary}>{s.source === "home" ? "Home page" : "Footer"}</span>

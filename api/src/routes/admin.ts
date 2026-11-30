@@ -211,12 +211,12 @@ export async function adminRoutes(app: FastifyInstance, { db, config, mailer }: 
       const term = q?.trim();
       if (term) {
         const pattern = like(term);
-        query = query.where((eb) => eb.or(["email", "first_name", "last_name", "business"].map((col) => eb(sql.ref(col), "ilike", pattern))));
+        query = query.where((eb) => eb.or(["email", "first_name", "last_name", "business", "query"].map((col) => eb(sql.ref(col), "ilike", pattern))));
       }
       const counts = await query.select(["status", (eb) => eb.fn.countAll<string>().as("n")]).groupBy("status").execute();
       const filtered = status ? query.where("status", "=", status) : query;
       const items = await filtered
-        .select(["id", "email", "first_name", "last_name", "phone", "business", "source", "status", "confirmed_at", "created_at"])
+        .select(["id", "email", "first_name", "last_name", "phone", "business", "query", "source", "status", "confirmed_at", "created_at"])
         .orderBy("created_at", "desc")
         .orderBy("id", "desc")
         .limit(PAGE_SIZE)
