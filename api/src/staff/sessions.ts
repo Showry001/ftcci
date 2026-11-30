@@ -9,6 +9,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { Config } from "../config.ts";
 import type { Db, StaffRole, StaffUser } from "../db/schema.ts";
+import { deskOf } from "./roles.ts";
 
 export const IDLE_MS = 8 * 3600_000;
 const TOUCH_MS = 60_000;
@@ -138,4 +139,9 @@ export function requireStaff(db: Db, config: Config) {
 /** preHandler for actions only a Super Admin may take. */
 export async function superAdminOnly(req: FastifyRequest, reply: FastifyReply) {
   if (req.staff?.role !== "super_admin") return reply.code(403).send({ error: "forbidden", message: "Only a Super Admin can do this." });
+}
+
+/** preHandler for everything beyond one desk's submissions: content, media, the dashboard, the newsletter. */
+export async function adminsOnly(req: FastifyRequest, reply: FastifyReply) {
+  if (!req.staff || deskOf(req.staff.role)) return reply.code(403).send({ error: "forbidden", message: "Your account can't open this. Ask a Super Admin if you need it." });
 }

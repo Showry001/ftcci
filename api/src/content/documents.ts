@@ -37,6 +37,10 @@ const canonical = (v: unknown): string =>
   : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical((v as Data)[k])}`).join(",")}}`
   : JSON.stringify(v ?? null);
 export const sameContent = (a: unknown, b: unknown) => canonical(a) === canonical(b);
+// The part of a document the website can show. Staff-only fields (an event's committee) don't count as
+// unpublished changes, so setting one never asks staff to publish.
+const shown = (type: ContentType, data: Data) =>
+  Object.fromEntries(Object.entries(data).filter(([name]) => !(contentTypes[type].fields as Record<string, any>)[name]?.internal));
 
 export const slugify = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "item";
@@ -132,15 +136,37 @@ export async function getSingle(db: Db, type: ContentType): Promise<Document> {
   return db.insertInto("documents").values({ type, slug: null, data: "{}", published_data: null, title: contentTypes[type].label, sort_date: null, publish_at: null, published_at: null }).returningAll().executeTakeFirstOrThrow();
 }
 
-function validated(type: ContentType, data: unknown, publish: boolean) {
-  const { ok, values, errors } = validateContent(type, data, { publish });
+/**
+ * Option lists that come from other content. An event's committee is one of the expert committees on
+ * the Services page, as published (or as saved, before the page is first published).
+ */
+export async function choiceLists(db: Db): Promise<Record<string, string[]>> {
+  const services = await db.selectFrom("documents").select(["data", "published_data"]).where("type", "=", "services").where("slug", "is", null).where("deleted_at", "is", null).executeTakeFirst();
+  const committees = (services?.published_data ?? services?.data)?.expertCommittees;
+  return { committees: Array.isArray(committees) ? committees.filter((c: unknown) => typeof c === "string") : [] };
+}
+
+// A choice already stored on the document stays valid after its list changes (say a committee is renamed
+// on the Services page), so saving, publishing or scheduled publishing never fails over it. New picks
+// must come from the list.
+async function validated(db: Db, type: ContentType, data: unknown, publish: boolean, current?: Document) {
+  const listed = Object.entries(contentTypes[type].fields as Record<string, any>).filter(([, spec]) => spec.optionsFrom);
+  const choices: Record<string, string[]> = {};
+  if (listed.length) {
+    const lists = await choiceLists(db);
+    for (const [name, spec] of listed) {
+      const kept = [current?.data?.[name], current?.published_data?.[name]].filter((v) => typeof v === "string");
+      choices[spec.optionsFrom] = [...(lists[spec.optionsFrom] ?? []), ...kept];
+    }
+  }
+  const { ok, values, errors } = validateContent(type, data, { publish, choices });
   if (!ok) throw new ContentError(publish ? "Please complete the highlighted fields before publishing." : "Please correct the highlighted fields.", 400, errors);
   return cleanRich(type, values);
 }
 
 export async function createDocument(db: Db, type: ContentType, data: unknown, slug?: string): Promise<Document> {
   if (!isCollection(type)) throw new ContentError("Use the page editor for this content.");
-  const values = validated(type, data, false);
+  const values = await validated(db, type, data, false);
   await checkMedia(db, type, values);
   const base = derived(type, values);
   if (slug !== undefined && !SLUG.test(slug)) throw new ContentError("The web address can use lowercase letters, numbers and hyphens.", 400, { slug: "Use lowercase letters, numbers and hyphens." });
@@ -160,7 +186,7 @@ export async function createDocument(db: Db, type: ContentType, data: unknown, s
 export async function saveDocument(db: Db, id: number, data: unknown, slug?: string): Promise<Document> {
   const doc = await getDocument(db, id);
   const type = doc.type as ContentType;
-  const values = validated(type, data, false);
+  const values = await validated(db, type, data, false, doc);
   await checkMedia(db, type, values);
   if (slug !== undefined && (doc.slug === null || !SLUG.test(slug))) throw new ContentError("The web address can use lowercase letters, numbers and hyphens.", 400, { slug: "Use lowercase letters, numbers and hyphens." });
   return db.transaction().execute(async (trx) => {
@@ -170,7 +196,7 @@ export async function saveDocument(db: Db, id: number, data: unknown, slug?: str
         data: JSON.stringify(values),
         ...derived(type, values),
         ...(slug !== undefined && slug !== doc.slug ? { slug: await uniqueSlug(trx, type, slug, id) } : {}),
-        has_changes: doc.published_data === null || !sameContent(values, doc.published_data),
+        has_changes: doc.published_data === null || !sameContent(shown(type, values), shown(type, doc.published_data)),
         updated_at: new Date(),
       })
       .where("id", "=", id)
@@ -199,7 +225,7 @@ async function setPublished(db: Db, doc: Document, values: Data, status: Documen
 export async function publishDocument(db: Db, id: number): Promise<Document> {
   const doc = await getDocument(db, id);
   const type = doc.type as ContentType;
-  const values = validated(type, doc.data, true);
+  const values = await validated(db, type, doc.data, true, doc);
   await checkMedia(db, type, values, { publish: true });
   return db.transaction().execute((trx) => setPublished(trx, doc, values, doc.status === "archived" ? "archived" : "published"));
 }
@@ -208,7 +234,7 @@ export async function scheduleDocument(db: Db, id: number, at: Date | null): Pro
   const doc = await getDocument(db, id);
   if (at) {
     if (at.getTime() < Date.now() + 60_000) throw new ContentError("Choose a time at least a minute from now.", 400, { publishAt: "Choose a later time." });
-    validated(doc.type as ContentType, doc.data, true);
+    await validated(db, doc.type as ContentType, doc.data, true, doc);
   }
   return db.updateTable("documents").set({ publish_at: at, updated_at: new Date() }).where("id", "=", id).returningAll().executeTakeFirstOrThrow();
 }
@@ -299,6 +325,8 @@ export async function withMedia(db: Db, config: Config, docs: { type: string; da
   const expand = (fields: Record<string, any>, source: Data): Data => {
     const out: Data = {};
     for (const [name, spec] of Object.entries(fields)) {
+      // Staff-only fields (an event's committee) never leave the admin.
+      if (spec.internal) continue;
       const value = source?.[name];
       if (spec.kind === "group") out[name] = expand(spec.fields, value ?? {});
       else if (spec.kind === "list") out[name] = (value ?? []).map((item: Data) => expand(spec.fields, item));

@@ -1,6 +1,7 @@
 // Branded emails, each with an HTML body and a plain-text version. Every value from a form is
 // escaped before it goes into HTML. Emails to visitors only repeat values picked from fixed lists
-// (halls, dates, categories) plus their name, so the forms can't be used to mail arbitrary text.
+// (halls, dates, categories) or taken from FTCCI's own content (the event title), never anything typed
+// into the form, so the forms can't be used to send someone a message of the sender's choosing.
 import { displayValue, forms } from "../../../shared/forms.js";
 
 export type FormName = "hallBooking" | "membership" | "eventInterest" | "contact";
@@ -149,7 +150,10 @@ export function staffNotification(form: FormName, reference: string, values: Val
     subject: `${title} ${reference} – ${oneLine(who.organisation || who.name, 60)}`,
     preheader: `${title} from ${oneLine(who.name, 60)}`,
     heading: `New ${title.toLowerCase()}`,
-    paragraphs: [`This came in through the website on ${formatIst(receivedAt)}. Reply to this email to answer ${who.name} directly.`],
+    paragraphs: [
+      `This came in through the website on ${formatIst(receivedAt)}. Reply to this email to answer ${who.name} directly.`,
+      "The details below were typed by the visitor and haven't been checked. Be careful with any links in them, and never send passwords or sign-in codes in a reply.",
+    ],
     reference,
     rows: allRows(form, values),
     footer: staffFooter,
@@ -163,11 +167,12 @@ const desks: Record<FormName, string> = {
   contact: "FTCCI: info@ftcci.in · +91 40 2339 5515",
 };
 
-export function visitorAcknowledgement(form: FormName, reference: string, values: Values, name: string): Email {
+export function visitorAcknowledgement(form: FormName, reference: string, values: Values): Email {
   const v = values as Record<string, any>;
-  const content: Record<FormName, { subject: string; intro: string; next: string; rows: Row[] }> = {
+  const content: Record<FormName, { subject: string; heading: string; intro: string; next: string; rows: Row[] }> = {
     hallBooking: {
       subject: "We've received your hall booking request",
+      heading: "Booking request received",
       intro: "Thank you for your hall booking request.",
       next: "This is an enquiry, not a confirmed booking. Our bookings team will check availability and contact you with the charges.",
       rows: [
@@ -178,6 +183,7 @@ export function visitorAcknowledgement(form: FormName, reference: string, values
     },
     membership: {
       subject: "We've received your membership application",
+      heading: "Application received",
       intro: "Thank you for applying for FTCCI membership.",
       next: "Our membership desk will contact you about the documents and fees needed to complete your application.",
       rows: [
@@ -187,6 +193,7 @@ export function visitorAcknowledgement(form: FormName, reference: string, values
     },
     eventInterest: {
       subject: "We've received your registration of interest",
+      heading: "Registration of interest received",
       intro: "Thank you for registering your interest.",
       next: "Our events team will be in touch with the details.",
       rows: [
@@ -196,6 +203,7 @@ export function visitorAcknowledgement(form: FormName, reference: string, values
     },
     contact: {
       subject: "We've received your message",
+      heading: "Message received",
       intro: "Thank you for writing to FTCCI.",
       next: "Our team will get back to you shortly.",
       rows: [["Subject", String(v.subject ?? "")]],
@@ -205,7 +213,7 @@ export function visitorAcknowledgement(form: FormName, reference: string, values
   return render({
     subject: `${c.subject} (${reference})`,
     preheader: `Your reference number is ${reference}.`,
-    heading: `Thank you, ${oneLine(name, 60)}`,
+    heading: c.heading,
     paragraphs: [`${c.intro} Please quote the reference number below if you contact us about it.`],
     reference,
     rows: c.rows.filter(([, value]) => value !== ""),

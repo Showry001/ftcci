@@ -87,6 +87,13 @@ export default function SubmissionDetail() {
         <span aria-hidden="true">←</span> {section.title}
       </Link>
       <PageHead title={s.reference} intro={`${forms[section.form].title} from ${s.name}, received ${formatDateTime(s.created_at)}`} />
+      {s.repeat_of && (
+        <Message>
+          This repeats <Link to={`/submissions/${type}/${s.repeat_of}`}>{s.repeat_of}</Link>:{" "}
+          {section.type === "event_interest" ? "the same email address registered for this event before." : "the same details were sent from this email address within a day."}
+          {emails.length === 0 && " Nobody was emailed about this one."}
+        </Message>
+      )}
 
       <div className={styles.grid}>
         <section className={styles.card} aria-labelledby="details-title">

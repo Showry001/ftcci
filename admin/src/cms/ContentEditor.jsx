@@ -197,7 +197,9 @@ function Editor({ type, id, meta }) {
     run("save", async () => {
       const view = await save();
       if (isNew) return goToSaved(view, { message: "Saved as a draft. It isn't on the website until you publish it." });
-      setMessage({ tone: "success", text: doc?.published ? "Changes saved. Publish them to update the website." : "Saved as a draft." });
+      // Staff-only fields (an event's committee) don't change the website, so they need no publishing.
+      const text = !view.published ? "Saved as a draft." : view.hasChanges ? "Changes saved. Publish them to update the website." : "Changes saved.";
+      setMessage({ tone: "success", text });
     });
 
   const publish = () =>

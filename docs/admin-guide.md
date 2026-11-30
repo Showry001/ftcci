@@ -34,7 +34,7 @@ While you edit an existing item, the admin saves your changes by itself every fe
 
 **Policies** (Privacy Policy, Terms & Conditions, Refund Policy, Disclaimer and any you add) are linked at the bottom of every page, in the order of the list. Use the arrows to change the order.
 
-**Events** need a flyer: ideally portrait (9:16), for example 1080 × 1920 px. The event's page shows the flyer, never cropped, beside the date, venue and register button. Add a **Short description** too: search engines, link previews and screen readers use it, because they can't read the text on a flyer. The home page shows up to eight upcoming events in a sliding carousel; tick **Show first on the home page** to put an event at the front.
+**Events** need a flyer: ideally portrait (9:16), for example 1080 × 1920 px. The event's page shows the flyer, never cropped, beside the date, venue and register button. Add a **Short description** too: search engines, link previews and screen readers use it, because they can't read the text on a flyer. The home page shows up to eight upcoming events in a sliding carousel; tick **Show first on the home page** to put an event at the front. **Committee (staff only)** records which expert committee is behind the event, chosen from the committees listed on the Services page. The website never shows it, and changing it doesn't need publishing; it lets you filter and export Event Interest by committee.
 
 ### Publishing later
 
@@ -96,12 +96,33 @@ Good to know:
 
 If an email to the visitor couldn't be sent, the page says so; press **Try again**.
 
+**Repeats:** when the same email address registers for the same event again, or any form is sent again with exactly the same details within a day, the new entry is saved with a **Repeat of FTCCI-…** label and nobody is emailed about it. The visitor sees the usual thank-you, so the website never reveals whether an address was used before. Open the first entry to see what was sent originally.
+
+### Event Interest
+
+The page has two tabs:
+
+- **Upcoming events** shows interest for events still to come, today's included.
+- **Archived** shows events that have passed or been archived. Each event's list moves there on its own the day after the event, or as soon as the event is archived in **Events**. Changing an event's web address doesn't separate it from its entries.
+
+Every filter can take several choices at once: tick as many **Events**, **Committees**, **Statuses** and **FTCCI member** answers as you need. With nothing ticked, a filter shows everything. You can also leave repeats out (or show only repeats) and choose a **Received from** and **Received to** date. **Clear filters** starts again.
+
+**Export CSV** (opens in Excel) and **Export JSON** download the entries the list currently shows, with every filter applied (up to 5,000 at a time). Staff notes aren't included. Each export is recorded in the activity log.
+
+Under **Archived**, the **Archived events** table lists each past event with its number of entries. **Show entries** filters the list to that event, and **CSV** or **JSON** exports that event's list on its own. A Super Admin can **Delete** an event's list once FTCCI no longer needs it: type the event's name to confirm. This permanently deletes the entries and the emails sent about them, and can't be undone, so export the list first. The activity log records only how many entries were deleted and for which event. Lists for upcoming events can't be deleted.
+
+**Who gets the email for each new submission:** hall booking requests go to every active **Hall Booking In-charge**, and membership applications to every active **Membership In-charge**. While a desk has no active in-charge, its email goes to the fixed address in the server settings instead. Event interest and contact messages always go to their fixed addresses.
+
 **Newsletter** lists everyone who signed up for FTCCI updates, from the home page's Stay Connected form (with their query, if they wrote one) and from the footer.
 
 ## For Super Admins
 
 - **Staff accounts:**
-  - Press **+ Add staff member**, enter their name and email, and choose **Admin** or **Super Admin**. They get an email explaining how to sign in.
+  - Press **+ Add staff member**, enter their name and email, and choose a role. They get an email explaining how to sign in.
+    - **Admin:** content, media, website submissions and the newsletter.
+    - **Super Admin:** everything an Admin can do, plus staff accounts, the activity log and the bin.
+    - **Hall Booking In-charge:** hall booking requests only. They see nothing else in the admin, and they receive the email for each new request.
+    - **Membership In-charge:** membership applications only, the same way.
   - **Disable** stops someone signing in straight away. Use it when a person leaves; **Enable** undoes it.
   - **Allow password** lifts a 15-minute password pause.
   - You can't change your own role or disable yourself; another Super Admin has to.

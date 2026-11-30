@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, formatDate, formatTime, query } from "../api.js";
-import { icons, sectionBySlug, statusLabel, statuses } from "../sections.js";
-import { Message, PageHead, Pagination, Pill, SearchBox, Select } from "../ui.jsx";
+import { useParams, useSearchParams } from "react-router-dom";
+import { api, query } from "../api.js";
+import { sectionBySlug, statuses } from "../sections.js";
+import { Message, PageHead, Pagination, SearchBox, Select } from "../ui.jsx";
 import ui from "../ui.module.css";
 import NotFound from "./NotFound.jsx";
+import SubmissionTable from "./SubmissionTable.jsx";
 
-// List of one kind of website submission (Figma "Desktop - 217" Events list layout).
+// List of one kind of website submission. Event Interest has its own page (EventInterest.jsx).
 export default function SubmissionList() {
   const { type } = useParams();
   const section = sectionBySlug[type];
@@ -64,63 +65,12 @@ export default function SubmissionList() {
 
       {error && <Message tone="error">{error}</Message>}
 
-      <div className={ui.card}>
-        <table className={ui.table}>
-          <thead>
-            <tr>
-              <th scope="col">Reference</th>
-              <th scope="col">From</th>
-              <th scope="col">Details</th>
-              <th scope="col">Contact</th>
-              <th scope="col">Received</th>
-              <th scope="col">Status</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data?.items.map((s) => (
-              <tr key={s.reference}>
-                <td data-label="Reference">
-                  <span className={`${ui.primary} ${ui.nowrap}`}>{s.reference}</span>
-                </td>
-                <td data-label="From">
-                  <span className={ui.primary}>{s.name}</span>
-                  {s.organisation && <span className={ui.secondary}>{s.organisation}</span>}
-                </td>
-                <td data-label="Details">{s.summary}</td>
-                <td data-label="Contact">
-                  <span>{s.email}</span>
-                  {s.phone && <span className={ui.secondary}>{s.phone}</span>}
-                </td>
-                <td data-label="Received">
-                  <span className={ui.iconLine}>
-                    <img src={icons.calendar} alt="" />
-                    {formatDate(s.created_at)}
-                  </span>
-                  <span className={ui.iconLine}>
-                    <img src={icons.clock} alt="" />
-                    {formatTime(s.created_at)}
-                  </span>
-                </td>
-                <td data-label="Status">
-                  <Pill tone={s.status}>{statusLabel[s.status]}</Pill>
-                </td>
-                <td>
-                  <Link to={`/submissions/${type}/${s.reference}`} className={ui.view}>
-                    <img src={icons.eye} alt="" width="15" height="11" /> View
-                  </Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {data && data.items.length === 0 && (
-          <p className={ui.empty}>
-            {q || status ? "Nothing matches these filters." : `No ${section.label.toLowerCase()} yet. New ones appear here as soon as they are sent.`}
-          </p>
-        )}
-        {!data && !error && <p className={ui.empty}>Loading…</p>}
-      </div>
+      <SubmissionTable
+        slug={type}
+        items={data?.items ?? null}
+        loading={!data && !error}
+        empty={q || status ? "Nothing matches these filters." : `No ${section.label.toLowerCase()} yet. New ones appear here as soon as they are sent.`}
+      />
       {data && <Pagination page={data.page} pageSize={data.pageSize} total={data.total} onPage={(p) => update({ page: String(p) })} />}
     </>
   );

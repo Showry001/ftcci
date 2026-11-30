@@ -60,7 +60,16 @@ Decisions that affect security, who made them, and what reduces the risk. The fi
   - logs redact the `Cookie` header and never contain codes or tokens.
 - **Audit:** the activity log records sign-ins, failed attempts, lockouts, and every publish, deletion, restore, upload and account change. The admin has no way to edit or delete entries.
 - **Page editor preview:** the website's preview bridge only runs inside a frame opened with a signed preview link and `edit=1`. It accepts messages only from the admin's address and only from its parent frame, and sends messages only there. The messages carry part names and "reload" requests, never content or credentials; drafts come from the server through the signed, one-hour link. In edit mode, links that would leave the page and form submissions are blocked.
-- **Soft delete:** deleted content and files go to a bin that a Super Admin can restore from. Accounts are disabled, never deleted.
+- **Soft delete:** deleted content and files go to a bin that a Super Admin can restore from. Accounts are disabled, never deleted. The one exception is an archived event's Event Interest list, which a Super Admin can delete permanently (personal data shouldn't be kept longer than needed); the activity log keeps only the count and the event's name.
+- **Public forms (spam, floods and phishing):**
+  - a hidden honeypot field and a self-hosted proof-of-work check (ALTCHA, single use) on every form;
+  - at most 5 form posts per visitor address in 10 minutes;
+  - at most 3 confirmation emails to one address an hour, whichever form they come from;
+  - a repeat (the same email for the same event, or the same details again within a day) is saved and labelled but emails nobody, so repeated posts can't flood staff inboxes;
+  - Event Interest is accepted only for a published, upcoming event without its own registration link, and the event's title comes from the database, never from the browser;
+  - emails to visitors carry nothing the visitor typed (not even their name), only values from fixed lists and FTCCI's own content, so the forms can't be used to send someone a message of the sender's choosing;
+  - staff notification emails say the details were typed by the visitor and warn about links in them, and every value is escaped.
+- **CSV exports** quote every cell and put an apostrophe before anything that starts like a spreadsheet formula.
 
 ## For Phase 5
 
@@ -68,3 +77,19 @@ Decisions that affect security, who made them, and what reduces the risk. The fi
 - Rate limits are kept in memory, so they assume one API instance. Set `TRUST_PROXY` behind Nginx so they see visitors' addresses.
 - No retention period has been set for the activity log yet; it will be part of the retention policy.
 - An optional IP allow-list for `/admin` at the Nginx level, if FTCCI wants the admin reachable only from its office.
+
+### Email from ftcci.in (FTCCI's IT or DNS provider)
+
+As of 30 Nov 2026, ftcci.in publishes an SPF record ending in `~all` and a DMARC record with `p=none`. That means mail providers still deliver email that falsely claims to come from an ftcci.in address, which is how phishing in FTCCI's name works. To close it:
+
+1. Make sure every service that sends as ftcci.in (the website's SMTP account, the mailbox provider, any bulk mailer) signs with DKIM and is listed in SPF.
+2. Read the DMARC reports already going to `dmarc-reports@ftcci.in` for a few weeks to confirm only those services send.
+3. Change DMARC to `p=quarantine`, then `p=reject`, and SPF to end in `-all`.
+
+### The server (whichever hosting FTCCI chooses)
+
+- SSH by key only: no password logins, no `root` login, and only named staff accounts. Consider a non-default port and fail2ban (or the host's equivalent) for repeated failures.
+- A firewall that opens only 80 and 443 to the internet, plus SSH limited to known addresses if possible. PostgreSQL and the API listen on localhost only.
+- Automatic security updates for the operating system, and Node.js kept on a supported version.
+- The API runs as its own unprivileged user; `api/.env` is readable only by that user.
+- Daily database and media backups, stored off the server, with a restore tested.

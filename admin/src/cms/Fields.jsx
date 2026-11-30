@@ -1,4 +1,5 @@
 import { Suspense, lazy, useRef, useState } from "react";
+import { useChoices } from "../choices.js";
 import { fileSize, uploadMedia } from "./media.js";
 import styles from "./Fields.module.css";
 
@@ -88,7 +89,9 @@ function Field({ spec, value, onChange, path, ctx }) {
       break;
     case "choice":
     case "icon":
-      input = (
+      input = spec.optionsFrom ? (
+        <ListedSelect list={spec.optionsFrom} value={value} onChange={onChange} common={common} />
+      ) : (
         <span className={styles.select}>
           <select {...common} value={value ?? ""} onChange={(e) => onChange(e.target.value || null)}>
             <option value="">Select…</option>
@@ -126,6 +129,27 @@ function Field({ spec, value, onChange, path, ctx }) {
       {spec.help && <p id={`${id}-help`} className={styles.help}>{spec.help}</p>}
       {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
     </div>
+  );
+}
+
+// A choice whose options come from other content (an event's committee, from the Services page). A
+// value that has since left the list stays shown, so nothing changes until staff pick another.
+function ListedSelect({ list, value, onChange, common }) {
+  const { items, error } = useChoices(list);
+  const kept = value && !items?.includes(value);
+  return (
+    <>
+      <span className={styles.select}>
+        <select {...common} value={value ?? ""} onChange={(e) => onChange(e.target.value || null)}>
+          <option value="">{items ? "Select…" : "Loading…"}</option>
+          {kept && <option value={value}>{items ? `${value} (no longer in the list)` : value}</option>}
+          {items?.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+      </span>
+      {error && <p className={styles.error}>{error}</p>}
+    </>
   );
 }
 

@@ -47,6 +47,15 @@ export const contentTypes = {
       registrationUrl: url("Registration link"),
       brochure: file("Brochure (PDF)", { accept: ["pdf"] }),
       featured: { kind: "boolean", label: "Show first on the home page", help: "Featured events come first in the home page carousel." },
+      // Only staff see it: the website never shows or receives it.
+      committee: {
+        kind: "choice",
+        label: "Committee (staff only)",
+        options: [],
+        optionsFrom: "committees",
+        internal: true,
+        help: "The expert committee behind this event, from the list on the Services page. It isn't shown on the website; it lets you filter and export Event Interest by committee.",
+      },
     },
   },
   article: {

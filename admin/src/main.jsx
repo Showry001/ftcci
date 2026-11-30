@@ -6,7 +6,7 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./styles.css";
-import Auth, { RequireStaff, SuperAdminOnly } from "./auth.jsx";
+import Auth, { AdminsOnly, OwnDesk, RequireStaff, SuperAdminOnly } from "./auth.jsx";
 import ContentEditor from "./cms/ContentEditor.jsx";
 import ContentList from "./cms/ContentList.jsx";
 import MediaLibrary from "./cms/MediaLibrary.jsx";
@@ -17,6 +17,7 @@ import Account from "./pages/Account.jsx";
 import Activity from "./pages/Activity.jsx";
 import Bin from "./pages/Bin.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import EventInterest from "./pages/EventInterest.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
 import Newsletter from "./pages/Newsletter.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -27,6 +28,8 @@ import SubmissionDetail from "./pages/SubmissionDetail.jsx";
 import SubmissionList from "./pages/SubmissionList.jsx";
 
 const superAdmin = (element) => <SuperAdminOnly>{element}</SuperAdminOnly>;
+const admins = (element) => <AdminsOnly>{element}</AdminsOnly>;
+const ownDesk = (element) => <OwnDesk>{element}</OwnDesk>;
 
 const router = createBrowserRouter(
   [
@@ -37,19 +40,21 @@ const router = createBrowserRouter(
         { path: "forgot-password", element: <ForgotPassword /> },
         { path: "reset-password", element: <ResetPassword /> },
         // The page editor fills the screen, without the admin's sidebar.
-        { path: "pages/:view", element: <RequireStaff><PageEditor /></RequireStaff> },
+        { path: "pages/:view", element: <RequireStaff>{admins(<PageEditor />)}</RequireStaff> },
         {
           element: <Layout />,
           children: [
-            { index: true, element: <Dashboard /> },
-            { path: "content/:type", element: <ContentList /> },
-            { path: "content/:type/new", element: <ContentEditor /> },
-            { path: "content/:type/:id", element: <ContentEditor /> },
-            { path: "pages", element: <PagesIndex /> },
-            { path: "media", element: <MediaLibrary /> },
-            { path: "submissions/:type", element: <SubmissionList /> },
-            { path: "submissions/:type/:reference", element: <SubmissionDetail /> },
-            { path: "newsletter", element: <Newsletter /> },
+            { index: true, element: admins(<Dashboard />) },
+            { path: "content/:type", element: admins(<ContentList />) },
+            { path: "content/:type/new", element: admins(<ContentEditor />) },
+            { path: "content/:type/:id", element: admins(<ContentEditor />) },
+            { path: "pages", element: admins(<PagesIndex />) },
+            { path: "media", element: admins(<MediaLibrary />) },
+            // Ranked above submissions/:type. It has no :type, so OwnDesk sends any in-charge to their own desk.
+            { path: "submissions/event-interest", element: ownDesk(<EventInterest />) },
+            { path: "submissions/:type", element: ownDesk(<SubmissionList />) },
+            { path: "submissions/:type/:reference", element: ownDesk(<SubmissionDetail />) },
+            { path: "newsletter", element: admins(<Newsletter />) },
             { path: "account", element: <Account /> },
             { path: "staff", element: superAdmin(<Staff />) },
             { path: "activity", element: superAdmin(<Activity />) },

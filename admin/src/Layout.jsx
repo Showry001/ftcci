@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { api } from "./api.js";
-import { RequireStaff, roleLabel, useAuth } from "./auth.jsx";
+import { RequireStaff, deskOf, roleLabel, useAuth } from "./auth.jsx";
 import { sections } from "./sections.js";
 import styles from "./Layout.module.css";
 
@@ -26,7 +26,7 @@ const SummaryContext = createContext({ summary: null, refresh: () => {} });
 export const useSummary = () => useContext(SummaryContext);
 
 // Sidebar and top bar from the Figma admin screens (2538:43797, 2538:44033). Only working sections are
-// listed; the Administration group is for Super Admins.
+// listed; the Administration group is for Super Admins, and an in-charge sees only their own desk.
 export default function Layout() {
   return (
     <RequireStaff>
@@ -50,8 +50,28 @@ function NavList({ items }) {
   );
 }
 
+// Website submissions, with the number of New ones.
+function SubmissionNav({ items, summary }) {
+  return (
+    <ul className={styles.nav}>
+      {items.map((s) => (
+        <li key={s.slug}>
+          <NavLink to={`/submissions/${s.slug}`} className={({ isActive }) => (isActive ? styles.active : undefined)}>
+            <img src={s.icon} alt="" width="20" height="20" />
+            <span>{s.label}</span>
+            {summary?.new[s.type] > 0 && (
+              <span className={styles.count} aria-label={`${summary.new[s.type]} new`}>{summary.new[s.type]}</span>
+            )}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Shell() {
   const { user } = useAuth();
+  const desk = deskOf(user);
   const [summary, setSummary] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -66,33 +86,28 @@ function Shell() {
     <SummaryContext.Provider value={{ summary, refresh }}>
       <div className={styles.shell}>
         <aside id="admin-menu" className={styles.sidebar} data-open={menuOpen || undefined}>
-          <nav aria-label="Admin sections">
-            <NavList items={[{ to: "/", end: true, label: "Dashboard", icon: navIcon("nav-dashboard") }]} />
-            <p className={styles.groupLabel}>Website content</p>
-            <NavList items={contentNav} />
-            <p className={styles.groupLabel}>Website submissions</p>
-            <ul className={styles.nav}>
-              {sections.map((s) => (
-                <li key={s.slug}>
-                  <NavLink to={`/submissions/${s.slug}`} className={({ isActive }) => (isActive ? styles.active : undefined)}>
-                    <img src={s.icon} alt="" width="20" height="20" />
-                    <span>{s.label}</span>
-                    {summary?.new[s.type] > 0 && (
-                      <span className={styles.count} aria-label={`${summary.new[s.type]} new`}>{summary.new[s.type]}</span>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-            <hr className={styles.divider} />
-            <NavList items={[{ to: "/newsletter", label: "Newsletter", icon: <MailIcon /> }]} />
-            {user.role === "super_admin" && (
-              <>
-                <p className={styles.groupLabel}>Administration</p>
-                <NavList items={adminNav} />
-              </>
-            )}
-          </nav>
+          {desk ? (
+            <nav aria-label="Admin sections">
+              <p className={styles.groupLabel}>Website submissions</p>
+              <SubmissionNav items={[desk]} summary={summary} />
+            </nav>
+          ) : (
+            <nav aria-label="Admin sections">
+              <NavList items={[{ to: "/", end: true, label: "Dashboard", icon: navIcon("nav-dashboard") }]} />
+              <p className={styles.groupLabel}>Website content</p>
+              <NavList items={contentNav} />
+              <p className={styles.groupLabel}>Website submissions</p>
+              <SubmissionNav items={sections} summary={summary} />
+              <hr className={styles.divider} />
+              <NavList items={[{ to: "/newsletter", label: "Newsletter", icon: <MailIcon /> }]} />
+              {user.role === "super_admin" && (
+                <>
+                  <p className={styles.groupLabel}>Administration</p>
+                  <NavList items={adminNav} />
+                </>
+              )}
+            </nav>
+          )}
         </aside>
         {menuOpen && <button type="button" className={styles.scrim} aria-label="Close menu" onClick={() => setMenuOpen(false)} />}
 

@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyReply } from "fastify";
-import { validate } from "../../../shared/forms.js";
+import { sql } from "kysely";
+import { todayInIndia, validate } from "../../../shared/forms.js";
 import type { Config } from "../config.ts";
 import { cached } from "../content/cache.ts";
 import type { Db } from "../db/schema.ts";
@@ -46,9 +47,28 @@ function hallNames(db: Db): Promise<string[]> {
   });
 }
 
+/**
+ * The event a visitor may register interest in: published (not archived), today or later, and without a
+ * registration link of its own, as on the event page. Its title is taken from here, never from the browser,
+ * so the thank-you email can't carry a made-up message.
+ */
+function openEvent(db: Db, slug: string) {
+  return db
+    .selectFrom("documents")
+    .select(["id", sql<string>`published_data->>'title'`.as("title")])
+    .where("type", "=", "event")
+    .where("slug", "=", slug)
+    .where("status", "=", "published")
+    .where("deleted_at", "is", null)
+    .where(sql<boolean>`published_data->>'date' >= ${todayInIndia()}`)
+    .where(sql<boolean>`coalesce(published_data->>'registrationUrl', '') = ''`)
+    .executeTakeFirst();
+}
+
 const BOT = "We couldn't accept this form. Please try again, or email info@ftcci.in.";
 const CHECK = "We couldn't confirm this request came from a person. Please try sending it again.";
 const FIX = "Please correct the highlighted details and try again.";
+const CLOSED = "Registration of interest for this event has closed. Please email info@ftcci.in if you need help.";
 
 export async function publicRoutes(app: FastifyInstance, { db, config, mailer }: { db: Db; config: Config; mailer: Mailer }) {
   app.get("/api/health", async () => {
@@ -73,9 +93,16 @@ export async function publicRoutes(app: FastifyInstance, { db, config, mailer }:
       const options = entry.form === "hallBooking" ? { halls: await hallNames(db) } : undefined;
       const { ok, values, errors } = validate(entry.form, req.body.data, { options });
       if (!ok) return reject(reply, 400, "invalid", FIX, errors);
+      let eventId: number | undefined;
+      if (entry.type === "event_interest") {
+        const event = await openEvent(db, values.event);
+        if (!event) return reject(reply, 400, "closed", CLOSED);
+        values.eventTitle = event.title;
+        eventId = event.id;
+      }
       if (!(await checkProof(db, config.altcha, req.body.altcha))) return reject(reply, 403, "verification", CHECK);
 
-      const reference = await createSubmission(db, config, entry, values);
+      const reference = await createSubmission(db, config, entry, values, { eventId });
       req.log.info({ reference, form: entry.form }, "Form submitted");
       void mailer.flush();
       return reply.code(201).send({ reference });

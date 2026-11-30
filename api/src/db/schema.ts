@@ -27,6 +27,10 @@ export interface SubmissionsTable {
   // Written as a JSON string; read back as the parsed object.
   data: ColumnType<Record<string, unknown>, string, string>;
   notes: ColumnType<string, string | undefined, string>;
+  /** Event Interest only: the event's document. Null once that document is gone for good. */
+  event_id: ColumnType<number | null, number | null | undefined, number | null>;
+  /** The reference of the first entry when this one repeats it. */
+  repeat_of: ColumnType<string | null, string | null | undefined, string | null>;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
 }
@@ -146,7 +150,7 @@ export interface JobsTable {
   finished_at: ColumnType<Date | null, never, Date | null>;
 }
 
-export type StaffRole = "super_admin" | "admin";
+export type StaffRole = "super_admin" | "admin" | "hall_booking_incharge" | "membership_incharge";
 export interface StaffUsersTable {
   id: Generated<number>;
   email: string;

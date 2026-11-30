@@ -1,5 +1,5 @@
-// Admin API for content, the media library and the bin. Every request needs a signed-in staff account;
-// restoring from the bin needs a Super Admin.
+// Admin API for content, the media library and the bin. Every request needs a signed-in Admin or Super
+// Admin (in-charges can't use any of it); restoring from the bin needs a Super Admin.
 import { randomBytes } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
@@ -21,7 +21,7 @@ import type { JobRunner } from "../jobs.ts";
 import { formatIst } from "../mail/templates.ts";
 import { MAX_UPLOAD, MediaError, mediaView, storeFile } from "../media/store.ts";
 import { audit } from "../staff/audit.ts";
-import { requireStaff, superAdminOnly } from "../staff/sessions.ts";
+import { adminsOnly, requireStaff, superAdminOnly } from "../staff/sessions.ts";
 
 const PAGE_SIZE = 25;
 // Publications and vacancies are ordered by hand, so they are listed on one page.
@@ -31,6 +31,7 @@ const idParam = { type: "object", required: ["id"], properties: { id: { type: "i
 
 export async function adminContentRoutes(app: FastifyInstance, { db, config, jobs }: { db: Db; config: Config; jobs: JobRunner }) {
   app.addHook("onRequest", requireStaff(db, config));
+  app.addHook("preHandler", adminsOnly);
   await app.register(multipart, { limits: { fileSize: MAX_UPLOAD, files: 1, fields: 4, fieldSize: 1000, parts: 5 } });
 
   app.setErrorHandler((error: Error & { statusCode?: number; validation?: unknown; code?: string }, req, reply) => {

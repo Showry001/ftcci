@@ -13,7 +13,7 @@ const MEDIA_KINDS = { image: "image", file: "file", video: "video" };
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const empty = (v) => v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0);
 
-function checkValue(spec, raw, publish, now) {
+function checkValue(spec, raw, publish, now, choices) {
   const need = () => (publish && spec.required ? { error: `${spec.label} is required.` } : { value: spec.kind === "boolean" ? false : null });
   switch (spec.kind) {
     case "text": {
@@ -54,9 +54,12 @@ function checkValue(spec, raw, publish, now) {
       return isPhone(value) ? { value } : { error: "Enter a valid phone number." };
     }
     case "choice":
-    case "icon":
+    case "icon": {
       if (empty(raw)) return need();
-      return spec.options.includes(raw) ? { value: raw } : { error: "Choose an option from the list." };
+      // Some lists come from other content (see choiceLists in api/src/content/documents.ts).
+      const options = spec.optionsFrom ? (choices[spec.optionsFrom] ?? []) : spec.options;
+      return options.includes(raw) ? { value: raw } : { error: "Choose an option from the list." };
+    }
     case "boolean":
       if (raw === undefined || raw === null) return { value: false };
       return typeof raw === "boolean" ? { value: raw } : { error: `${spec.label} is not valid.` };
@@ -78,7 +81,7 @@ function checkValue(spec, raw, publish, now) {
   }
 }
 
-function checkFields(fields, source, path, publish, now, values, errors) {
+function checkFields(fields, source, path, publish, now, choices, values, errors) {
   for (const [name, spec] of Object.entries(fields)) {
     let raw = isObject(source) ? source[name] : undefined;
     const at = path ? `${path}.${name}` : name;
@@ -88,7 +91,7 @@ function checkFields(fields, source, path, publish, now, values, errors) {
         continue;
       }
       values[name] = {};
-      checkFields(spec.fields, raw ?? {}, at, publish, now, values[name], errors);
+      checkFields(spec.fields, raw ?? {}, at, publish, now, choices, values[name], errors);
     } else if (spec.kind === "list") {
       if (raw === undefined || raw === null) raw = [];
       if (!Array.isArray(raw) || raw.some((item) => !isObject(item))) {
@@ -102,11 +105,11 @@ function checkFields(fields, source, path, publish, now, values, errors) {
       if (publish && spec.required && !raw.length) errors[at] = `${spec.label} needs at least one entry.`;
       values[name] = raw.map((item, i) => {
         const out = {};
-        checkFields(spec.fields, item, `${at}.${i}`, publish, now, out, errors);
+        checkFields(spec.fields, item, `${at}.${i}`, publish, now, choices, out, errors);
         return out;
       });
     } else {
-      const result = checkValue(spec, raw, publish, now);
+      const result = checkValue(spec, raw, publish, now, choices);
       if (result.error) errors[at] = result.error;
       else values[name] = result.value;
     }
@@ -116,13 +119,13 @@ function checkFields(fields, source, path, publish, now, values, errors) {
 /**
  * @param {keyof typeof contentTypes} type
  * @param {unknown} data
- * @param {{ publish?: boolean, now?: Date }} [options]
+ * @param {{ publish?: boolean, now?: Date, choices?: Record<string, string[]> }} [options]
  * @returns {{ ok: boolean, values: Record<string, any>, errors: Record<string, string> }}
  */
-export function validateContent(type, data, { publish = false, now = new Date() } = {}) {
+export function validateContent(type, data, { publish = false, now = new Date(), choices = {} } = {}) {
   const values = {};
   const errors = {};
-  checkFields(contentTypes[type].fields, isObject(data) ? data : {}, "", publish, now, values, errors);
+  checkFields(contentTypes[type].fields, isObject(data) ? data : {}, "", publish, now, choices, values, errors);
   if (type === "hero" && publish) {
     if (values.mode === "video" && !values.video) errors.video ??= "Choose a video, or switch to the image carousel.";
     if (values.mode === "carousel" && !values.slides?.length) errors.slides ??= "Add at least one carousel image.";

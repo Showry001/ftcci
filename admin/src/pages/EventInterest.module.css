@@ -1,0 +1,85 @@
+/* Event Interest: Upcoming / Archived tabs (as in the Media Library), the archived events and delete dialog. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 28px;
+  padding: 0 8px;
+}
+.tabs button {
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: 16px;
+  color: #687484;
+}
+.tabs button[aria-pressed="true"] {
+  border-bottom-color: #172566;
+  font-weight: 700;
+  color: #172566;
+}
+.help {
+  max-width: 760px;
+  margin-top: 14px;
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted-2);
+}
+.heading {
+  margin-top: 36px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--navy);
+}
+/* The card and filters sit close under their heading. */
+section.archived > div,
+div.near {
+  margin-top: 16px;
+}
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rowActions button {
+  background: #fff;
+  cursor: pointer;
+}
+.rowActions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.danger {
+  color: var(--red);
+}
+.clear {
+  align-self: center;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

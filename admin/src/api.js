@@ -38,6 +38,28 @@ async function request(base, method, path, body) {
   return json;
 }
 
+/** Saves a file the admin API sends (an export) under the name the server gives it. */
+export async function download(path) {
+  let res;
+  try {
+    res = await fetch(`/api/admin${path}`);
+  } catch {
+    throw new Error(OFFLINE);
+  }
+  if (!res.ok) {
+    const json = await res.json().catch(() => null);
+    if (res.status === 401) onSignedOut(json?.message);
+    throw new Error(json?.message ?? OFFLINE);
+  }
+  const name = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ?? "export";
+  const url = URL.createObjectURL(await res.blob());
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 const client = (base) => ({
   get: (path) => request(base, "GET", path),
   patch: (path, body) => request(base, "PATCH", path, body),
@@ -48,8 +70,12 @@ const client = (base) => ({
 export const api = client("/api/admin");
 export const auth = client("/api/auth");
 
+// A query string from an object. A list becomes the same name once per value (?status=new&status=closed).
 export const query = (params) => {
-  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== "" && v !== null));
+  const q = new URLSearchParams();
+  for (const [name, value] of Object.entries(params)) {
+    for (const v of Array.isArray(value) ? value : [value]) if (v !== undefined && v !== "" && v !== null) q.append(name, v);
+  }
   return q.size ? `?${q}` : "";
 };
 

@@ -9,10 +9,9 @@ import type { Mailer } from "../mail/outbox.ts";
 import { staffInvite } from "../mail/templates.ts";
 import { normalEmail } from "../staff/accounts.ts";
 import { audit } from "../staff/audit.ts";
+import { ROLES, roleLabel } from "../staff/roles.ts";
 import { endSessions, requireStaff, superAdminOnly } from "../staff/sessions.ts";
 
-const ROLES: StaffRole[] = ["super_admin", "admin"];
-const roleLabel: Record<StaffRole, string> = { super_admin: "Super Admin", admin: "Admin" };
 const idParam = { type: "object", required: ["id"], properties: { id: { type: "integer", minimum: 1 } } } as const;
 const cleanName = (s: string) => s.replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
 const like = (q: string) => `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;

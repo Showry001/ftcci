@@ -10,6 +10,8 @@ import styles from "./Staff.module.css";
 const roles = [
   { value: "admin", label: "Admin", help: "Content, media, website submissions and the newsletter." },
   { value: "super_admin", label: "Super Admin", help: "Everything an Admin can do, plus staff accounts, the activity log and restoring from the bin." },
+  { value: "hall_booking_incharge", label: "Hall Booking In-charge", help: "Hall booking requests only. Sees and handles them, and gets the email for each new one (instead of the fixed bookings address)." },
+  { value: "membership_incharge", label: "Membership In-charge", help: "Membership applications only. Sees and handles them, and gets the email for each new one (instead of the fixed membership address)." },
 ];
 
 // Staff accounts (Super Admins only). Accounts are disabled rather than deleted.

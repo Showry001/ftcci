@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { db, hallBooking, makeApp, proof, publishHalls, resetDb } from "./helpers.ts";
+import { addEvent, db, hallBooking, makeApp, proof, publishHalls, resetDb } from "./helpers.ts";
 
 const post = (app: any, form: string, payload: object, remoteAddress = "203.0.113.10") =>
   app.inject({ method: "POST", url: `/api/forms/${form}`, payload, remoteAddress });
@@ -78,8 +78,9 @@ describe("form submissions", () => {
 
   it("caps confirmation emails to one address at three an hour, but still saves and notifies staff", async () => {
     const { app, mailer, transport } = await makeApp();
-    const data = { name: "Asha", email: "asha@example.org", subject: "Events", message: "Hello", agree: true };
+    // Four different messages (the same one again would only be saved as a repeat).
     for (let i = 0; i < 4; i++) {
+      const data = { name: "Asha", email: "asha@example.org", subject: "Events", message: `Hello ${i}`, agree: true };
       assert.equal((await post(app, "contact", { data, altcha: await proof(app) }, `192.0.2.${i}`)).statusCode, 201);
     }
     await mailer.flush();
@@ -105,6 +106,7 @@ describe("form submissions", () => {
       address: "Plot 12, IDA Cherlapally", city: "Hyderabad", pin: "500051", email: "info@slp.example", repName: "K. Srinivas",
       repDesignation: "Director", repEmail: "k@slp.example", repMobile: "+91 90000 11122",
     };
+    await addEvent({ slug: "urban-farming-expo-2026", title: "Urban Farming Expo" });
     const event = { event: "urban-farming-expo-2026", eventTitle: "Urban Farming Expo", name: "Anita", email: "anita@example.org", mobile: "98480 00011", attendees: 2 };
     const refs = [
       (await post(app, "membership", { data: membership, altcha: await proof(app) })).json().reference,

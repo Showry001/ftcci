@@ -9,7 +9,7 @@ import { buildApp } from "../src/app.ts";
 import { loadConfig, type Config } from "../src/config.ts";
 import { bumpContentVersion } from "../src/content/cache.ts";
 import { createDb } from "../src/db/index.ts";
-import type { StaffUser } from "../src/db/schema.ts";
+import type { StaffRole, StaffUser } from "../src/db/schema.ts";
 import type { MailMessage, Transport } from "../src/mail/outbox.ts";
 
 export const db = createDb(process.env.TEST_DATABASE_URL!);
@@ -75,7 +75,7 @@ type App = Awaited<ReturnType<typeof buildApp>>["app"];
 export type Client = Awaited<ReturnType<typeof signedIn>>;
 let people = 0;
 
-export async function staffUser(role: "super_admin" | "admin" = "admin", values: { email?: string; name?: string } = {}) {
+export async function staffUser(role: StaffRole = "admin", values: { email?: string; name?: string } = {}) {
   people += 1;
   return db
     .insertInto("staff_users")
@@ -85,7 +85,7 @@ export async function staffUser(role: "super_admin" | "admin" = "admin", values:
 }
 
 /** A session for a new account of this role, made directly in the database. */
-export async function signedIn(app: App, role: "super_admin" | "admin" = "admin", user?: StaffUser) {
+export async function signedIn(app: App, role: StaffRole = "admin", user?: StaffUser) {
   const account = user ?? (await staffUser(role));
   const token = randomBytes(32).toString("base64url");
   const csrf = randomBytes(32).toString("base64url");
@@ -115,6 +115,19 @@ export async function publishHalls(names = HALLS) {
     .values({ type: "services", slug: null, status: "published", data, published_data: data, title: "Services page", sort_date: null, publish_at: null, published_at: new Date(), has_changes: false })
     .execute();
   bumpContentVersion();
+}
+
+/** An event straight in the database, published unless `status` says otherwise. */
+export async function addEvent({ slug, title = "Agri Summit", date = inDays(20), status = "published", ...rest }: { slug: string; title?: string; date?: string; status?: "draft" | "published" | "archived"; committee?: string; registrationUrl?: string }) {
+  const data = JSON.stringify({ title, date, ...rest });
+  const live = status !== "draft";
+  const row = await db
+    .insertInto("documents")
+    .values({ type: "event", slug, status, data, published_data: live ? data : null, title, sort_date: date, publish_at: null, published_at: live ? new Date() : null, has_changes: false })
+    .returning(["id", "slug"])
+    .executeTakeFirstOrThrow();
+  bumpContentVersion();
+  return { id: row.id, slug: row.slug!, key: `e:${row.id}` };
 }
 
 /** Fetches and solves a challenge the way the browser does. */
