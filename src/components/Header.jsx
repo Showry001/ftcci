@@ -36,11 +36,9 @@ export default function Header() {
             <img src={assets.logo} alt="FTCCI emblem" />
           </span>
           <span className={styles.brandText}>
-            The Federation of
+            The Federation of Telangana
             <br />
-            Telangana Chambers of
-            <br />
-            Commerce and Industry
+            Chambers of Commerce and Industry
           </span>
         </Link>
 
