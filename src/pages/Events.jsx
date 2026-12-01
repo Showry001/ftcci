@@ -1,5 +1,5 @@
 import { Link, useLoaderData, useSearchParams } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import Img, { CoverImage } from "../components/Img.jsx";
 import { list } from "../lib/content.server.js";
 import { dayMonthYear, timeRange } from "../lib/format.js";
@@ -110,7 +110,7 @@ export default function Events() {
 
   return (
     <>
-      <PageHero crumb="Home > Events" title="Events & Conference" />
+      <PageTitle crumb="Home > Events" title="Events & Conference" />
       <section className={`${styles.section} ${past ? styles.pastSection : ""}`}>
         <div className="container">
           <div className={styles.headRow}>

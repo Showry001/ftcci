@@ -1,6 +1,6 @@
 .section {
   background: var(--surface-cream);
-  padding: 43px 0;
+  padding: var(--section-y) 0;
 }
 .inner {
   width: min(1159px, 100% - 2 * var(--gutter));
@@ -105,7 +105,7 @@
 /* Mobile: card image sits between the heading and the copy */
 @media (max-width: 767px) {
   .section {
-    padding: 60px 13px;
+    padding: var(--section-y) 13px;
   }
   .inner {
     width: 100%;

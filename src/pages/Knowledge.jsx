@@ -1,5 +1,5 @@
 import { Link, useLoaderData } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import SubNav from "../components/common/SubNav.jsx";
 import useReader from "../components/useReader.jsx";
 import { IssueRow, KHeader, LatestIssue, PublicationCard, QuickLink } from "../components/common/KnowledgeCards.jsx";
@@ -27,7 +27,7 @@ export default function Knowledge() {
   const [reader, openReader] = useReader();
   return (
     <>
-      <PageHero crumb="Home > Knowledge Centre" title="Knowledge Centre" />
+      <PageTitle crumb="Home > Knowledge Centre" title="Knowledge Centre" />
       <SubNav items={subNav.knowledge} label="Knowledge Centre" />
 
       <section className={styles.review} data-edit="knowledge.review">

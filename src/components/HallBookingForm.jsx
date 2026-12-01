@@ -247,6 +247,10 @@ export default function HallBookingForm({ open, onClose }) {
           <Chips id="hb-catering" label="Catering / Serving" items={cateringOptions}
             isOn={(x) => v.catering.includes(x)} onPick={(x) => toggle("catering", x)}>
             <p className={`${styles.note} ${styles.noteTight}`}>* Eatables not allowed in Auditorium</p>
+            <p className={`${styles.note} ${styles.noteTight}`}>
+              * Catering is provided by outside vendors, and this list is only indicative. FTCCI will put you in touch
+              with its associated caterers.
+            </p>
           </Chips>
           <Chips id="hb-category" label="Organisation Category" items={organisationCategories}
             isOn={(x) => v.category === x} onPick={(x) => pick("category", x)} />
@@ -255,9 +259,9 @@ export default function HallBookingForm({ open, onClose }) {
 
       {step === 3 && (
         <>
-          <Field id="hb-company" label="Name of the Company *" strong>
+          <Field id="hb-company" label="Name / Organisation Name *" strong>
             <input
-              {...input("company", { required: true, placeholder: "Organisation / Company name", autoComplete: "organization" })}
+              {...input("company", { required: true, placeholder: "Your name, or your organisation's name", autoComplete: "organization" })}
               className={`${styles.input} ${styles.inputLg}`}
             />
           </Field>

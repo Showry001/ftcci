@@ -1,3 +1,4 @@
+import { articleTags } from "../../shared/content.js";
 import { Link } from "react-router";
 import { shortDate } from "../lib/format.js";
 import Img from "./Img.jsx";
@@ -23,7 +24,7 @@ export default function News({ articles }) {
             </div>
             <div className={styles.featuredBody}>
               <div className={styles.metaRow}>
-                <span className={styles.tag}>{featured.tag}</span>
+                <span className={styles.tag}>{articleTags[featured.tag] ?? featured.tag}</span>
                 <time className={styles.date} dateTime={featured.date}>{shortDate(featured.date)}</time>
               </div>
               <h3 className={styles.featuredTitle}>{featured.title}</h3>
@@ -36,7 +37,7 @@ export default function News({ articles }) {
                 <Img className={styles.thumb} media={n.image} alt="" sizes="160px" />
                 <div className={styles.itemBody}>
                   <div className={styles.metaRow}>
-                    <span className={`${styles.tag} ${styles.tagSm}`}>{n.tag}</span>
+                    <span className={`${styles.tag} ${styles.tagSm}`}>{articleTags[n.tag] ?? n.tag}</span>
                     <time className={`${styles.date} ${styles.dateSm}`} dateTime={n.date}>{shortDate(n.date)}</time>
                   </div>
                   <h3 className={styles.itemTitle}>{n.title}</h3>

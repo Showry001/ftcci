@@ -1,6 +1,6 @@
-/* Careers: no Figma frame; built from the inner-page pattern (PageHero + white section, navy/gold type). */
+/* Careers: no Figma frame; built from the inner-page pattern (page title + white section, navy/gold type). */
 .section {
-  padding: 70px 0 90px;
+  padding: var(--section-y) 0;
 }
 .head {
   display: flex;
@@ -114,9 +114,6 @@
   }
 }
 @media (max-width: 767px) {
-  .section {
-    padding: 48px 0 56px;
-  }
   .empty {
     margin-top: 32px;
     padding: 40px 20px;

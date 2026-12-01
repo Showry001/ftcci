@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import { confirmNewsletter } from "../lib/api.js";
 import styles from "./NewsletterConfirm.module.css";
 
@@ -25,7 +25,7 @@ export default function NewsletterConfirm() {
 
   return (
     <>
-      <PageHero crumb="Home > FTCCI Updates" title="FTCCI Updates" />
+      <PageTitle crumb="Home > FTCCI Updates" title="FTCCI Updates" />
       <section className={styles.section}>
         <div className="container">
           <div className={styles.card} role="status">

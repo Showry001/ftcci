@@ -1,14 +1,21 @@
 /* ---------- History (carousel lives in HistoryCarousel) ---------- */
+/* History: the whole section in 70% of the screen height on desktop (85% on tablets and phones), never
+   so short that the photos shrink to a strip. */
 .history {
   background: var(--navy-950);
-  padding: 87px 0 189px;
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
+  height: 70svh;
+  min-height: 500px;
+  padding: var(--section-y) 0;
   overflow: hidden;
 }
 
 /* ---------- Vision & mission ---------- */
 .vision {
   background: var(--white);
-  padding: 59px 0 96px;
+  padding: var(--section-y) 0;
 }
 .visionRow {
   margin-top: 45px;
@@ -77,12 +84,13 @@
 /* ---------- Objectives ---------- */
 .objectives {
   background: var(--gray-100);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
+/* The photo is as tall as the objectives beside it. */
 .objectivesRow {
   margin-top: 39px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 52px;
 }
 .objectivesRow > img {
@@ -116,7 +124,7 @@
 /* ---------- Office bearers ---------- */
 .bearers {
   background: var(--surface-lavender-4);
-  padding: 60px 0;
+  padding: var(--section-y) 0;
 }
 .bearerRow {
   margin-top: 26px;
@@ -171,6 +179,10 @@
   line-height: var(--lh-small);
   color: var(--white);
 }
+.bearerCaption .bearerCompany {
+  margin-top: 2px;
+  color: var(--text-on-dark-body);
+}
 .bearerProfile {
   margin-top: 6px;
   padding: 0;
@@ -203,7 +215,7 @@
 /* ---------- Managing committee ---------- */
 .committee {
   background: var(--white);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .committePhoto {
   margin-top: 27px;
@@ -220,35 +232,8 @@
   left: -8.3%;
   top: -0.07%;
 }
-.panelTabs {
-  margin-top: 30px;
-  display: flex;
-  gap: 12px;
-  padding: 0 0 18px 20px;
-  border-bottom: 1px solid var(--slate-200);
-  overflow-x: auto;
-}
-.panelTab {
-  flex-shrink: 0;
-  padding: 8px 16px;
-  border: 2px solid transparent;
-  border-radius: 20px;
-  background: transparent;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-body);
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-}
-.panelTabActive {
-  padding-inline: 20px;
-  background: var(--gray-100);
-  border-color: #c9a84c;
-  font-weight: 700;
-  color: var(--text-heading);
-}
 .memberGrid {
-  margin: 36px 20px 0;
+  margin: 28px 0 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px 16px;
@@ -276,22 +261,10 @@
   line-height: var(--lh-body);
   color: var(--text-body);
 }
-.member span {
-  margin-top: 12px;
-  align-self: flex-start;
-  padding: 4px 10px;
-  background: var(--slate-100);
-  border: 1px solid var(--slate-200);
-  border-radius: 6px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: var(--fs-small);
-  color: var(--text-heading);
-}
 /* ---------- Secretariat ---------- */
 .secretariat {
   background: var(--surface-lavender-4);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .secretariatIntro {
   margin-top: 15px;
@@ -466,7 +439,7 @@
 .presidents {
   background: var(--navy-900);
   border-bottom: 1px solid var(--gold-600);
-  padding: 90px 0;
+  padding: var(--section-y) 0;
 }
 .presidentGrid {
   margin-top: 42px;
@@ -519,15 +492,12 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1199px) {
-  /* History fills 80% of the screen height, and at least 600px so the photo keeps a useful size on
+  /* History fills 85% of the screen height, and at least 560px so the photo keeps a useful size on
      short phones; the carousel fits inside it. */
   .history {
-    display: flex;
-    flex-direction: column;
-    height: 80vh;
-    height: 80svh;
-    min-height: 600px;
-    padding: 40px 0 36px;
+    height: 85vh;
+    height: 85svh;
+    min-height: 560px;
   }
   .visionCard {
     padding: 40px 36px 36px 40px;
@@ -581,12 +551,6 @@
 
 /* ---------- Mobile (390 frames) ---------- */
 @media (max-width: 767px) {
-  .history {
-    padding: 28px 0 24px;
-  }
-  .vision {
-    padding: 50px 0;
-  }
   .visionRow {
     margin-top: 28px;
     gap: 16px;
@@ -614,11 +578,6 @@
   .visionCard p {
     font-size: var(--fs-body);
     line-height: var(--lh-body);
-  }
-  .objectives,
-  .committee,
-  .secretariat {
-    padding: 50px 0;
   }
   .objectives {
     background: var(--white);
@@ -688,25 +647,6 @@
     object-fit: cover;
     object-position: 42% center;
   }
-  .panelTabs {
-    margin-top: 25px;
-    gap: 0;
-    padding: 0 0 9px;
-  }
-  .panelTab {
-    padding: 8px;
-    border: 0;
-    font-family: var(--font-body);
-    font-size: var(--fs-small);
-    letter-spacing: 0;
-  }
-  .panelTabActive {
-    padding: 8px 12px;
-    background: var(--navy-900);
-    font-weight: 700;
-    font-size: var(--fs-small);
-    color: var(--white);
-  }
   .memberGrid {
     margin: 25px 0 0;
   }
@@ -720,9 +660,6 @@
   .member p {
     font-size: var(--fs-small);
     line-height: var(--lh-small);
-  }
-  .member span {
-    margin-top: 6px;
   }
   .secretariatIntro {
     margin-top: 16px;
@@ -739,9 +676,6 @@
   .staffGrid,
   .presidentGrid {
     grid-template-columns: 1fr;
-  }
-  .presidents {
-    padding: 54px 0 50px;
   }
   .presidentGrid {
     margin: 26px 16px 0;

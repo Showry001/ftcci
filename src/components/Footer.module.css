@@ -1,10 +1,10 @@
 .footer {
   background: var(--navy-900);
   color: var(--text-on-dark-body);
-  padding: 64px 0;
+  padding: var(--section-y) 0;
 }
 .grid {
-  width: min(1130.4px, 100% - 2 * var(--gutter));
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
   margin-inline: auto;
   display: grid;
   /* Each column is as wide as its content (the first as wide as the two-line name beside the logo),
@@ -24,14 +24,17 @@
   display: flex;
   flex-direction: column;
 }
+/* The emblem and the name start level with the other columns' headings (the logo file has empty space
+   above and below the emblem, which the negative margins take back). */
 .brand {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
 }
 .brand > img {
   width: 70px;
   height: 88px;
+  margin: -15px 0 -9px;
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -169,7 +172,7 @@
 }
 /* Same width as the columns above, so both rows share their left and right edges. */
 .legal {
-  width: min(1130.4px, 100% - 2 * var(--gutter));
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
   margin: 48px auto 0;
   padding-top: 32.8px;
   border-top: 0.8px solid rgba(255, 255, 255, 0.1);
@@ -221,7 +224,7 @@
 /* Mobile-Footer (390 frame): stacked About → Contact → Quick Links → Stay Informed → Legal */
 @media (max-width: 767px) {
   .footer {
-    padding: 48px 16px;
+    padding: var(--section-y) 16px;
   }
   .grid {
     width: auto;

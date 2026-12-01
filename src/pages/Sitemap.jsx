@@ -1,5 +1,5 @@
 import { Link, useRouteLoaderData } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import { navLinks } from "../ui/assets.js";
 import styles from "./Sitemap.module.css";
 
@@ -25,7 +25,7 @@ export default function Sitemap() {
   ];
   return (
     <>
-      <PageHero crumb="Home > Sitemap" title="Sitemap" />
+      <PageTitle visible crumb="Home > Sitemap" title="Sitemap" />
       <section className={styles.section}>
         <div className={`container ${styles.grid}`}>
           {groups.map((g) => (

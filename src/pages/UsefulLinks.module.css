@@ -1,6 +1,6 @@
 .section {
   background: var(--surface-lavender-4);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .search {
   display: flex;
@@ -93,9 +93,6 @@
   }
 }
 @media (max-width: 767px) {
-  .section {
-    padding: 36px 0 56px;
-  }
   .search {
     padding: 14px 16px;
   }

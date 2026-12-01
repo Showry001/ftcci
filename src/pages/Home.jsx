@@ -52,9 +52,9 @@ export default function Home() {
         </div>
         <Leadership bearers={bearers} />
         <Events upcoming={upcoming} recent={recent} />
-        <Venues highlights={home.venueHighlights} featured={home.venueFeatured} venues={home.venues} />
+        <Venues highlights={home.venueHighlights} venues={home.venues} />
         <News articles={articles} />
-        <Benefits image={home.benefitsImage} photos={home.benefitsPhotos} benefits={home.benefits} />
+        <Benefits image={home.benefitsImage} photos={home.benefitsPhotos} caption={home.benefitsCaption} benefits={home.benefits} />
         <PrivilegeCard image={home.privilegeCardImage} copy={home.privilegeCard} primary={home.privilegeCardPrimary} secondary={home.privilegeCardSecondary} />
     </>
   );

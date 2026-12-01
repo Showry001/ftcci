@@ -1,14 +1,20 @@
-/* Figma "history": cards start on the content column and run off the right edge of the viewport.
-   Cards are about 80% of the Figma size (808 × 450), which the review found too large. */
+/* History fills the section's fixed height (About.module.css: 70% of the screen on desktop, 85% on
+   tablets and phones): the heading and arrows on one line, the cards in the room left over, and the year
+   scrubber below. Any card can sit in the middle of the screen. */
 .wrap {
   --inset: max(var(--gutter), (100% - var(--content-max)) / 2);
-  --slide-w: min(648px, 100vw - 2 * var(--gutter)); /* vw: a % would resolve against the track */
+  --slide-w: min(620px, 100vw - 2 * var(--gutter)); /* vw: a % would resolve against the track */
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 .head {
   display: flex;
-  flex-direction: column;
-  gap: 27px;
-  padding-inline: var(--inset) 38px;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-inline: var(--inset);
 }
 .eyebrow {
   font-weight: 600;
@@ -30,9 +36,9 @@
   color: var(--text-on-dark-accent);
 }
 .arrows {
-  align-self: flex-end;
+  flex-shrink: 0;
   display: flex;
-  gap: 23px;
+  gap: 16px;
 }
 .arrows button {
   width: 50px;
@@ -52,14 +58,15 @@
 
 .track {
   position: relative;
-  margin: 49px 0 0;
-  padding: 0 calc(100% - var(--inset) - var(--slide-w)) 0 var(--inset);
+  flex: 1;
+  min-height: 0;
+  margin: 24px 0 0;
+  padding: 0 calc(50% - var(--slide-w) / 2);
   list-style: none;
   display: flex;
-  gap: 64px;
+  gap: 40px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-left: var(--inset);
   scrollbar-width: none;
 }
 .track::-webkit-scrollbar {
@@ -75,13 +82,17 @@
   cursor: grabbing;
   user-select: none;
 }
+/* Snapping would hold the glide back to a card. */
+.track[data-ticking] {
+  scroll-snap-type: none;
+}
 .slide {
   position: relative;
   flex: 0 0 var(--slide-w);
-  scroll-snap-align: start;
+  scroll-snap-align: center;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 360px;
+  min-height: 0;
 }
 .photo {
   position: relative;
@@ -97,25 +108,40 @@
   object-fit: cover;
 }
 .panel {
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
-  padding: 36px 28px 24px;
+  gap: 12px;
+  padding: 24px 24px 20px;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 0 0 20px 0;
   color: var(--white);
 }
 .year {
   font-family: var(--font-display);
-  font-size: 52px;
-  line-height: 60px;
+  font-size: 44px;
+  line-height: 52px;
   letter-spacing: 1px;
 }
+/* Two lines of title and three of text; Read more opens the rest. */
 .copy {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+}
+.copy h3,
+.copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.copy h3 {
+  -webkit-line-clamp: 2;
+}
+.copy p {
+  -webkit-line-clamp: 3;
 }
 .copy h3 {
   font-family: var(--font-display);
@@ -155,11 +181,12 @@
   text-underline-offset: 3px;
 }
 
-/* Year scrubber: 316px per year, dot under each label, 278px rule between dots */
+/* Year scrubber: 316px per year, dot under each label, 278px rule between dots; the current year sits
+   in the middle. */
 .years {
   position: relative;
-  margin-top: 62px;
-  padding: 0 38px 0 var(--inset);
+  margin-top: 24px;
+  padding: 0 calc(50% - 158px);
   list-style: none;
   display: flex;
   overflow-x: auto;
@@ -228,63 +255,12 @@
   opacity: 1;
 }
 
-/* Tablets and phones: the carousel fills the History section's fixed height (80% of the screen).
-   The cards take the room left after the heading and the year scrubber; the text shows three lines,
-   and Read more opens the rest. */
-@media (max-width: 1199px) {
-  .wrap {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .track {
-    flex: 1;
-    min-height: 0;
-    margin-top: 28px;
-  }
-  .slide {
-    min-height: 0;
-  }
-  .panel {
-    min-height: 0;
-    overflow: hidden;
-    gap: 12px;
-    padding: 24px 24px 20px;
-  }
-  .year {
-    font-size: 44px;
-    line-height: 52px;
-  }
-  .copy h3,
-  .copy p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .copy h3 {
-    -webkit-line-clamp: 2;
-  }
-  .copy p {
-    -webkit-line-clamp: 3;
-  }
-  .years {
-    margin-top: 28px;
-  }
-}
-
 /* Mobile: one card per swipe with the photo above the copy; smaller scrubber */
 @media (max-width: 767px) {
   .head {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
     gap: 16px;
-    padding-inline: var(--gutter);
   }
   .arrows {
-    align-self: auto;
-    flex-shrink: 0;
     gap: 10px;
   }
   .arrows button,
@@ -293,7 +269,7 @@
     height: 40px;
   }
   .track {
-    margin-top: 20px;
+    margin-top: 16px;
     gap: 16px;
   }
   /* The photo takes whatever height the text leaves */
@@ -318,8 +294,8 @@
     gap: 8px;
   }
   .years {
-    margin-top: 20px;
-    padding-inline: var(--gutter);
+    margin-top: 16px;
+    padding-inline: calc(50% - 60px);
   }
   .years li {
     flex-basis: 120px;

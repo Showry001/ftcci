@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLoaderData, useSearchParams } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import Pagination from "../components/common/Pagination.jsx";
 import Img from "../components/Img.jsx";
 import useReader from "../components/useReader.jsx";
@@ -51,7 +51,7 @@ export default function FtcciReview() {
 
   return (
     <>
-      <PageHero crumb="Knowledge > FTCCI Review" title="FTCCI Review" />
+      <PageTitle visible crumb="Knowledge > FTCCI Review" title="FTCCI Review" />
       <section className={styles.filters}>
         <div className="container">
           <label className={styles.search}>

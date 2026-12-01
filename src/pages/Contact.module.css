@@ -1,6 +1,6 @@
 .section {
   background: var(--white);
-  padding: 88px 0 109px;
+  padding: var(--section-y) 0;
 }
 .row {
   display: grid;
@@ -269,9 +269,6 @@
 }
 /* Mobile contact frame: compact Manrope form, 8px-radius cards */
 @media (max-width: 767px) {
-  .section {
-    padding: 42px 0 60px;
-  }
   .row {
     gap: 32px;
   }

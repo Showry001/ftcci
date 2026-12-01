@@ -70,7 +70,7 @@ export default function Newsletter() {
               <th scope="col">Email</th>
               <th scope="col">Phone</th>
               <th scope="col">Business / occupation</th>
-              <th scope="col">Query</th>
+              <th scope="col">How FTCCI can help</th>
               <th scope="col">Signed up</th>
               <th scope="col">Status</th>
             </tr>
@@ -84,7 +84,7 @@ export default function Newsletter() {
                 <td data-label="Email">{s.email}</td>
                 <td data-label="Phone">{s.phone || "—"}</td>
                 <td data-label="Business / occupation">{s.business || "—"}</td>
-                <td data-label="Query" className={styles.query}>{s.query || "—"}</td>
+                <td data-label="How FTCCI can help" className={styles.query}>{s.query || "—"}</td>
                 <td data-label="Signed up">
                   <span>{formatDate(s.created_at)}</span>
                   <span className={ui.secondary}>{s.source === "home" ? "Home page" : "Footer"}</span>

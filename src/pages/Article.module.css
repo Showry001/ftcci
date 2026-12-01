@@ -1,18 +1,58 @@
-/* News story body: no Figma frame; type follows the event detail page. */
+/* A Latest News item: one readable column under the breadcrumb, with no banner. */
+.page {
+  padding: 16px 0 var(--section-y);
+}
 .story {
   max-width: 760px;
-  margin-top: 30px;
-  padding: 0 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   font-family: var(--font-body);
   color: var(--text-body);
 }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-muted);
+}
+.tag {
+  padding: 3px 10px;
+  border: 1px solid var(--yellow-500);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
+}
+.to {
+  margin-top: -8px;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
+}
+.photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
 .lead {
-  font-size: 18px;
-  line-height: 30px;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
   color: var(--text-heading);
 }
 .body {
-  margin-top: 24px;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
@@ -56,9 +96,22 @@
   border: 0;
   border-top: 1px solid var(--slate-200);
 }
+.doc {
+  align-self: flex-start;
+  padding: 10px 20px;
+  border: 1.5px solid var(--navy-900);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--text-heading);
+  transition: background 0.15s;
+}
+.doc:hover {
+  background: rgba(21, 42, 94, 0.06);
+}
 .back {
-  display: inline-block;
-  margin-top: 40px;
+  align-self: flex-start;
+  margin-top: 8px;
   font-weight: 600;
   font-size: var(--fs-body);
   color: var(--text-heading);
@@ -68,11 +121,7 @@
 }
 
 @media (max-width: 767px) {
-  .story {
-    padding: 0 0 32px;
-  }
-  .lead {
-    font-size: var(--fs-lead);
-    line-height: var(--lh-body);
+  .page {
+    padding-top: 0;
   }
 }

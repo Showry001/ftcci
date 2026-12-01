@@ -256,7 +256,7 @@ export function newsletterNotification(s: {
         ["Email", s.email],
         ["Phone", s.phone],
         ["Business / occupation", s.business],
-        ["Query", s.query],
+        ["How FTCCI can help", s.query],
         ["Signed up from", s.source === "home" ? "Home page" : "Footer"],
         ["Confirmed", s.confirmed_at ? formatIst(s.confirmed_at) : ""],
       ] as Row[]

@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import SectionTitle from "../components/common/SectionTitle.jsx";
 import { list, single } from "../lib/content.server.js";
 import { dayMonthYear } from "../lib/format.js";
@@ -19,7 +19,7 @@ export default function Careers() {
   const { careersEmail, vacancies } = useLoaderData();
   return (
     <>
-      <PageHero crumb="Home > Careers" title="Careers" />
+      <PageTitle crumb="Home > Careers" title="Careers" />
       <section className={styles.section}>
         <div className="container">
           <div className={styles.head}>

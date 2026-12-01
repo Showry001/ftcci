@@ -24,7 +24,14 @@ export const publicationSections = {
   annual: "FTCCI Annual Reports",
   research: "Research & Publications",
 };
-export const articleTags = { News: "News", "Press Release": "Press Release", Announcement: "Announcement" };
+// Latest News carries FTCCI's representations to government, its press notes, and the government orders
+// and notifications that matter to members, as well as general news.
+export const articleTags = {
+  Representation: "Representation",
+  "Press Note": "Press Note",
+  "Government Order": "Government Order / Notification",
+  News: "News",
+};
 export const partnerCategories = { Hospitals: "Hospitals", Diagnostics: "Diagnostics", Pharmacy: "Pharmacy", Restaurant: "Restaurant" };
 
 export const contentTypes = {
@@ -44,7 +51,10 @@ export const contentTypes = {
       venue: text("Venue", { max: 160 }),
       image: image("Event flyer", { required: true, help: "The event's flyer or poster, ideally portrait (9:16), for example 1080 × 1920 px. It is shown whole, never cropped." }),
       intro: para("Short description", { max: 600, help: "One or two sentences about the event. Search engines, link previews and screen readers use it, because they can't read the text on a flyer." }),
-      registrationUrl: url("Registration link"),
+      registrationUrl: url("Registration link", { help: "The Google Form or other page where people register. Clicking the flyer or the Register button opens it." }),
+      contactName: text("Officer in charge", { max: 120, help: "Shown on the event page so visitors can ask about the event" }),
+      contactPhone: { kind: "phone", label: "Officer's office phone" },
+      contactEmail: { kind: "email", label: "Officer's email" },
       brochure: file("Brochure (PDF)", { accept: ["pdf"] }),
       featured: { kind: "boolean", label: "Show first on the home page", help: "Featured events come first in the home page carousel." },
       // Only staff see it: the website never shows or receives it.
@@ -59,7 +69,7 @@ export const contentTypes = {
     },
   },
   article: {
-    label: "News & Press",
+    label: "Latest News",
     singular: "Article",
     collection: true,
     title: "title",
@@ -67,9 +77,11 @@ export const contentTypes = {
       title: text("Headline", { required: true, max: 200 }),
       tag: choice("Type", articleTags, { required: true }),
       date: { kind: "date", label: "Date", required: true, past: true },
-      image: image("Cover image", { required: true }),
+      image: image("Cover image", { required: true, help: "A photo of the representation being handed over, if there is one" }),
+      addressedTo: text("Addressed to / issued by", { max: 160, help: "For a representation, the ministry or body it went to; for a government order, the department that issued it" }),
       excerpt: para("Summary", { max: 400, help: "Shown on cards and in link previews" }),
       body: { kind: "richtext", label: "Full story", max: 60_000 },
+      document: file("Document (PDF)", { accept: ["pdf"], help: "The representation, press note or government order itself" }),
       featured: { kind: "boolean", label: "Lead story on the home page" },
     },
   },
@@ -146,11 +158,11 @@ export const contentTypes = {
       whoWeAreImage: image("Who We Are background"),
       whoWeArePhotos: list("Who We Are photos", { image: image("Photo", { required: true }) }, { maxItems: 6, help: "Shown one after another with a slow fade" }),
       venueHighlights: strings("Hall highlights", { maxItems: 6 }),
-      venueFeatured: image("Featured hall photo"),
-      venues: list("Halls strip", { name: text("Hall", { required: true }), detail: text("Capacity", { max: 60 }), image: image("Photo", { required: true }) }, { maxItems: 12 }),
+      venues: list("Hall photos", { name: text("Hall", { required: true }), detail: text("Capacity", { max: 60 }), image: image("Photo", { required: true }) }, { maxItems: 12, help: "Shown one at a time, with the hall's name and capacity" }),
       benefitsImage: image("Benefits background"),
       benefitsPhotos: list("Benefits photos", { image: image("Photo", { required: true }) }, { maxItems: 6, help: "Shown one after another with a slow fade" }),
-      benefits: list("Membership benefits", { label: text("Label", { required: true, max: 60 }), icon: icon("Icon", "homeBenefit") }, { maxItems: 6 }),
+      benefitsCaption: group("Benefits photo caption", { eyebrow: text("Small line", { max: 60 }), title: text("Caption", { max: 60 }), text: text("Line under the caption", { max: 80 }) }),
+      benefits: list("Membership benefits", { label: text("Label", { required: true, max: 60 }), icon: icon("Icon", "homeBenefit") }, { maxItems: 12 }),
       privilegeCard: group("Privilege Card text", { eyebrow: text("Label above the heading", { max: 60 }), title: text("Heading", { max: 80, required: true }), text: para("Text", { max: 400 }) }),
       privilegeCardPrimary: group("Gold button", { label: text("Label", { max: 40 }), href: url("Link") }),
       privilegeCardSecondary: group("Outline button", { label: text("Label", { max: 40 }), href: url("Link") }),
@@ -169,16 +181,28 @@ export const contentTypes = {
       officeBearers: list(
         "Office bearers",
         {
-          name: text("Name", { required: true }),
+          name: text("Name", { required: true, help: "Full name, without Mr., Smt. or Sri" }),
           role: text("Role", { required: true }),
+          company: text("Company", { max: 120 }),
           image: image("Photo", { required: true }),
           bio: para("Short bio", { max: 1200, help: "Opens when visitors click the card. Leave empty for a plain card." }),
         },
         { maxItems: 6, help: "Shown left to right" },
       ),
       committeeImage: image("Managing Committee image"),
-      committee: list("Managing Committee", { panel: choice("Panel", panels, { required: true }), name: text("Name", { required: true }), company: text("Company / profession") }),
-      secretariat: list("Secretariat", { name: text("Name", { required: true }), role: text("Role", { required: true }), subjects: strings("Subjects", { maxItems: 8 }), emails: strings("Emails", { maxItems: 4, max: 254 }), phone: text("Phone", { max: 60 }) }, { maxItems: 40 }),
+      committee: list("Managing Committee", { name: text("Name", { required: true, help: "Full name, without Mr., Smt. or Sri" }), company: text("Company / profession") }),
+      secretariat: list(
+        "Secretariat",
+        {
+          name: text("Name", { required: true, help: "Full name, without Mr., Smt. or Sri" }),
+          role: text("Designation", { required: true }),
+          subjects: strings("Subjects", { maxItems: 8 }),
+          emails: strings("Emails", { maxItems: 4, max: 254 }),
+          extension: text("Extension", { max: 10, help: "Shown with FTCCI's landline (from Footer & social links)" }),
+          mobile: { kind: "phone", label: "Mobile" },
+        },
+        { maxItems: 40 },
+      ),
       pastPresidents: list("Past presidents", { name: text("Name", { required: true }), company: text("Company"), term: text("Term", { required: true, max: 20 }) }),
     },
   },

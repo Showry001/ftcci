@@ -10,4 +10,4 @@ export const iconSets = {
   eligibility: { members: "Members", staff: "Staff", family: "Family" },
 };
 
-export const socialPlatforms = { youtube: "YouTube", facebook: "Facebook", x: "X", linkedin: "LinkedIn", instagram: "Instagram" };
+export const socialPlatforms = { youtube: "YouTube", facebook: "Facebook", x: "X", linkedin: "LinkedIn", instagram: "Instagram", whatsapp: "WhatsApp Channel" };

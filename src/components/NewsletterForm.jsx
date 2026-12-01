@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { validate } from "../../shared/forms.js";
+import { helpAnswer, helpTopics, validate } from "../../shared/forms.js";
 import { assets } from "../ui/assets.js";
 import { FormError, firstError, joinNewsletter, prepareProof } from "../lib/api.js";
 import Arrow from "./Arrow.jsx";
@@ -13,7 +13,7 @@ const fields = [
   { name: "email", placeholder: "Email Address *", icon: "✉", iconLarge: true, required: true, type: "email", autoComplete: "email", maxLength: 254 },
   { name: "business", placeholder: "Business / Occupation", icon: "🏢", required: false, type: "text", autoComplete: "organization", maxLength: 150 },
 ];
-const order = [...fields.map((f) => f.name), "query", "consent"];
+const order = [...fields.map((f) => f.name), "help", "query", "consent"];
 
 export default function NewsletterForm({ perks }) {
   const [values, setValues] = useState({});
@@ -37,6 +37,8 @@ export default function NewsletterForm({ perks }) {
     }
     const { ok, values: clean, errors } = validate("newsletter", { ...values, consent });
     if (!ok) return fail(form, errors);
+    const help = helpAnswer(clean);
+    if (help.error) return fail(form, { query: help.error });
     setSending(true);
     try {
       await joinNewsletter("home", clean, hp);
@@ -81,21 +83,42 @@ export default function NewsletterForm({ perks }) {
             <Field key={f.name} f={f} values={values} setValues={setValues} invalid={status?.field === f.name} />
           ))}
         </div>
-        {/* Why the visitor is signing up; FTCCI sees it in the admin's Newsletter list. */}
+        {/* What the visitor wants from FTCCI; FTCCI sees it in the admin's Newsletter list. Only "Others"
+            asks them to write. */}
         <label className={`${styles.field} ${styles.queryField}`}>
-          <span className="visually-hidden">Your query (optional)</span>
+          <span className="visually-hidden">How can FTCCI help you? (optional)</span>
           <span className={styles.icon} aria-hidden="true">💬</span>
-          <textarea
-            name="query"
-            rows={2}
-            maxLength={500}
-            placeholder="Your query (optional): what would you like to hear from FTCCI about?"
-            aria-invalid={status?.field === "query" || undefined}
-            aria-describedby={status?.field === "query" ? "newsletter-status" : undefined}
-            value={values.query || ""}
-            onChange={(e) => setValues((v) => ({ ...v, query: e.target.value }))}
-          />
+          <select
+            name="help"
+            className={values.help ? undefined : styles.placeholder}
+            value={values.help || ""}
+            aria-invalid={status?.field === "help" || undefined}
+            aria-describedby={status?.field === "help" ? "newsletter-status" : undefined}
+            onChange={(e) => setValues((v) => ({ ...v, help: e.target.value }))}
+          >
+            <option value="">How can FTCCI help you?</option>
+            {helpTopics.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
         </label>
+        {values.help === "Others" && (
+          <label className={`${styles.field} ${styles.queryField}`}>
+            <span className="visually-hidden">Tell us how FTCCI can help (required)</span>
+            <span className={styles.icon} aria-hidden="true">✎</span>
+            <textarea
+              name="query"
+              rows={2}
+              maxLength={500}
+              required
+              placeholder="Tell us how FTCCI can help *"
+              aria-invalid={status?.field === "query" || undefined}
+              aria-describedby={status?.field === "query" ? "newsletter-status" : undefined}
+              value={values.query || ""}
+              onChange={(e) => setValues((v) => ({ ...v, query: e.target.value }))}
+            />
+          </label>
+        )}
         <div className={styles.bottom}>
           <label className={styles.consent}>
             <input name="consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)}

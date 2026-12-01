@@ -1,6 +1,6 @@
 .review {
   background: var(--surface-lavender-4);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .reviewRow {
   margin-top: 39px;
@@ -16,7 +16,7 @@
 }
 .links {
   background: var(--white);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .linkGrid {
   margin-top: 32px;
@@ -43,7 +43,7 @@
 }
 .pubs {
   background: var(--gray-100);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .pubGrid {
   margin-top: 42px;
@@ -74,11 +74,6 @@
   }
 }
 @media (max-width: 767px) {
-  .review,
-  .links,
-  .pubs {
-    padding: 50px 0;
-  }
   .reviewRow,
   .linkGrid,
   .pubGrid {

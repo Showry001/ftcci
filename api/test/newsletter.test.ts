@@ -37,19 +37,28 @@ describe("newsletter double opt-in", () => {
     assert.equal(again.statusCode, 400);
   });
 
-  it("keeps the visitor's query and passes it to staff", async () => {
+  it("keeps how FTCCI can help, and passes it to staff", async () => {
     const { app, mailer, transport } = await makeApp();
-    const query = "Looking for export promotion events.";
-    const res = await app.inject({ method: "POST", url: "/api/newsletter", payload: { data: { ...signUp, query }, source: "home", altcha: await proof(app) } });
-    assert.equal(res.statusCode, 202);
+    const post = async (data: Record<string, unknown>) =>
+      app.inject({ method: "POST", url: "/api/newsletter", payload: { data: { ...signUp, ...data }, source: "home", altcha: await proof(app) } });
+    const saved = async () => (await db.selectFrom("newsletter_subscribers").select("query").executeTakeFirstOrThrow()).query;
+
+    // "Others" needs a few words, and keeps them.
+    assert.equal((await post({ help: "Others" })).statusCode, 400);
+    assert.equal((await post({ help: "Others", query: "Looking for export promotion events." })).statusCode, 202);
+    assert.equal(await saved(), "Others: Looking for export promotion events.");
     await mailer.flush();
-    assert.equal((await db.selectFrom("newsletter_subscribers").select("query").executeTakeFirstOrThrow()).query, query);
     await app.inject({ method: "POST", url: "/api/newsletter/confirm", payload: { token: tokenFrom(transport.sent[0].text) } });
     await mailer.flush();
-    assert.match(transport.sent[1].text, /Looking for export promotion events\./);
+    assert.match(transport.sent[1].text, /Others: Looking for export promotion events\./);
 
-    const tooLong = await app.inject({ method: "POST", url: "/api/newsletter", payload: { data: { ...signUp, query: "x".repeat(501) }, source: "home", altcha: await proof(app) } });
-    assert.equal(tooLong.statusCode, 400);
+    // A topic is kept as it is; text sent with a topic other than "Others" is dropped.
+    await sql`delete from newsletter_subscribers`.execute(db);
+    assert.equal((await post({ help: "Hall Booking", query: "ignored" })).statusCode, 202);
+    assert.equal(await saved(), "Hall Booking");
+
+    assert.equal((await post({ help: "Something else" })).statusCode, 400);
+    assert.equal((await post({ help: "Others", query: "x".repeat(501) })).statusCode, 400);
   });
 
   it("answers the same way for addresses already on the list, without emailing them", async () => {

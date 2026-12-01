@@ -2,11 +2,12 @@ import { useEffect, useRef } from "react";
 import { CoverImage } from "./Img.jsx";
 import styles from "./InfoDialog.module.css";
 
-// A larger look at one card: its photo beside a small label, a title and the full text. Used for office
-// bearers' bios (home and About pages) and for history milestones. `item` is what to show
-// ({ image, imageAlt, eyebrow, title, text }), or null when closed. Escape, the close button or a click
-// outside closes it.
-export default function InfoDialog({ item, onClose }) {
+// A larger look at one card: its photo beside a small label, a title and the full text. Used for history
+// milestones and, without a photo, for the Vision and Mission statements. `variant="person"` is the
+// compact version for office bearers' bios: a small round photo beside the name and role. `item` is what
+// to show ({ image, imageAlt, eyebrow, title, text }), or null when closed. Escape, the close button or a
+// click outside closes it.
+export default function InfoDialog({ item, onClose, variant }) {
   const ref = useRef(null);
   const open = Boolean(item);
 
@@ -19,14 +20,15 @@ export default function InfoDialog({ item, onClose }) {
   return (
     <dialog
       ref={ref}
-      className={styles.dialog}
+      className={`${styles.dialog} ${variant === "person" || (item && !item.image) ? styles.narrow : ""}`}
       aria-labelledby="info-title"
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
     >
       {item && (
-        <div className={styles.panel}>
-          <CoverImage media={item.image} alt={item.imageAlt} className={styles.photo} sizes="(min-width: 768px) 300px, 100vw" />
+        <div className={`${styles.panel} ${variant === "person" ? styles.person : ""} ${item.image ? "" : styles.textOnly}`}>
+          {item.image && variant === "person" && <CoverImage media={item.image} alt={item.imageAlt} className={styles.avatar} sizes="96px" />}
+          {item.image && variant !== "person" && <CoverImage media={item.image} alt={item.imageAlt} className={styles.photo} sizes="(min-width: 768px) 300px, 100vw" />}
           <div className={styles.text}>
             <p className={styles.eyebrow}>{item.eyebrow}</p>
             <h2 id="info-title" className={styles.title}>{item.title}</h2>

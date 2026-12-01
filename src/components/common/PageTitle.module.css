@@ -1,0 +1,18 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: var(--section-y);
+}
+.crumb {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-muted);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-title);
+  color: var(--text-heading);
+}

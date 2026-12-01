@@ -83,7 +83,7 @@ export const navLinks = [
     label: "Media",
     to: "/media",
     children: [
-      ["Press Coverage", "/media#press-coverage"],
+      ["Latest News", "/media#press-coverage"],
       ["Press Kit", "/media#press-kit"],
     ],
   },
@@ -103,7 +103,7 @@ export const quickLinks = [
 export const subNav = {
   about: [
     { label: "History", href: "#history" },
-    { label: "Vision", href: "#vision" },
+    { label: "Core Values", href: "#vision" },
     { label: "Objectives", href: "#objectives" },
     { label: "Office Bearers", href: "#office-bearers" },
     { label: "Managing Committee", href: "#managing-committee" },
@@ -129,7 +129,7 @@ export const subNav = {
     { label: "Research & Publications", href: "#research" },
   ],
   media: [
-    { label: "Press Coverage", href: "#press-coverage" },
+    { label: "Latest News", href: "#press-coverage" },
     { label: "Press Kit", href: "#press-kit" },
   ],
   privilege: [
@@ -157,7 +157,7 @@ export const icons = {
     pin: a("events/icon-pin-gold.svg"),
     detailCalendar: a("events/detail-calendar.svg"),
     detailPin: a("events/detail-pin.svg"),
-    detailStatus: a("events/detail-status.svg"),
+    detailPerson: a("events/detail-person.svg"),
   },
   knowledge: {
     arrowNavy: a("knowledge/icon-arrow-navy.svg"),
@@ -217,5 +217,6 @@ export const pickIcons = {
     x: { src: a("footer/x.svg"), w: 33, h: 34, fullTile: true },
     linkedin: { src: a("footer/linkedin.svg"), w: 18.76, h: 18.76 },
     instagram: { src: a("footer/instagram.svg"), w: 19.68, h: 19.68 },
+    whatsapp: { src: a("footer/whatsapp.svg"), w: 19.68, h: 19.68 },
   },
 };

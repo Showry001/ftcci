@@ -26,11 +26,11 @@ export const collectionTypes = {
     sub: (d) => d.subtitle,
   },
   article: {
-    nav: "News & Press",
-    title: "News & Press",
-    intro: "News stories and press releases. They appear on the home page and the Media page.",
-    add: "Publish News",
-    addIntro: "Share the latest updates, press releases and announcements.",
+    nav: "Latest News",
+    title: "Latest News",
+    intro: "FTCCI's representations to government, press notes, government orders and notifications, and news. They appear on the home page and the Media page.",
+    add: "Add news",
+    addIntro: "Add a representation, press note, government order or notification, or a news story.",
     path: (doc) => `/media/news/${doc.slug}`,
     preview: true,
     columns: [

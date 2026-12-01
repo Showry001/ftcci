@@ -1,6 +1,6 @@
 .page {
   background: var(--surface-lavender-4);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .section {
   scroll-margin-top: calc(var(--header-h) + var(--subnav-h) + 16px);
@@ -113,9 +113,6 @@
 }
 @media (max-width: 767px) {
   /* Mobile Publications frame (2263:41352): one card per row */
-  .page {
-    padding: 48px 0;
-  }
   .section + .section {
     margin-top: 48px;
   }

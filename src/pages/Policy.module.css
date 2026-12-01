@@ -1,5 +1,5 @@
 .section {
-  padding: 64px 0 80px;
+  padding: var(--section-y) 0;
 }
 /* A comfortable reading width for long legal text. */
 .policy {
@@ -11,8 +11,3 @@
   color: var(--text-muted);
 }
 
-@media (max-width: 767px) {
-  .section {
-    padding: 40px 0 56px;
-  }
-}

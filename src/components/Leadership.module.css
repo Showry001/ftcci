@@ -1,6 +1,6 @@
 .section {
   background: var(--gray-100);
-  padding: 65px 0;
+  padding: var(--section-y) 0;
 }
 .inner {
   display: flex;
@@ -148,7 +148,6 @@
 @media (max-width: 767px) {
   .section {
     background: var(--surface-lavender-3);
-    padding: 60px 0;
   }
   .inner {
     flex-direction: column;

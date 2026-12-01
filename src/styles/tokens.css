@@ -79,16 +79,21 @@
   --shadow-card: 0 1.25px 3.75px rgba(0, 0, 0, 0.1), 0 1.25px 2.5px -1.25px rgba(0, 0, 0, 0.1);
   --shadow-venue: 2px 3px 13.5px rgba(0, 0, 0, 0.26);
 
-  /* Layout: 1240px content column, 100px gutters at the 1440 desktop frame, 30px on the 390 mobile frame */
-  --content-max: 1240px;
-  --gutter: clamp(30px, 6.945vw, 100px);
-  --header-h: 110px;
+  /* Layout: a content column up to 1320px wide, lined up with the header, with slim side margins
+     (72px at 1440, 20px on phones), as on the Orlando Chamber site FTCCI chose as the reference. */
+  --content-max: 1320px;
+  --gutter: clamp(20px, 5vw, 80px);
+  --header-h: 80px;
+  /* Space above and below every section: kept to the minimum, 40px on desktop down to 28px on phones. */
+  --section-y: clamp(28px, 2vw + 12px, 40px);
+  /* Space between the header and the home hero, and under the hero */
+  --hero-gap: 12px;
 }
 
 @media (max-width: 767px) {
   :root {
-    --gutter: 30px;
-    --header-h: 76px;
+    --gutter: 20px;
+    --header-h: 64px;
   }
 }
 
@@ -101,13 +106,10 @@
   --slate-500: #64748b;
   --slate-600: #475569;
   --surface-lavender-4: #f6f8ff;
-  --subnav-h: 63px;
-  /* Inner-page banner: about a fifth of the screen (Figma has 357px; shortened at FTCCI's request). */
-  --page-hero-h: clamp(170px, 22vh, 220px);
+  --subnav-h: 54px;
 }
 @media (max-width: 767px) {
   :root {
-    --page-hero-h: clamp(150px, 20vh, 200px);
     --subnav-h: 0px;
   }
 }

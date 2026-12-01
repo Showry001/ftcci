@@ -20,7 +20,7 @@ function Icon({ src, mobileSrc, className }) {
 
 // Home "Upcoming Events": every upcoming event's flyer in a carousel (featured events first), beside the
 // list of the same events in date order, with the one on show highlighted. Staff manage both under
-// Events in the admin. When nothing is scheduled yet, the most recent events are shown instead.
+// Events in the admin. When nothing is scheduled yet, the section says so and shows the latest events.
 export default function Events({ upcoming, recent }) {
   const live = upcoming.length > 0;
   const events = live ? upcoming : recent;
@@ -91,12 +91,15 @@ export default function Events({ upcoming, recent }) {
   return (
     <section className={styles.section} id="events" aria-labelledby="events-title" data-edit="link.event">
       <div className={styles.grid}>
-        <h2 id="events-title" className={styles.title}>
-          {live ? "Upcoming" : "Recent"} <span>Events</span>
-        </h2>
+        <div className={styles.head}>
+          <h2 id="events-title" className={styles.title}>
+            Upcoming <span>Events</span>
+          </h2>
+          {!live && <p className={styles.none}>New events will be announced here soon. Meanwhile, our latest events:</p>}
+        </div>
         <Link to="/events" className={styles.outline}>See all events</Link>
 
-        <div className={styles.carousel} ref={box} role="region" aria-roledescription="carousel" aria-label={`${live ? "Upcoming" : "Recent"} event flyers`}>
+        <div className={styles.carousel} ref={box} role="region" aria-roledescription="carousel" aria-label={live ? "Upcoming event flyers" : "Latest event flyers"}>
           <div className={styles.track} style={{ transform: `translateX(${-100 * active}%)` }}>
             {slides.map((e, i) => (
               <article
@@ -107,9 +110,8 @@ export default function Events({ upcoming, recent }) {
                 aria-hidden={i === active ? undefined : "true"}
                 inert={i === active ? undefined : ""}
               >
-                {/* The whole flyer, never cropped, on a soft blurred copy of itself. */}
+                {/* The flyer fills its frame, whatever its shape; the event page shows it whole. */}
                 <div className={styles.flyer}>
-                  <Img className={styles.flyerBg} media={e.image} alt="" aria-hidden="true" loading="eager" sizes="(min-width: 1200px) 600px, 100vw" />
                   <Img className={styles.flyerImg} media={e.image} alt={`Flyer for ${e.title}`} loading="eager" sizes="(min-width: 1200px) 600px, 100vw" />
                 </div>
                 <div className={styles.overlay}>
@@ -158,7 +160,6 @@ export default function Events({ upcoming, recent }) {
                 <strong>{scheduleDate(e.date)}</strong>
                 <span>{time12(e.startTime, true)}</span>
               </p>
-              <Img className={styles.thumb} media={e.image} alt="" sizes="120px" />
               <div className={styles.what}>
                 <h3>{e.title}</h3>
                 {e.venue && (

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useLoaderData } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import { single } from "../lib/content.server.js";
 import { icons } from "../ui/assets.js";
 import styles from "./UsefulLinks.module.css";
@@ -27,7 +27,7 @@ export default function UsefulLinks() {
 
   return (
     <>
-      <PageHero crumb="Knowledge > Links" title="Useful Links" />
+      <PageTitle visible crumb="Knowledge > Links" title="Useful Links" />
       <section className={styles.section} data-edit="knowledge.linkDirectory">
         <div className="container">
           <label className={styles.search}>

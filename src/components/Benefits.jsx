@@ -3,7 +3,8 @@ import FadeSlides from "./FadeSlides.jsx";
 import Img from "./Img.jsx";
 import styles from "./Benefits.module.css";
 
-export default function Benefits({ image, photos, benefits }) {
+export default function Benefits({ image, photos, caption, benefits }) {
+  const hasCaption = caption && (caption.eyebrow || caption.title || caption.text);
   return (
     <section className={styles.section} id="membership" aria-labelledby="benefits-title" data-edit="home.benefits">
       <div className={styles.bg} aria-hidden="true">
@@ -13,11 +14,13 @@ export default function Benefits({ image, photos, benefits }) {
       <div className={styles.inner}>
         <figure className={styles.media}>
           <FadeSlides className={styles.photo} photos={photos} sizes="(min-width: 1200px) 600px, 100vw" />
-          <figcaption className={styles.badge}>
-            <span className={styles.badgeEyebrow}>HYDERABAD CHAMBER OF COMMERCE</span>
-            <span className={styles.badgeTitle}>BUSINESS SUMMIT 2024</span>
-            <span className={styles.badgeSub}>Building Partnerships, Driving Growth</span>
-          </figcaption>
+          {hasCaption && (
+            <figcaption className={styles.badge}>
+              {caption.eyebrow && <span className={styles.badgeEyebrow}>{caption.eyebrow}</span>}
+              {caption.title && <span className={styles.badgeTitle}>{caption.title}</span>}
+              {caption.text && <span className={styles.badgeSub}>{caption.text}</span>}
+            </figcaption>
+          )}
         </figure>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>JOIN OUR NETWORK</p>

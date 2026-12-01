@@ -1,6 +1,6 @@
 .band {
   background: var(--gold-500);
-  padding: 48px 0;
+  padding: var(--section-y) 0;
 }
 .inner {
   width: min(1242px, 100% - 2 * var(--gutter));
@@ -43,9 +43,6 @@
 }
 /* Mobile CTA band (390 frames): Inter headings, full-bleed 30px gutters */
 @media (max-width: 767px) {
-  .band {
-    padding: 32px 0;
-  }
   .inner {
     width: auto;
     padding-inline: 30px;

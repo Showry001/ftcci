@@ -6,12 +6,12 @@
   border-block: 1px solid var(--slate-200);
 }
 .track {
-  width: min(1242px, 100% - 2 * var(--gutter));
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
   margin-inline: auto;
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 15px 0; /* 63px bar: Figma's 16px padding includes the bar's 1px border */
+  padding: 9px 0; /* a 54px bar, with its 1px borders */
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -54,14 +54,9 @@
   }
 }
 
-/* Title-case variant (Services): borderless bar 24px below the hero, navy labels, outlined active pill */
-.titleCase {
-  border: 0;
-  margin-top: 24px;
-}
+/* Title-case variant (Services): navy labels, outlined active pill */
 .titleCase .track {
   gap: 18px;
-  padding: 14px 0 19px;
 }
 .titleCase .item {
   padding: 6.75px 6.75px 6.75px 10.625px;

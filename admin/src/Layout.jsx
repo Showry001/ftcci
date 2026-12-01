@@ -13,7 +13,7 @@ const adminNav = [
 ];
 const contentNav = [
   { to: "/content/event", label: "Events", icon: navIcon("nav-calendar") },
-  { to: "/content/article", label: "News & Press", icon: navIcon("nav-news") },
+  { to: "/content/article", label: "Latest News", icon: navIcon("nav-news") },
   { to: "/content/publication", label: "Publications", icon: navIcon("nav-book") },
   { to: "/content/review", label: "FTCCI Review", icon: <DocumentIcon /> },
   { to: "/content/vacancy", label: "Careers", icon: <BriefcaseIcon /> },

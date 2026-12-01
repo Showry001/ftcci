@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLoaderData } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import SubNav from "../components/common/SubNav.jsx";
 import { useHallBooking } from "../components/HallBooking.jsx";
 import Img from "../components/Img.jsx";
@@ -68,7 +68,7 @@ export default function Services() {
   const { openBooking } = useHallBooking();
   return (
     <>
-      <PageHero crumb="Home > Services" title="Services" />
+      <PageTitle crumb="Home > Services" title="Services" />
       <SubNav items={subNav.services} variant="titleCase" label="Services" />
 
       <section id="certificate-of-origin" className={`${styles.section} ${styles.white}`} data-edit="services.co">

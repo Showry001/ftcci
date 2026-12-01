@@ -1,4 +1,4 @@
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, useRouteError } from "react-router";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteError } from "react-router";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -29,6 +29,8 @@ export function Layout({ children }) {
       </head>
       <body>
         {children}
+        {/* Back and Forward return visitors to where they were on the page, not to its top. */}
+        <ScrollRestoration />
         <Scripts />
       </body>
     </html>

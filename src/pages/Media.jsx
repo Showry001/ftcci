@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLoaderData } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import SubNav, { useTab } from "../components/common/SubNav.jsx";
 import Img from "../components/Img.jsx";
+import { articleTags } from "../../shared/content.js";
 import { list, single } from "../lib/content.server.js";
 import { shortDate } from "../lib/format.js";
 import { icons, subNav } from "../ui/assets.js";
@@ -16,14 +17,14 @@ export async function loader({ request }) {
   return { pressKit: page.pressKit, coverage: articles.items };
 }
 
-export const meta = () => [{ title: "Media – FTCCI" }, { name: "description", content: "FTCCI in the news, press releases and the FTCCI press kit." }];
+export const meta = () => [{ title: "Media – FTCCI" }, { name: "description", content: "FTCCI's representations to government, press notes, government orders and notifications, and the FTCCI press kit." }];
 
 const PER_PAGE = 4;
 
 function Meta({ tag, date, small }) {
   return (
     <p className={`${styles.meta} ${small ? styles.metaSm : ""}`}>
-      <span>{tag}</span>
+      <span>{articleTags[tag] ?? tag}</span>
       <time dateTime={date}>{shortDate(date)}</time>
     </p>
   );
@@ -32,21 +33,42 @@ function Meta({ tag, date, small }) {
 export default function Media() {
   const { coverage, pressKit } = useLoaderData();
   const [page, setPage] = useState(1);
-  const pages = Math.max(1, Math.ceil(coverage.length / PER_PAGE));
-  const items = coverage.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const [type, setType] = useState("");
+  // Only the types that have stories get a filter button.
+  const types = Object.keys(articleTags).filter((t) => coverage.some((a) => a.tag === t));
+  const shown = type ? coverage.filter((a) => a.tag === type) : coverage;
+  const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+  const items = shown.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const [lead, ...rest] = items;
   const tab = useTab(mediaSubNav.map((i) => i.href.slice(1)));
 
   return (
     <>
-      <PageHero crumb="Home > Media" title="Media" />
+      <PageTitle crumb="Home > Media" title="Media" />
       <SubNav items={mediaSubNav} label="Media sections" tabs />
 
       {tab === "press-coverage" && (
         <section className={styles.coverage} data-edit="link.article">
           <div className="container">
-            <h2 className={styles.h2}>Featured Media Coverage</h2>
-            <p className={styles.sub}>FTCCI initiatives, policy dialogues, and industrial growth stories in leading publications.</p>
+            <h2 className={styles.h2}>Latest News</h2>
+            <p className={styles.sub}>FTCCI's representations to government, press notes, and the government orders and notifications that matter to members.</p>
+            {types.length > 1 && (
+              <div className={styles.types} role="group" aria-label="Show">
+                {[["", "All"], ...types.map((t) => [t, articleTags[t]])].map(([value, label]) => (
+                  <button
+                    key={value || "all"}
+                    type="button"
+                    aria-pressed={type === value}
+                    onClick={() => {
+                      setType(value);
+                      setPage(1);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {lead && (
               <Link to={`/media/news/${lead.slug}`} className={styles.lead}>

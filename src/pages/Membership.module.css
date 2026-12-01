@@ -5,7 +5,7 @@
 /* Why join */
 .why {
   background: var(--white);
-  padding: 84px 0;
+  padding: var(--section-y) 0;
 }
 .bigTitle {
   max-width: 640px;
@@ -74,7 +74,7 @@
 /* Benefits */
 .benefits {
   background: var(--gray-100);
-  padding: 67px 0 94px;
+  padding: var(--section-y) 0;
 }
 .benefitsInner {
   width: min(1204.67px, 100% - 2 * var(--gutter));
@@ -141,7 +141,7 @@
 /* Options */
 .options {
   background: var(--surface-lavender-4);
-  padding: 70px 0;
+  padding: var(--section-y) 0;
 }
 .optionsHead {
   display: flex;
@@ -224,7 +224,7 @@
 /* How to apply */
 .steps {
   background: var(--white);
-  padding: 69px 0 123px;
+  padding: var(--section-y) 0;
 }
 .stepsHead {
   text-align: center;
@@ -303,7 +303,7 @@
 .experience {
   position: relative;
   overflow: hidden;
-  padding: 80px 0;
+  padding: var(--section-y) 0;
 }
 .expBg {
   position: absolute;
@@ -375,7 +375,7 @@
 /* CTA */
 .cta {
   background: var(--gold-500);
-  padding: 40px 0;
+  padding: var(--section-y) 0;
 }
 .ctaInner {
   width: min(1239px, 100% - 2 * var(--gutter));
@@ -593,10 +593,6 @@
 
 /* Mobile (390 frames) */
 @media (max-width: 767px) {
-  .why,
-  .options {
-    padding: 50px 0;
-  }
   .pillars {
     margin-top: 32px;
     grid-template-columns: 1fr;
@@ -622,9 +618,6 @@
     font-size: var(--fs-small);
     line-height: var(--lh-small);
     color: var(--text-muted);
-  }
-  .benefits {
-    padding: 50px 0;
   }
   .benefitsRow {
     gap: 24px;
@@ -684,9 +677,6 @@
     border-radius: 4px;
     font-weight: 700;
   }
-  .steps {
-    padding: 50px 0 60px;
-  }
   .stepsHead p {
     font-family: var(--font-body);
     color: #d4a843;
@@ -704,9 +694,6 @@
     display: block;
     margin: 42px 0;
     transform: rotate(90deg);
-  }
-  .experience {
-    padding: 56px 0;
   }
   .expInner h2 {
     font-family: var(--font-body);

@@ -1,5 +1,5 @@
 .section {
-  padding: 70px 0;
+  padding: var(--section-y) 0;
   scroll-margin-top: calc(var(--header-h) + 64px);
 }
 .white {
@@ -643,7 +643,6 @@
 /* Mobile */
 @media (max-width: 767px) {
   .section {
-    padding: 50px 0;
     scroll-margin-top: calc(var(--header-h) + 56px);
   }
   .h2,

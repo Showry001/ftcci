@@ -66,15 +66,23 @@ Every button that removes something asks you to confirm first.
 Good to know:
 
 - **The hero, the office bearers and the footer** can be edited wherever they appear. The footer is the same on every page, so changing it on one page changes it everywhere.
-- **Office bearers** can each have a **Short bio**. With one, visitors can click the card (home page and About page) to read it beside the photo.
-- **Who We Are and Member Benefits** on the home page each take up to six photos. With more than one, they change one after another with a slow fade.
-- **Vision and Mission** in Who We Are on the home page are the same text as on the About page, so changing them in one place changes both. Longer text shows the first four lines and a **Read more** link.
+- **Office bearers** can each have a **Short bio**. With one, visitors can click the card (home page and About page) to read it beside a small round photo.
+- **Names** (office bearers, Managing Committee, Secretariat, Past Presidents): type the full name without Mr., Mrs., Smt., Sri or Shri. The website leaves these out even if they are typed; "Dr." stays.
+- **Secretariat** entries have an **Extension** and a **Mobile**. The extension is shown with FTCCI's landline (the phone number under **Footer & social links**), and the mobile on its own line.
+- **Who We Are and Member Benefits** on the home page each take up to six photos. With more than one, they change one after another with a slow fade. Member Benefits takes up to twelve benefits, and its photos have an optional **caption**, which shows only when it has text.
+- **Halls** on the home page show one large photo at a time, with the hall's name and capacity; it moves on by itself and stops while the pointer is on it.
+- **Vision and Mission** in Who We Are on the home page are the same text as on the About page, so changing them in one place changes both. Longer text shows the first four lines and a **Read more** link that opens the whole statement.
 - **The home page's Privilege Card** has its own label, heading, text and two buttons. A button shows only when it has both a label and a link.
 - **Events, news, publications and vacancies** are listed on some pages, but you add and edit them in their own sections. Clicking them in the page editor gives you a button to go there.
 - **"Unpublished changes"** at the top means something on this page hasn't been published yet.
 - **If Publish stops because something is missing,** the part with the problem opens, and the field is marked in red.
 - **Earlier versions** at the bottom of each part brings back an earlier version as a draft.
 - **On a phone,** switch between **Edit** and **Preview** at the top.
+
+## Latest News and events
+
+- **Latest News** carries FTCCI's **Representations** to government, its **Press Notes**, **Government Orders / Notifications** and general **News**. Choose the type for each item. **Addressed to / issued by** names the ministry or body a representation went to, or the department that issued an order. Attach the document itself under **Document (PDF)**. For the cover image, use a photo of the representation being handed over when there is one.
+- **Events:** the flyer opens the **Registration link** (for example a Google Form) in a new tab, and so does the Register button. **Officer in charge**, with an office phone and email, is shown on the event page so visitors can ask about the event; use office contact details rather than a personal mobile.
 
 ## Images, PDFs and videos
 

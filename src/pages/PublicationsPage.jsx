@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import SubNav from "../components/common/SubNav.jsx";
 import Img from "../components/Img.jsx";
 import { list } from "../lib/content.server.js";
@@ -28,7 +28,7 @@ export default function PublicationsPage() {
   const { sections } = useLoaderData();
   return (
     <>
-      <PageHero crumb="Knowledge > Publications" title="Publications" />
+      <PageTitle crumb="Knowledge > Publications" title="Publications" />
       <SubNav items={subNav.publications} label="Publication types" mobile />
       <div className={styles.page}>
         <div className="container">

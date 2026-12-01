@@ -1,11 +1,11 @@
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { sql } from "kysely";
-import { todayInIndia, validate } from "../../../shared/forms.js";
+import { helpAnswer, todayInIndia, validate } from "../../../shared/forms.js";
 import type { Config } from "../config.ts";
 import { cached } from "../content/cache.ts";
 import type { Db } from "../db/schema.ts";
 import { checkProof, newChallenge } from "../lib/altcha.ts";
-import { confirm, subscribe } from "../lib/newsletter.ts";
+import { confirm, type SignUp, subscribe } from "../lib/newsletter.ts";
 import { createSubmission, formEntries } from "../lib/submissions.ts";
 import type { Mailer } from "../mail/outbox.ts";
 
@@ -125,9 +125,12 @@ export async function publicRoutes(app: FastifyInstance, { db, config, mailer }:
       if (req.body.hp) return reject(reply, 400, "rejected", BOT);
       const { ok, values, errors } = validate(req.body.source === "home" ? "newsletter" : "newsletterQuick", req.body.data);
       if (!ok) return reject(reply, 400, "invalid", FIX, errors);
+      const help = helpAnswer(values);
+      if (help.error) return reject(reply, 400, "invalid", FIX, { query: help.error });
       if (!(await checkProof(db, config.altcha, req.body.altcha))) return reject(reply, 403, "verification", CHECK);
 
-      await subscribe(db, config, values as { email: string }, req.body.source);
+      const { help: _topic, ...signUp } = values;
+      await subscribe(db, config, { ...(signUp as SignUp), query: help.answer }, req.body.source);
       void mailer.flush();
       return reply.code(202).send({ status: "check-email" });
     },

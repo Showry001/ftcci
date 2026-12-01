@@ -1,6 +1,6 @@
 .section {
   background: var(--white);
-  padding: 52px 0 78px;
+  padding: var(--section-y) 0;
 }
 .headRow {
   display: flex;
@@ -128,7 +128,7 @@ a.card:hover {
 
 /* Past Events: financial-year chips + bordered list */
 .pastSection {
-  padding-bottom: 143px;
+  padding-bottom: var(--section-y);
 }
 .periods {
   margin-top: 42px;
@@ -228,7 +228,7 @@ a.card:hover {
     gap: 28px;
   }
   .pastSection {
-    padding-bottom: 78px;
+    padding-bottom: var(--section-y);
   }
   .pastList {
     margin-top: 48px;
@@ -236,9 +236,6 @@ a.card:hover {
 }
 /* Mobile Events frame: compact cards with Manrope meta and a divider above it */
 @media (max-width: 767px) {
-  .section {
-    padding: 44px 0 40px;
-  }
   .headRow {
     flex-direction: column;
     gap: 16px;
@@ -305,7 +302,7 @@ a.card:hover {
 
   /* Mobile Past Events frame (2160:15990) */
   .pastSection {
-    padding: 49px 0 56px;
+    padding: var(--section-y) 0;
   }
   .pastSection .heading {
     font-size: 22px;

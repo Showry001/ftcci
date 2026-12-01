@@ -1,5 +1,5 @@
 import { isRouteErrorResponse, useLoaderData, useRouteError } from "react-router";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import { isPreview, item } from "../lib/content.server.js";
 import { dayMonthYear } from "../lib/format.js";
 import NotFound from "./NotFound.jsx";
@@ -30,7 +30,7 @@ export default function Policy() {
   const { policy: p } = useLoaderData();
   return (
     <>
-      <PageHero crumb={`Home > ${p.title}`} title={p.title} />
+      <PageTitle visible crumb={`Home > ${p.title}`} title={p.title} />
       <section className={styles.section}>
         <article className={`container ${styles.policy}`}>
           {p.updated && (

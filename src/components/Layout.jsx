@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Outlet, useLoaderData, useLocation } from "react-router";
+import { Outlet, useLoaderData, useLocation, useNavigationType } from "react-router";
 import { adminOrigin, isPreview, list, single } from "../lib/content.server.js";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
@@ -22,16 +22,19 @@ export async function loader({ request }) {
   };
 }
 
-// Shared shell: header + page + footer. Scrolls to top (or to #hash) on navigation.
+// Shared shell: header + page + footer. A new page opens at its top (or at its #hash section); Back and
+// Forward leave the scroll position to ScrollRestoration (root.jsx), which returns to where the visitor was.
 export default function Layout() {
   const { preview, editorOrigin } = useLoaderData();
   const { pathname, hash } = useLocation();
   const mainRef = useRef(null);
   const prevPath = useRef(pathname);
+  const navigation = useNavigationType();
   useReveal(mainRef, pathname);
   useEffect(() => {
     const samePage = prevPath.current === pathname;
     prevPath.current = pathname;
+    if (navigation === "POP") return;
     if (hash) {
       const el = document.getElementById(hash.slice(1));
       if (el) {

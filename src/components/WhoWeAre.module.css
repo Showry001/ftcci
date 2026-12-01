@@ -87,7 +87,7 @@
   color: var(--text-label);
   letter-spacing: var(--tracking-label);
 }
-/* Up to four lines; the rest fades out until "Read more" opens it. */
+/* Up to four lines; the rest fades out, and "Read more" opens it in a pop-up. */
 .statement {
   margin-top: 8px;
   max-height: 80px;
@@ -95,7 +95,6 @@
   font-size: var(--fs-small);
   line-height: 20px;
   color: var(--text-heading);
-  transition: max-height 0.35s ease;
 }
 .clipped {
   mask-image: linear-gradient(to bottom, #000 60%, transparent);
@@ -151,17 +150,6 @@
   font-size: var(--fs-body);
   line-height: 19.25px;
   color: var(--text-heading);
-}
-.quote figcaption {
-  font-size: var(--fs-small);
-  line-height: 16px;
-  color: var(--text-muted);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .statement {
-    transition: none;
-  }
 }
 
 @media (max-width: 1199px) {

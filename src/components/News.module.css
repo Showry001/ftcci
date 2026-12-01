@@ -1,6 +1,6 @@
 .section {
   background: var(--gray-100);
-  padding: 60px 0;
+  padding: var(--section-y) 0;
 }
 .head {
   display: flex;
@@ -202,9 +202,6 @@
 }
 /* Phones: the featured story, then the others below it */
 @media (max-width: 767px) {
-  .section {
-    padding: 48px 0;
-  }
   .head {
     flex-wrap: wrap;
     gap: 16px;

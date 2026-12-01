@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { isRouteErrorResponse, Link, useLoaderData, useRouteError } from "react-router";
 import { todayInIndia } from "../../shared/forms.js";
+import BackLink from "../components/BackLink.jsx";
 import EventInterestForm from "../components/EventInterestForm.jsx";
 import Img from "../components/Img.jsx";
 import { isPreview, item } from "../lib/content.server.js";
@@ -33,52 +34,75 @@ export function ErrorBoundary() {
   throw error;
 }
 
-// An event: a short banner with its name, then the flyer (shown whole) beside a card with the date, venue,
-// status and the way to register, as on the old ftcci.in event pages.
+// An event: the flyer (shown whole, at its own shape) beside the title, the details (date, venue and
+// the officer in charge) and the way to register. While the event is open, the flyer itself opens
+// registration too.
 export default function EventDetail() {
   const { event: ev, upcoming } = useLoaderData();
   const [registering, setRegistering] = useState(false);
+  const officer = [ev.contactName, ev.contactPhone, ev.contactEmail].some(Boolean);
 
   const facts = [
     { label: "Date", value: `${dayMonthYear(ev.date)}${ev.startTime ? ` | ${timeRange(ev.startTime, ev.endTime, true)}` : ""}`, icon: eventIcons.detailCalendar },
     ev.venue && { label: "Venue", value: ev.venue, icon: eventIcons.detailPin },
-    { label: "Status", value: upcoming ? "Upcoming" : "Past event", icon: eventIcons.detailStatus },
+    officer && {
+      label: "Officer in charge",
+      value: (
+        <>
+          {ev.contactName && <span>{ev.contactName}</span>}
+          {ev.contactPhone && <a href={`tel:${ev.contactPhone.replace(/[^\d+]/g, "")}`}>{ev.contactPhone}</a>}
+          {ev.contactEmail && <a href={`mailto:${ev.contactEmail}`}>{ev.contactEmail}</a>}
+        </>
+      ),
+      icon: eventIcons.detailPerson,
+    },
   ].filter(Boolean);
+
+  const flyer = (
+    <Img
+      className={styles.flyerImg}
+      media={ev.image}
+      alt={ev.intro ? `Flyer for ${ev.title}: ${ev.intro}` : `Flyer for ${ev.title}`}
+      loading="eager"
+      sizes="(min-width: 768px) 460px, 100vw"
+    />
+  );
 
   return (
     <>
-      <section className={styles.banner}>
-        <div className={styles.bannerText}>
-          {ev.category && <span className={styles.tag}>{ev.category}</span>}
-          <h1>{ev.title}</h1>
-          {ev.subtitle && <p>{ev.subtitle}</p>}
-        </div>
-      </section>
-
       <section className={styles.body}>
-        <div className={styles.inner}>
+        <div className="container">
           <nav className={styles.crumbs} aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <span aria-hidden="true">›</span>
-            <Link to="/events">Events</Link>
+            <BackLink to={upcoming ? "/events" : "/events?tab=past"}>{upcoming ? "Upcoming Events" : "Past Events"}</BackLink>
             <span aria-hidden="true">›</span>
             <span aria-current="page">{ev.title}</span>
           </nav>
 
           <div className={styles.layout}>
-            {/* The flyer carries the event's details; its description is read out to screen readers. */}
             <div className={styles.flyer}>
-              <Img className={styles.flyerBg} media={ev.image} alt="" aria-hidden="true" loading="eager" sizes="(min-width: 768px) 420px, 100vw" />
-              <Img
-                className={styles.flyerImg}
-                media={ev.image}
-                alt={ev.intro ? `Flyer for ${ev.title}: ${ev.intro}` : `Flyer for ${ev.title}`}
-                loading="eager"
-                sizes="(min-width: 768px) 420px, 100vw"
-              />
+              {upcoming && ev.registrationUrl ? (
+                <a href={ev.registrationUrl} target="_blank" rel="noopener noreferrer" className={styles.flyerLink}>
+                  {flyer}
+                  <span className="visually-hidden">Register (opens in a new tab)</span>
+                </a>
+              ) : upcoming ? (
+                <button type="button" className={styles.flyerLink} onClick={() => setRegistering(true)}>
+                  {flyer}
+                  <span className="visually-hidden">Register your interest</span>
+                </button>
+              ) : (
+                flyer
+              )}
             </div>
 
-            <aside className={styles.side}>
+            <div className={styles.side}>
+              <div className={styles.heading}>
+                {ev.category && <span className={styles.tag}>{ev.category}</span>}
+                <h1>{ev.title}</h1>
+                {ev.subtitle && <p>{ev.subtitle}</p>}
+              </div>
               <div className={styles.details}>
                 <h2>Event Details</h2>
                 <dl>
@@ -96,7 +120,7 @@ export default function EventDetail() {
                 </dl>
                 {upcoming &&
                   (ev.registrationUrl ? (
-                    <a className={styles.register} href={ev.registrationUrl} target="_blank" rel="noreferrer">
+                    <a className={styles.register} href={ev.registrationUrl} target="_blank" rel="noopener noreferrer">
                       Register <span aria-hidden="true">→</span>
                       <span className="visually-hidden"> (opens in a new tab)</span>
                     </a>
@@ -109,7 +133,7 @@ export default function EventDetail() {
               {ev.brochure && (
                 <a className={styles.pdf} href={ev.brochure.url} target="_blank" rel="noreferrer">Download PDF<span className="visually-hidden"> (opens in a new tab)</span></a>
               )}
-            </aside>
+            </div>
           </div>
         </div>
       </section>

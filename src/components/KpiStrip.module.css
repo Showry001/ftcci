@@ -1,10 +1,10 @@
 /* Frame 1000002261: KPI cards between the newsletter form and Who We Are */
 .section {
   background: var(--white);
-  padding: 71px 0 70px;
+  padding: var(--section-y) 0;
 }
 .row {
-  width: min(1280px, 100% - 160px);
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
   margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -35,11 +35,7 @@
 }
 
 @media (max-width: 1199px) {
-  .section {
-    padding: 48px 0;
-  }
   .row {
-    width: min(var(--content-max), 100% - 2 * var(--gutter));
     gap: 20px;
   }
 }

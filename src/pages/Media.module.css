@@ -4,7 +4,7 @@
 }
 .coverage {
   background: var(--white);
-  padding: 61px 0;
+  padding: var(--section-y) 0;
 }
 .h2 {
   font-family: var(--font-display);
@@ -15,12 +15,38 @@
 }
 .sub {
   margin-top: 9px;
-  max-width: 536px;
+  max-width: 640px;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 18.64px;
   line-height: 29px;
   color: var(--text-muted);
+}
+/* Type filter: All, Representation, Press Note, Government Order / Notification, News */
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.types button {
+  padding: 6px 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--text-body);
+  transition: border-color 0.15s, color 0.15s;
+}
+.types button:hover {
+  border-color: var(--indigo-900);
+  color: var(--text-heading);
+}
+.types button[aria-pressed="true"] {
+  border-color: var(--indigo-900);
+  background: var(--indigo-900);
+  color: var(--white);
 }
 /* Featured story: full-width photo with tag, date and title below */
 .lead {
@@ -182,7 +208,7 @@
 
 .kit {
   background: var(--gray-100);
-  padding: 94px 0 101px;
+  padding: var(--section-y) 0;
 }
 .kitTitle {
   font-family: var(--font-display);
@@ -266,7 +292,6 @@
   /* Mobile frame: grey band, compact featured card, then thumbnail rows */
   .coverage {
     background: var(--gray-100);
-    padding: 40px 0 84px;
   }
   .sub {
     font-size: var(--fs-lead);
@@ -321,7 +346,6 @@
   /* Mobile press kit: white band, Inter type, full-width download buttons */
   .kit {
     background: var(--white);
-    padding: 49px 0 32px;
   }
   .kitTitle {
     font-family: var(--font-body);

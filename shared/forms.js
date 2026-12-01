@@ -13,7 +13,9 @@ export const equipmentOptions = [
   "Wifi",
 ];
 export const cateringOptions = ["Snacks & Tea", "Lunch (Veg)", "Lunch (Non-Veg)", "Dinner (Veg)", "Dinner (Non-Veg)"];
-export const organisationCategories = ["Manufacturing", "Trading", "Services", "Association", "Government"];
+export const organisationCategories = ["Manufacturing", "Trading", "Services", "Association", "Government", "Individual"];
+// The Stay Connected form's "How can FTCCI help you?" choices; "Others" asks the visitor to say more.
+export const helpTopics = ["Membership", "Certificate of Origin", "Hall Booking", "Seminar or Conference", "Others"];
 export const contactSubjects = ["General enquiry", "Membership", "Certificate of Origin", "Halls & Booking", "Events", "Media & Press"];
 
 // Membership panels as the Membership page names them; the paper form calls them Panel A–E.
@@ -57,7 +59,7 @@ export const forms = {
       equipment: { kind: "choices", label: "Equipment required", options: equipmentOptions },
       catering: { kind: "choices", label: "Catering / serving", options: cateringOptions },
       category: { kind: "choice", label: "Organisation category", options: organisationCategories },
-      company: { kind: "text", label: "Name of the company", required: true, max: 150 },
+      company: { kind: "text", label: "Name / organisation name", required: true, max: 150 },
       address: { kind: "text", label: "Address", max: 300, multiline: true },
       pin: { kind: "pin", label: "PIN" },
       phone: { kind: "phone", label: "Phone" },
@@ -145,7 +147,8 @@ export const forms = {
       phone: { kind: "phone", label: "Phone number", required: true },
       email: { kind: "email", label: "Email address", required: true },
       business: { kind: "text", label: "Business / occupation", max: 150 },
-      query: { kind: "text", label: "Your query", max: 500, multiline: true },
+      help: { kind: "choice", label: "How can FTCCI help you?", options: helpTopics },
+      query: { kind: "text", label: "How FTCCI can help", max: 500, multiline: true },
       consent: { kind: "accept", label: "Consent", message: "Please agree to receive updates to continue." },
     },
   },
@@ -317,4 +320,13 @@ export function displayValue(formName, field, value) {
   if (spec.labels) return spec.labels[value] ?? String(value);
   if (spec.options === yesNo) return value === "yes" ? "Yes" : "No";
   return String(value);
+}
+
+// The Stay Connected answer to "How can FTCCI help you?" as it is saved with the sign-up: the topic, or
+// for Others what the visitor wrote. Returns an error message when Others has nothing written.
+/** @param {{ help?: string, query?: string }} answer */
+export function helpAnswer({ help, query }) {
+  if (help !== "Others") return { answer: help || "" };
+  if (!query) return { error: "Please tell us how FTCCI can help you." };
+  return { answer: `Others: ${query}` };
 }

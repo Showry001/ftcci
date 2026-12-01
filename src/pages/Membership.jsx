@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLoaderData } from "react-router";
 import { membershipPanels } from "../../shared/forms.js";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import SubNav from "../components/common/SubNav.jsx";
 import SectionTitle from "../components/common/SectionTitle.jsx";
 import MembershipForm from "../components/MembershipForm.jsx";
@@ -31,7 +31,7 @@ export default function Membership() {
 
   return (
     <>
-      <PageHero crumb="Home > Membership" title="Membership" />
+      <PageTitle crumb="Home > Membership" title="Membership" />
       <SubNav items={subNav.membership} label="Membership sections" />
 
       <section id="why-join" className={styles.why} data-edit="membership.why">

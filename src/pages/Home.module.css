@@ -1,32 +1,20 @@
-/* hero section: hero + form on a lavender band, 80px insets at 1440 */
+/* hero section: hero + form on a lavender band, starting just under the header so the whole hero
+   is on the first screen */
 .topBand {
   background: var(--surface-lavender-2);
-  padding: 65px 0;
+  padding: var(--hero-gap) 0 var(--section-y);
 }
 .topStack {
-  width: min(1280px, 100% - 160px);
+  width: min(var(--content-max), 100% - 2 * var(--gutter));
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--section-y);
 }
 /* who we are: card on its own lavender band below the KPI strip */
 .whoBand {
   background: var(--surface-lavender);
-  padding: 77px 0 78px;
-}
-
-@media (max-width: 1199px) {
-  .topBand {
-    padding: 24px 0 40px;
-  }
-  .topStack {
-    width: min(var(--content-max), 100% - 2 * var(--gutter));
-    gap: 28px;
-  }
-  .whoBand {
-    padding: 40px 0 56px;
-  }
+  padding: var(--section-y) 0;
 }
 
 @media (max-width: 767px) {

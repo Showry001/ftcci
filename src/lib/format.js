@@ -37,3 +37,9 @@ export function seniority(role = "") {
   if (/president/i.test(role)) return 1;
   return 4;
 }
+
+// A person's name as FTCCI wants it shown: without Mr., Mrs., Ms., Sri, Shri or Smt. ("Dr." stays, as a
+// qualification).
+export function plainName(name = "") {
+  return name.replace(/^\s*(?:(?:mr|mrs|ms|sri|shri|smt|srimati|shrimati)\.?\s+)+/i, "").trim();
+}

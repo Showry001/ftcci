@@ -1,9 +1,11 @@
 import { isRouteErrorResponse, Link, useLoaderData, useRouteError } from "react-router";
-import { CoverImage } from "../components/Img.jsx";
+import { articleTags } from "../../shared/content.js";
+import BackLink from "../components/BackLink.jsx";
+import Img from "../components/Img.jsx";
 import { isPreview, item } from "../lib/content.server.js";
 import { dayMonthYear } from "../lib/format.js";
 import NotFound from "./NotFound.jsx";
-import hero from "./EventDetail.module.css";
+import crumbs from "./EventDetail.module.css";
 import styles from "./Article.module.css";
 
 export async function loader({ params, request }) {
@@ -28,39 +30,39 @@ export const meta = ({ data }) =>
       ]
     : [];
 
-// A news story or press release (no Figma frame; laid out like the event detail page).
+// A Latest News item (a representation, press note, government order or news story): no banner, just
+// the type, date and headline, the photo, the summary and story, and the document itself as a PDF.
 export default function Article() {
   const { article: a } = useLoaderData();
   return (
-    <>
-      <section className={hero.hero}>
-        <div className={hero.heroText}>
-          <span className={hero.tag}>{a.tag}</span>
-          <h1>{a.title}</h1>
-          <p>
+    <section className={styles.page}>
+      <div className="container">
+        <nav className={crumbs.crumbs} aria-label="Breadcrumb">
+          <Link to="/">Home</Link>
+          <span aria-hidden="true">›</span>
+          <BackLink to="/media">Latest News</BackLink>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{a.title}</span>
+        </nav>
+        <article className={styles.story}>
+          <p className={styles.meta}>
+            <span className={styles.tag}>{articleTags[a.tag] ?? a.tag}</span>
             <time dateTime={a.date}>{dayMonthYear(a.date)}</time>
           </p>
-        </div>
-        <CoverImage media={a.image} alt="" className={hero.heroImg} sizes="(min-width: 1200px) 727px, 100vw" loading="eager" />
-      </section>
-
-      <section className={hero.body}>
-        <div className={hero.inner}>
-          <nav className={hero.crumbs} aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">›</span>
-            <Link to="/media">Media</Link>
-            <span aria-hidden="true">›</span>
-            <span aria-current="page">{a.title}</span>
-          </nav>
-          <article className={styles.story}>
-            {a.excerpt && <p className={styles.lead}>{a.excerpt}</p>}
-            {/* Stored HTML is cleaned by the API when it is saved: basic formatting and safe links only. */}
-            {a.body && <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.body }} />}
-            <Link to="/media" className={styles.back}>← All news</Link>
-          </article>
-        </div>
-      </section>
-    </>
+          <h1 className={styles.title}>{a.title}</h1>
+          {a.addressedTo && <p className={styles.to}>{a.addressedTo}</p>}
+          <Img className={styles.photo} media={a.image} alt="" sizes="(min-width: 840px) 760px, 100vw" loading="eager" />
+          {a.excerpt && <p className={styles.lead}>{a.excerpt}</p>}
+          {/* Stored HTML is cleaned by the API when it is saved: basic formatting and safe links only. */}
+          {a.body && <div className={styles.body} dangerouslySetInnerHTML={{ __html: a.body }} />}
+          {a.document && (
+            <a className={styles.doc} href={a.document.url} target="_blank" rel="noreferrer">
+              Read the {(articleTags[a.tag] ?? "document").toLowerCase()} (PDF)<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          )}
+          <BackLink to="/media" className={styles.back}>← All news</BackLink>
+        </article>
+      </div>
+    </section>
   );
 }

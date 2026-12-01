@@ -1,8 +1,15 @@
+/* The whole hero is always on the first screen: the video's own 16:9 shape across the content column,
+   but never taller than the screen below the header. On short, wide screens the video trims a little
+   off its top and bottom edges rather than running below the fold. */
 .hero {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-hero);
-  min-height: 548.6px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - var(--header-h) - 2 * var(--hero-gap));
+  max-height: calc(100svh - var(--header-h) - 2 * var(--hero-gap));
+  min-height: 320px;
   display: flex;
   align-items: flex-end;
   background: var(--navy-900);
@@ -30,7 +37,7 @@
 .content {
   position: relative;
   max-width: 547.5px;
-  padding: 0 50.84px 156.75px;
+  padding: 0 50.84px clamp(28px, 9vh, 96px);
   filter: drop-shadow(0 2px 9.5px rgba(0, 0, 0, 0.4));
 }
 .title {
@@ -108,28 +115,29 @@
 }
 
 @media (max-width: 1199px) {
-  .hero {
-    min-height: clamp(360px, 44vw, 548px);
-  }
   .content {
-    padding: 0 clamp(28px, 4vw, 50px) clamp(64px, 11vw, 156px);
+    padding: 0 clamp(28px, 4vw, 50px) clamp(28px, 6vw, 64px);
   }
   .title {
     width: auto;
   }
 }
 
-/* Mobile: full-bleed 390×643 hero, copy starting at y=310 */
+/* Phones: full-bleed and portrait, up to 600px tall but always within the screen below the header,
+   with the heading and buttons at the bottom */
 @media (max-width: 767px) {
   .hero {
     border-radius: 0;
-    min-height: 643px;
-    align-items: flex-start;
+    aspect-ratio: auto;
+    height: 600px;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100svh - var(--header-h));
+    min-height: 420px;
   }
   .content {
     width: 100%;
     max-width: none;
-    padding: 310px 25px 139px;
+    padding: 0 25px 40px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -144,7 +152,6 @@
   .ctas {
     padding: 0 0 0 8.7px;
     gap: 10.9px;
-    flex-wrap: nowrap;
   }
   .btn {
     gap: 5.45px;

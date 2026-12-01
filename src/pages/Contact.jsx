@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { contactSubjects as subjects, validate } from "../../shared/forms.js";
-import PageHero from "../components/common/PageHero.jsx";
+import PageTitle from "../components/common/PageTitle.jsx";
 import { Honeypot } from "../components/FormDialog.jsx";
 import { FormError, firstError, prepareProof, sendForm } from "../lib/api.js";
 import styles from "./Contact.module.css";
@@ -55,7 +55,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero crumb="Home > Contact" title="Contact Us" />
+      <PageTitle crumb="Home > Contact" title="Contact Us" />
       <section className={styles.section}>
         <div className="container">
           <div className={styles.row}>

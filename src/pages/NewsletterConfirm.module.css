@@ -1,6 +1,6 @@
 /* Newsletter confirmation: no Figma frame; built from the inner-page pattern used by Careers. */
 .section {
-  padding: 70px 0 90px;
+  padding: var(--section-y) 0;
 }
 .card {
   display: flex;
@@ -48,8 +48,3 @@
   opacity: 0.75;
 }
 
-@media (max-width: 767px) {
-  .section {
-    padding: 48px 0 64px;
-  }
-}

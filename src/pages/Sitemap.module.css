@@ -1,5 +1,5 @@
 .section {
-  padding: 64px 0 80px;
+  padding: var(--section-y) 0;
 }
 .grid {
   display: grid;
@@ -31,9 +31,6 @@
 }
 
 @media (max-width: 767px) {
-  .section {
-    padding: 40px 0 56px;
-  }
   .grid {
     gap: 32px;
   }
