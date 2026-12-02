@@ -68,6 +68,7 @@ export const navLinks = [
     children: [
       ["Upcoming Events", "/events"],
       ["Past Events", "/events?tab=past"],
+      ["Events Archive", "/events?tab=archive"],
     ],
   },
   {

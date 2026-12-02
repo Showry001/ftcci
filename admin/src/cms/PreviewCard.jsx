@@ -60,6 +60,21 @@ export default function PreviewCard({ type, data, media }) {
     );
   }
 
+  if (type === "achievement") {
+    const month = data.date ? new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${data.date}T00:00:00Z`)) : "";
+    return (
+      <article className={styles.card}>
+        <Picture media={pick(data.image)} className={styles.image} label="Photo" />
+        <div className={styles.body}>
+          {month && <p className={styles.kicker}>{month}</p>}
+          <h3 className={styles.title}>{data.title || "Achievement"}</h3>
+          {data.text && <p className={styles.subtitle}>{data.text}</p>}
+          {data.link && <p className={styles.download}>Read more →</p>}
+        </div>
+      </article>
+    );
+  }
+
   if (type === "publication" || type === "review") {
     const title = type === "review" ? (data.date ? `FTCCI Review, ${date(data.date, "long")}` : "FTCCI Review") : data.title || "Publication title";
     return (

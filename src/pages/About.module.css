@@ -276,95 +276,62 @@
   line-height: 24px;
   color: var(--text-body);
 }
-.staffGrid {
-  margin-top: 37px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 37px 23px;
+/* One row per person (FTCCI, 1 Dec): round photo, name and role, subjects, contact. */
+.staffList {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-/* Secretariat cards share a white body (subjects, then contact) under a highlighted header. Two header
-   styles are on show for the client to choose from: A, a navy band; B, a cream band with an initials
-   badge and a gold edge. */
-/* Each card takes two rows of the grid (header, body), so the headers in a row share one height. */
 .staff {
   display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  overflow: hidden;
+  grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: "photo who subjects contact";
+  align-items: start;
+  column-gap: 28px;
+  padding: 20px 24px;
   background: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-lg);
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
-.staff:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px -16px rgba(0, 18, 46, 0.35);
+.staffPhoto {
+  grid-area: photo;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
 }
-.staffHead {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 84px;
-  padding: 16px 20px;
+/* Initials in place of a photo, for the Secretariat and Past Presidents */
+.initials {
+  display: grid;
+  place-items: center;
+  background: var(--navy-900);
+  font-weight: 700;
+  font-size: var(--fs-card-title);
+  letter-spacing: 0.5px;
+  color: var(--gold-500);
 }
-.staffHead h3 {
+.staffWho {
+  grid-area: who;
+  align-self: center;
+}
+.staffWho h3 {
   font-weight: 600;
   font-size: var(--fs-body);
   line-height: 22px;
+  color: var(--text-heading);
 }
-.staffHead p {
+.staffWho p {
   margin-top: 4px;
   font-weight: 600;
   font-size: var(--fs-label);
   line-height: var(--lh-small);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-}
-/* Style A: navy band, white name, gold role. */
-.staffA .staffHead {
-  background: var(--navy-900);
-}
-.staffA .staffHead h3 {
-  color: var(--white);
-}
-.staffA .staffHead p {
-  color: var(--gold-500);
-}
-/* Style B: cream band with a gold edge and an initials badge. */
-.staffB .staffHead {
-  background: var(--surface-cream-2);
-  border-bottom: 1px solid #f1e3c0;
-  box-shadow: inset 4px 0 0 var(--gold-500);
-}
-.staffB .staffHead h3 {
-  color: var(--text-heading);
-}
-.staffB .staffHead p {
   color: var(--text-label);
 }
-.staffBadge {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--navy-900);
-  font-weight: 700;
-  font-size: var(--fs-body);
-  letter-spacing: 0.5px;
-  color: var(--gold-500);
-}
-.staffBody {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px 20px 20px;
-}
 .staffSubjects {
+  grid-area: subjects;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -387,13 +354,11 @@
   background: var(--gold-500);
 }
 .staffContact {
-  margin-top: auto;
+  grid-area: contact;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--slate-200);
   font-size: var(--fs-small);
   line-height: 18px;
   color: var(--text-body);
@@ -428,14 +393,6 @@
 .staffToggle:hover {
   color: var(--text-heading);
 }
-@media (prefers-reduced-motion: reduce) {
-  .staff {
-    transition: none;
-  }
-  .staff:hover {
-    transform: none;
-  }
-}
 
 /* ---------- Past presidents ---------- */
 .presidents {
@@ -449,17 +406,29 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 31px 37px;
 }
-/* Name and term share the first row; the company line runs the full width beneath (as in Figma) */
+/* Photo on the left; name and term share the first row, with the company line beneath */
 .president {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
   grid-template-areas:
-    "name term"
-    "company company";
+    "photo name term"
+    "photo company company";
+  align-items: start;
   column-gap: 16px;
   padding: 0 6px 17px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
   color: var(--white);
+}
+.presidentPhoto {
+  grid-area: photo;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+.president .initials {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--gold-500);
+  font-size: var(--fs-body);
 }
 .president h3 {
   grid-area: name;
@@ -473,7 +442,7 @@
   margin-top: 9px;
   font-size: var(--fs-body);
 }
-.president span {
+.presidentTerm {
   grid-area: term;
   flex-shrink: 0;
   font-family: var(--font-body);
@@ -525,9 +494,12 @@
     grid-template-columns: repeat(3, 1fr);
     margin-inline: 0;
   }
-  .staffGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+  .staff {
+    grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "photo who who"
+      "photo subjects contact";
+    row-gap: 14px;
   }
   .presidentGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -670,12 +642,28 @@
     line-height: 18px;
     color: var(--text-body);
   }
-  .staffGrid {
+  .staffList {
     margin-top: 25px;
-    gap: 24px;
+  }
+  .staff {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "photo who"
+      "subjects subjects"
+      "contact contact";
+    column-gap: 16px;
+    padding: 16px;
+  }
+  .staffPhoto {
+    width: 64px;
+    height: 64px;
+  }
+  .staffContact {
+    padding-top: 12px;
+    border-top: 1px solid var(--slate-200);
+    width: 100%;
   }
   .memberGrid,
-  .staffGrid,
   .presidentGrid {
     grid-template-columns: 1fr;
   }
@@ -684,10 +672,16 @@
     gap: 20px;
   }
   .president {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
     grid-template-areas:
-      "name term"
-      "company term";
+      "photo name term"
+      "photo company term";
+    column-gap: 12px;
     padding: 0 0 11px;
+  }
+  .presidentPhoto {
+    width: 52px;
+    height: 52px;
   }
   .president p {
     margin-top: 4px;
@@ -695,7 +689,7 @@
     line-height: var(--lh-small);
     color: var(--slate-200);
   }
-  .president span {
+  .presidentTerm {
     align-self: start;
     padding: 6px 10px;
     background: rgba(240, 184, 77, 0.08);

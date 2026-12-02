@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { displayValue, forms, isEmail, timeSlots, todayInIndia, validate } from "../../shared/forms.js";
+import { displayValue, forms, hallSlots, isEmail, todayInIndia, validate } from "../../shared/forms.js";
 
 // 29 Oct 2026, 10:00 IST
 const now = new Date("2026-10-29T04:30:00Z");
@@ -44,7 +44,7 @@ describe("shared form rules", () => {
   });
 
   it("keeps bookings between today (IST) and two years ahead", () => {
-    const base = { halls: ["OPT Board Room (A/C)"], from: "10:00", to: "11:00", company: "A", email: "a@b.in", contact: "A" };
+    const base = { halls: ["OPT Board Room (A/C)"], slots: ["10 am to 2 pm"], company: "A", email: "a@b.in", contact: "A" };
     assert.equal(todayInIndia(now), "2026-10-29");
     assert.equal(validate("hallBooking", { ...base, date: "2026-10-29" }, { now, options }).ok, true);
     assert.match(validate("hallBooking", { ...base, date: "2026-10-28" }, { now, options }).errors.date, /today/);
@@ -52,19 +52,20 @@ describe("shared form rules", () => {
     assert.match(validate("hallBooking", { ...base, date: "2026-02-30" }, { now, options }).errors.date, /valid date/);
   });
 
-  it("needs the end time after the start time", () => {
-    const { errors } = validate("hallBooking", { from: "14:00", to: "09:30" }, { fields: ["from", "to"] });
-    assert.equal(errors.to, "The end time must be after the start time.");
+  it("books halls in one or more of the three fixed slots", () => {
+    const slots = (value: unknown) => validate("hallBooking", { slots: value }, { fields: ["slots"] });
+    assert.deepEqual(hallSlots, ["10 am to 2 pm", "2 pm to 6 pm", "Evening"]);
+    assert.deepEqual(slots(["Evening", "10 am to 2 pm"]).values.slots, ["10 am to 2 pm", "Evening"]);
+    assert.equal(slots([]).errors.slots, "Select at least one time slot.");
+    assert.match(slots(["9 am to 1 pm"]).errors.slots, /from the list/);
+    assert.match(slots("10 am to 2 pm").errors.slots, /not valid/);
   });
 
-  it("books halls in half-hour slots between 8:00 AM and 10:00 PM", () => {
-    const times = (from: string, to: string) => validate("hallBooking", { from, to }, { fields: ["from", "to"] });
-    assert.equal(times("08:00", "22:00").ok, true);
-    assert.equal(times("10:30", "11:00").ok, true);
-    assert.equal(times("10:15", "11:00").errors.from, "Choose one of the times in the list.");
-    assert.equal(times("07:30", "09:00").errors.from, "Choose one of the times in the list.");
-    assert.equal(times("21:00", "22:30").errors.to, "Choose one of the times in the list.");
-    assert.equal(timeSlots(forms.hallBooking.fields.from).length, 28);
+  it("never takes start and end times from the form, though earlier requests still show them", () => {
+    const { values } = validate("hallBooking", { slots: ["2 pm to 6 pm"], from: "10:00", to: "13:00" }, { fields: ["slots", "from", "to"] });
+    assert.deepEqual(values, { slots: ["2 pm to 6 pm"] });
+    assert.equal(displayValue("hallBooking", "from", "10:00"), "10:00");
+    assert.equal(forms.hallBooking.fields.from.label, "From (earlier request)");
   });
 
   it("only accepts listed options and validates one step at a time", () => {

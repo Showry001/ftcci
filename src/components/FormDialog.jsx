@@ -136,13 +136,14 @@ export function Field({ id, label, strong, className = "", children }) {
   );
 }
 
-export function Chips({ id, label, items, isOn, onPick, labelOf = (x) => x, children }) {
+// `focusId` names the first chip, so an error message can put the cursor there.
+export function Chips({ id, focusId, label, items, isOn, onPick, labelOf = (x) => x, children }) {
   return (
     <div className={styles.group}>
       <p id={id} className={styles.label}>{label}</p>
       <div className={styles.chips} role="group" aria-labelledby={id}>
-        {items.map((x) => (
-          <button key={x} type="button" className={styles.chip} aria-pressed={isOn(x)} onClick={() => onPick(x)}>
+        {items.map((x, i) => (
+          <button key={x} id={i === 0 ? focusId : undefined} type="button" className={styles.chip} aria-pressed={isOn(x)} onClick={() => onPick(x)}>
             {labelOf(x)}
           </button>
         ))}

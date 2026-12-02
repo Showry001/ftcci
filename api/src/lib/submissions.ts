@@ -35,7 +35,7 @@ export const formEntries: Record<string, FormEntry> = {
     prefix: "HB",
     notify: (c) => c.notify.hallBooking,
     person: (v) => ({ name: v.contact, email: v.email, phone: v.cell || v.phone || v.office || v.residence, organisation: v.company }),
-    summary: (v) => `${v.halls.join(", ")} · ${shortDate(v.date)}, ${v.from}–${v.to}`,
+    summary: (v) => `${v.halls.join(", ")} · ${shortDate(v.date)}, ${v.slots.join(", ")}`,
   },
   membership: {
     form: "membership",

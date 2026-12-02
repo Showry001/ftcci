@@ -49,6 +49,23 @@ describe("content", () => {
     assert.deepEqual(Object.keys(res.json().fields).sort(), ["date", "image"]);
   });
 
+  it("lists published achievements newest first, each needing a photo and a past date", async () => {
+    const { app, admin } = await makeApp();
+    const photo = (await upload(admin, { name: "delegation.jpg", data: await testImage() })).json();
+    const missing = await create(admin, "achievement", { title: "Delegation to Germany" });
+    assert.deepEqual(Object.keys((await act(admin, missing.json().id, "publish")).json().fields).sort(), ["date", "image"]);
+    assert.match((await create(admin, "achievement", { title: "Not yet", date: inDays(5) })).json().fields.date, /future/);
+    assert.equal((await create(admin, "achievement", { title: "Bad link", link: "javascript:alert(1)" })).statusCode, 400);
+
+    for (const [title, date] of [["Coffee import duty cut from 32% to 16%", inDays(-400)], ["Hyderabad–Frankfurt flight route", inDays(-20)]]) {
+      const doc = (await create(admin, "achievement", { title, date, image: photo.id, text: "After FTCCI's representation." })).json();
+      assert.equal((await act(admin, doc.id, "publish")).statusCode, 200);
+    }
+    const list = (await app.inject({ url: "/api/content/list/achievement" })).json();
+    assert.deepEqual(list.items.map((a: any) => a.title), ["Hyderabad–Frankfurt flight route", "Coffee import duty cut from 32% to 16%"]);
+    assert.equal(list.items[0].image.url, photo.url);
+  });
+
   it("refuses unsafe links and cleans rich text", async () => {
     const { app, admin } = await makeApp();
     const bad = await create(admin, "event", { title: "X", registrationUrl: "javascript:alert(1)" });

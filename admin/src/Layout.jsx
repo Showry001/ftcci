@@ -14,6 +14,7 @@ const adminNav = [
 const contentNav = [
   { to: "/content/event", label: "Events", icon: navIcon("nav-calendar") },
   { to: "/content/article", label: "Latest News", icon: navIcon("nav-news") },
+  { to: "/content/achievement", label: "Achievements", icon: <AwardIcon /> },
   { to: "/content/publication", label: "Publications", icon: navIcon("nav-book") },
   { to: "/content/review", label: "FTCCI Review", icon: <DocumentIcon /> },
   { to: "/content/vacancy", label: "Careers", icon: <BriefcaseIcon /> },
@@ -202,6 +203,15 @@ function DocumentIcon() {
     <svg {...stroke}>
       <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
       <path d="M14 3v5h5M9 13h6M9 17h6" />
+    </svg>
+  );
+}
+
+function AwardIcon() {
+  return (
+    <svg {...stroke}>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M8.5 13.8 7 21l5-3 5 3-1.5-7.2" />
     </svg>
   );
 }

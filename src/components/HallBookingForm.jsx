@@ -1,30 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouteLoaderData } from "react-router";
-import { cateringOptions, equipmentOptions, forms, organisationCategories, timeSlots, todayInIndia, validate } from "../../shared/forms.js";
+import { cateringOptions, equipmentOptions, forms, hallSlots, organisationCategories, todayInIndia, validate } from "../../shared/forms.js";
 import { FormError, firstError, prepareProof, sendForm } from "../lib/api.js";
-import { time12 } from "../lib/format.js";
 import FormDialog, { Chips, Field, Honeypot, Toggles } from "./FormDialog.jsx";
 import styles from "./FormDialog.module.css";
 
 const steps = ["Hall", "Schedule", "Needs", "Details"];
 const stepFields = [
   ["halls"],
-  ["date", "from", "to", "purpose", "request"],
+  ["date", "slots", "purpose", "request"],
   ["equipment", "catering", "category"],
   ["company", "address", "pin", "phone", "fax", "email", "website", "gst", "member", "contact", "cell", "office", "residence"],
 ];
 const order = stepFields.flat();
 
 const empty = {
-  halls: [], date: "", from: "", to: "", purpose: "", request: "",
+  halls: [], date: "", slots: [], purpose: "", request: "",
   equipment: [], catering: [], category: "",
   company: "", address: "", pin: "", phone: "", fax: "", email: "", website: "", gst: "",
   member: "", contact: "", cell: "", office: "", residence: "",
 };
 
 const limits = forms.hallBooking.fields;
-const fromSlots = timeSlots(limits.from);
-const toSlots = timeSlots(limits.to);
 
 // Opens the date picker wherever the box is clicked, not only on its calendar icon. Typing still works.
 const openPicker = (e) => {
@@ -57,6 +54,11 @@ export default function HallBookingForm({ open, onClose }) {
   const [error, setError] = useState(null);
   const [sending, setSending] = useState(false);
   const [reference, setReference] = useState("");
+  // The dining pop-up: the auditorium it was opened for, and the auditoriums it has been shown for already.
+  const [dining, setDining] = useState({ hall: null, shown: [] });
+  const diningRef = useRef(null);
+  const diningFrom = useRef(null);
+  const diningHalls = halls.filter((h) => h.dining);
 
   useEffect(() => {
     if (open) prepareProof();
@@ -67,11 +69,25 @@ export default function HallBookingForm({ open, onClose }) {
   const toggle = (name, item) =>
     setV((s) => ({ ...s, [name]: s[name].includes(item) ? s[name].filter((x) => x !== item) : [...s[name], item] }));
   const pick = (name, item) => setV((s) => ({ ...s, [name]: s[name] === item ? "" : item }));
-  // A new start time clears an end time that is no longer after it.
-  const chooseStart = (e) => {
-    const from = e.target.value;
-    setV((s) => ({ ...s, from, to: s.to && s.to <= from ? "" : s.to }));
+
+  // Food isn't allowed in the auditoriums, so choosing one (K.L.N. Prasad or Surana, set in the admin)
+  // suggests the halls usually booked with it for dining, once per auditorium.
+  const chooseHall = (hall, e) => {
+    const adding = !v.halls.includes(hall.name);
+    toggle("halls", hall.name);
+    if (!adding || !hall.suggestDining || dining.shown.includes(hall.name)) return;
+    if (!diningHalls.some((d) => d.name !== hall.name && !v.halls.includes(d.name))) return;
+    diningFrom.current = e.currentTarget;
+    setDining((d) => ({ hall: hall.name, shown: [...d.shown, hall.name] }));
   };
+  useEffect(() => {
+    const pop = diningRef.current;
+    if (!dining.hall || !pop || pop.matches(":popover-open")) return;
+    pop.showPopover();
+    pop.querySelector("button[data-add]")?.focus();
+  }, [dining]);
+  // Back to the hall the visitor was choosing when the pop-up closes.
+  const diningClosed = (e) => e.newState === "closed" && diningFrom.current?.focus();
   const input = (name, extra = {}) => ({
     id: `hb-${name}`,
     name,
@@ -170,7 +186,7 @@ export default function HallBookingForm({ open, onClose }) {
                       id={i === 0 ? "hb-halls" : undefined}
                       className="visually-hidden"
                       checked={v.halls.includes(h.name)}
-                      onChange={() => toggle("halls", h.name)}
+                      onChange={(e) => chooseHall(h, e)}
                     />
                     <span className={styles.box} aria-hidden="true" />
                     <span>
@@ -192,6 +208,42 @@ export default function HallBookingForm({ open, onClose }) {
             </div>
           </fieldset>
           <p className={styles.note}>* Eatables not allowed in Auditorium</p>
+          {dining.hall && (
+            <div id="hb-dining" ref={diningRef} popover="auto" className={styles.tariff} role="dialog" aria-labelledby="hb-dining-title" onToggle={diningClosed}>
+              <div className={styles.tariffHead}>
+                <p id="hb-dining-title">Serving food or refreshments?</p>
+                <button type="button" popovertarget="hb-dining" popovertargetaction="hide" aria-label="Close">
+                  ×
+                </button>
+              </div>
+              <p className={styles.diningText}>
+                Eatables aren't allowed in the {dining.hall}. Guests are usually served in one of these halls, booked
+                with it:
+              </p>
+              <ul className={styles.diningList}>
+                {diningHalls.filter((d) => d.name !== dining.hall).map((d) => {
+                  const added = v.halls.includes(d.name);
+                  return (
+                    <li key={d.name}>
+                      <span>
+                        <span className={styles.hallName}>{d.name}</span>
+                        <span className={styles.hallCap}>Cap: {d.seats ?? d.area}</span>
+                      </span>
+                      <button type="button" data-add aria-pressed={added} className={styles.diningAdd} onClick={() => toggle("halls", d.name)}>
+                        {added ? "Added ✓" : "Add"}
+                        <span className="visually-hidden"> {d.name}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className={styles.diningDone}>
+                <button type="button" popovertarget="hb-dining" popovertargetaction="hide">
+                  Done
+                </button>
+              </div>
+            </div>
+          )}
           {hallForm && (
             <a className={styles.requisition} href={hallForm.url} target="_blank" rel="noreferrer">
               Hall Requisition Form
@@ -203,7 +255,7 @@ export default function HallBookingForm({ open, onClose }) {
 
       {step === 1 && (
         <>
-          <p className={styles.hint}>Pick your event date and time slot</p>
+          <p className={styles.hint}>Pick your event date and one or more time slots</p>
           <div className={styles.grid2}>
             <Field id="hb-date" label="Date *">
               <input {...input("date", { type: "date", required: true, min: todayInIndia(), onClick: openPicker })} className={styles.input} />
@@ -211,23 +263,11 @@ export default function HallBookingForm({ open, onClose }) {
             <Field id="hb-day" label="Day">
               <output id="hb-day" className={styles.readonly}>{day}</output>
             </Field>
-            <Field id="hb-from" label="From *">
-              <select {...input("from", { required: true, onChange: chooseStart })} className={styles.input}>
-                <option value="" disabled>Select a time</option>
-                {fromSlots.map((t) => (
-                  <option key={t} value={t}>{time12(t)}</option>
-                ))}
-              </select>
-            </Field>
-            <Field id="hb-to" label="To *">
-              <select {...input("to", { required: true })} className={styles.input}>
-                <option value="" disabled>Select a time</option>
-                {toSlots.map((t) => (
-                  <option key={t} value={t} disabled={Boolean(v.from) && t <= v.from}>{time12(t)}</option>
-                ))}
-              </select>
-            </Field>
           </div>
+          <Chips id="hb-slots-label" focusId="hb-slots" label="Time Slots *" items={hallSlots}
+            isOn={(x) => v.slots.includes(x)} onPick={(x) => toggle("slots", x)}>
+            <p className={`${styles.note} ${styles.noteTight}`}>* Choose more than one slot for a longer event.</p>
+          </Chips>
           <Field id="hb-purpose" label="Purpose of Event" className={styles.section}>
             <textarea
               {...input("purpose", { rows: 2, placeholder: "Brief description of your event..." })}

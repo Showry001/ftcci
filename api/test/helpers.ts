@@ -142,8 +142,7 @@ export const inDays = (days: number) => new Date(Date.now() + days * 86_400_000)
 export const hallBooking = () => ({
   halls: ["FTCCI Surana Auditorium (A/C)"],
   date: inDays(14),
-  from: "10:00",
-  to: "13:00",
+  slots: ["10 am to 2 pm"],
   purpose: "Members' meet",
   company: "Deccan Traders",
   email: "priya@deccan.example",

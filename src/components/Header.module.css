@@ -165,7 +165,17 @@
   background: var(--navy-950);
   color: var(--white);
 }
+/* Achievements: a light gold box with a gold outline, so it stands out without a star (FTCCI, 1 Dec) */
+.btnAchieve {
+  background: var(--surface-cream-2);
+  color: var(--text-heading);
+  box-shadow: inset 0 0 0 1px var(--gold-500);
+}
+.btnAchieveOn {
+  box-shadow: inset 0 0 0 2px var(--gold-500);
+}
 /* Figma Containers 23:184 / 23:189 hover: fill → 1px navy outline, navy label (inset so size is unchanged) */
+.btnAchieve:hover,
 .btnGold:hover,
 .btnNavy:hover {
   background: transparent;
@@ -177,13 +187,18 @@
   display: none;
 }
 
-/* Tablet: nav collapses into the drawer, CTAs stay visible */
-@media (max-width: 1199px) {
+/* Tablet, and desktops under 1280px: nav collapses into the drawer, CTAs stay visible. The full bar
+   (brand, seven menu items and three buttons) needs about 1,250px. */
+@media (max-width: 1279px) {
   .nav {
     display: none;
   }
   .actions {
     margin-left: auto;
+  }
+  /* Tablets and phones: Achievements is in the menu instead */
+  .actions .btnAchieve {
+    display: none;
   }
   .menuBtn {
     display: inline-flex;
@@ -262,12 +277,15 @@
     height: 40px;
     padding: 10px 16px;
   }
+  /* Achievements in the menu, marked in gold like its desktop button */
+  .achieveLink {
+    color: var(--text-label);
+  }
 }
 
 /* Mobile (390 frame, Component 14) */
-/* Small laptops: the full desktop bar (brand, 7 nav pills, both CTAs) needs ~1210px, so use more of
-   the width and tighten it */
-@media (min-width: 1200px) and (max-width: 1439px) {
+/* Small laptops: use more of the width and tighten the bar, with smaller buttons */
+@media (min-width: 1280px) and (max-width: 1439px) {
   .inner {
     gap: 16px;
   }
@@ -282,16 +300,32 @@
     padding-inline: 6px;
   }
   .actions {
-    gap: 10px;
+    gap: 8px;
   }
 }
-@media (min-width: 1200px) and (max-width: 1299px) {
+/* Up to 1535px the three buttons are a little smaller, so the bar fits beside the full menu */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .actions .btn {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1365px) {
   .inner {
     gap: 10px;
   }
   .navItem > a {
-    padding-inline: 5px;
+    padding-inline: 4px;
     font-size: 13px;
+  }
+}
+/* Wide screens: the bar is capped at the content width, so the three buttons sit a little closer */
+@media (min-width: 1440px) {
+  .inner {
+    gap: 20px;
+  }
+  .actions {
+    gap: 12px;
   }
 }
 

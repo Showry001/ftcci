@@ -10,6 +10,7 @@ export const meta = () => [
 
 // Pages that are not in the main menu.
 const more = [
+  ["Achievements", "/achievements"],
   ["Privilege Card", "/privilege-card"],
   ["Careers", "/careers"],
 ];

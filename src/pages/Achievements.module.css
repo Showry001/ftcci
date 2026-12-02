@@ -1,0 +1,107 @@
+/* Achievements: no Figma frame; built from the inner-page pattern (white section, navy/gold type, news-style cards). */
+.section {
+  padding: var(--section-y) 0;
+}
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.head > p {
+  max-width: 520px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+.empty {
+  margin-top: 32px;
+  padding: 48px 24px;
+  background: var(--surface-lavender-4);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+.grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 1px 9.9px rgba(0, 0, 0, 0.12);
+}
+.photo {
+  aspect-ratio: 16 / 10;
+}
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px 22px;
+}
+.date {
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: var(--lh-small);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+.body h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-heading);
+  color: var(--text-heading);
+}
+/* Two lines, as FTCCI asked; the rest stays out of the way. */
+.body p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+.more {
+  margin-top: auto;
+  padding-top: 6px;
+  align-self: flex-start;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--navy-900);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-500);
+  text-underline-offset: 4px;
+}
+.more:hover {
+  color: var(--text-label);
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

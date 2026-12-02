@@ -395,6 +395,64 @@ input:checked + .box::after {
 .rates strong {
   font-weight: 600;
 }
+/* Dining suggestion for the auditoriums: the same card as the tariff, with a list of halls to add */
+.diningText {
+  padding: 18px 28px 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+.diningList {
+  margin: 14px 0 0;
+  padding: 0 28px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.diningList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+}
+.diningList li > span {
+  display: flex;
+  flex-direction: column;
+}
+.diningAdd {
+  flex-shrink: 0;
+  min-width: 84px;
+  padding: 7px 14px;
+  border: 1px solid var(--navy-900);
+  border-radius: 6px;
+  background: var(--white);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--navy-900);
+}
+.diningAdd[aria-pressed="true"] {
+  background: var(--navy-900);
+  color: var(--white);
+}
+.diningDone {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding: 0 28px;
+}
+.diningDone button {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold-500);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--text-heading);
+}
 .tariffNote {
   margin-top: 12px;
   padding: 0 28px;

@@ -5,6 +5,7 @@ import BackLink from "../components/BackLink.jsx";
 import EventInterestForm from "../components/EventInterestForm.jsx";
 import Img from "../components/Img.jsx";
 import { isPreview, item } from "../lib/content.server.js";
+import { pastTab } from "../lib/events.js";
 import { dayMonthYear, timeRange } from "../lib/format.js";
 import { icons } from "../ui/assets.js";
 import NotFound from "./NotFound.jsx";
@@ -15,7 +16,9 @@ const eventIcons = icons.event;
 export async function loader({ params, request }) {
   const event = await item("event", params.slug, request);
   const ogImage = event.image ? new URL(event.image.url, request.url).href : null;
-  return Response.json({ event, ogImage, upcoming: !event.archived && event.date >= todayInIndia() }, isPreview(request) ? { headers: { "Cache-Control": "private, no-store" } } : undefined);
+  // Which list it is in, for the breadcrumb: Upcoming, Past Events (the last 12 months) or the Archive.
+  const listed = !event.archived && event.date >= todayInIndia() ? "upcoming" : pastTab(event.date);
+  return Response.json({ event, ogImage, listed }, isPreview(request) ? { headers: { "Cache-Control": "private, no-store" } } : undefined);
 }
 
 export const meta = ({ data }) =>
@@ -38,7 +41,13 @@ export function ErrorBoundary() {
 // the officer in charge) and the way to register. While the event is open, the flyer itself opens
 // registration too.
 export default function EventDetail() {
-  const { event: ev, upcoming } = useLoaderData();
+  const { event: ev, listed } = useLoaderData();
+  const upcoming = listed === "upcoming";
+  const back = {
+    upcoming: ["/events", "Upcoming Events"],
+    past: ["/events?tab=past", "Past Events"],
+    archive: [`/events?tab=archive&year=${ev.date.slice(0, 4)}`, "Events Archive"],
+  }[listed];
   const [registering, setRegistering] = useState(false);
   const officer = [ev.contactName, ev.contactPhone, ev.contactEmail].some(Boolean);
 
@@ -75,7 +84,7 @@ export default function EventDetail() {
           <nav className={styles.crumbs} aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <span aria-hidden="true">›</span>
-            <BackLink to={upcoming ? "/events" : "/events?tab=past"}>{upcoming ? "Upcoming Events" : "Past Events"}</BackLink>
+            <BackLink to={back[0]}>{back[1]}</BackLink>
             <span aria-hidden="true">›</span>
             <span aria-current="page">{ev.title}</span>
           </nav>

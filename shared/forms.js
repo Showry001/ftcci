@@ -43,6 +43,9 @@ export const businessLines = ["Manufacturing", "Trade", "Services", "IT", "Expor
 export const memberServices = ["Certificate of Origin", "Visa Recommendation Letter"];
 export const membershipTypes = ["Annual", "Life"];
 export const yesNo = ["yes", "no"];
+// Halls are let in fixed slots, and a booking can take more than one. FTCCI is still to confirm the
+// evening slot's hours, so it shows without a time until then.
+export const hallSlots = ["10 am to 2 pm", "2 pm to 6 pm", "Evening"];
 
 export const forms = {
   hallBooking: {
@@ -51,9 +54,11 @@ export const forms = {
       // The halls come from the Services page in the CMS; pass them as options.halls.
       halls: { kind: "choices", label: "Halls", options: [], min: 1, minMessage: "Select at least one hall to continue." },
       date: { kind: "date", label: "Date", required: true },
-      // Halls are booked in half-hour slots between 8:00 AM and 10:00 PM.
-      from: { kind: "time", label: "From", required: true, requiredMessage: "Choose a start time.", min: "08:00", max: "21:30", step: 30 },
-      to: { kind: "time", label: "To", required: true, requiredMessage: "Choose an end time.", min: "08:30", max: "22:00", step: 30 },
+      slots: { kind: "choices", label: "Time slots", options: hallSlots, min: 1, minMessage: "Select at least one time slot." },
+      // Requests sent before the fixed slots had a start and end time. Staff still see them on those
+      // requests; the form no longer sends or accepts them.
+      from: { kind: "time", label: "From (earlier request)", legacy: true },
+      to: { kind: "time", label: "To (earlier request)", legacy: true },
       purpose: { kind: "text", label: "Purpose of event", max: 500, multiline: true },
       request: { kind: "text", label: "Special request", max: 300 },
       equipment: { kind: "choices", label: "Equipment required", options: equipmentOptions },
@@ -73,7 +78,6 @@ export const forms = {
       office: { kind: "phone", label: "Office phone" },
       residence: { kind: "phone", label: "Residence phone" },
     },
-    check: (v) => (v.from && v.to && v.to <= v.from ? { to: "The end time must be after the start time." } : {}),
   },
 
   membership: {
@@ -178,15 +182,6 @@ const IEC = /^[A-Z0-9]{10}$/;
 const WEBSITE = /^(https?:\/\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}(:[0-9]{2,5})?(\/[^\s<>"'`]*)?$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const TIME = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
-
-/** The times a time field offers ("08:00", "08:30", …), from its min, max and step in minutes. */
-export function timeSlots({ min, max, step }) {
-  const minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
-  const slots = [];
-  for (let m = minutes(min); m <= minutes(max); m += step) slots.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
-  return slots;
-}
 
 export const isEmail = (s) => typeof s === "string" && s.length <= 254 && EMAIL.test(s);
 export const isPhone = (s) => {
@@ -204,7 +199,7 @@ const addDays = (iso, days) => {
 const BOOKING_WINDOW_DAYS = 730;
 
 const required = (spec) =>
-  spec.kind === "choice" || spec.kind === "date" || spec.kind === "time" ? `Choose ${article(spec.label)}.` : `${spec.label} is required.`;
+  spec.kind === "choice" || spec.kind === "date" ? `Choose ${article(spec.label)}.` : `${spec.label} is required.`;
 const article = (label) => `${/^[aeiou]/i.test(label) ? "an" : "a"} ${label.toLowerCase()}`;
 
 function checkString(spec, raw, now) {
@@ -235,11 +230,6 @@ function checkString(spec, raw, now) {
       return value.length <= 200 && WEBSITE.test(value) ? { value } : { error: "Enter a valid website address, like www.company.com." };
     case "slug":
       return value.length <= 100 && SLUG.test(value) ? { value } : { error: `${spec.label} is not valid.` };
-    case "time": {
-      if (!TIME.test(value)) return { error: "Choose a valid time." };
-      const outside = (spec.step && Number(value.slice(3)) % spec.step) || (spec.min && value < spec.min) || (spec.max && value > spec.max);
-      return outside ? { error: "Choose one of the times in the list." } : { value };
-    }
     case "year": {
       const thisYear = Number(todayInIndia(now).slice(0, 4));
       const year = Number(value);
@@ -298,15 +288,10 @@ export function validate(formName, input, { fields, now = new Date(), options = 
   const values = {};
   const errors = {};
   for (const [name, spec] of Object.entries(form.fields)) {
-    if (fields && !fields.includes(name)) continue;
+    if (spec.legacy || (fields && !fields.includes(name))) continue;
     const result = checkField(options[name] ? { ...spec, options: options[name] } : spec, source[name], now);
     if (result.error) errors[name] = result.error;
     else values[name] = result.value;
-  }
-  if (form.check) {
-    for (const [name, message] of Object.entries(form.check(values))) {
-      if (!fields || fields.includes(name)) errors[name] ??= message;
-    }
   }
   return { ok: Object.keys(errors).length === 0, values, errors };
 }

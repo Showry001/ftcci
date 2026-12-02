@@ -67,6 +67,9 @@ export default function Header() {
         </nav>
 
         <div className={styles.actions}>
+          <NavLink to="/achievements" className={({ isActive }) => `${styles.btn} ${styles.btnAchieve} ${isActive ? styles.btnAchieveOn : ""}`}>
+            Achievements
+          </NavLink>
           <button type="button" className={`${styles.btn} ${styles.btnGold}`} aria-haspopup="dialog" onClick={openBooking}>
             Hall Booking
           </button>
@@ -114,6 +117,9 @@ export default function Header() {
               </Link>
             )
           )}
+          <Link to="/achievements" className={`${styles.groupBtn} ${styles.achieveLink}`} onClick={() => setOpen(false)}>
+            Achievements
+          </Link>
         </nav>
         <div className={styles.drawerCtas}>
           <button type="button" className={`${styles.btn} ${styles.btnGold}`} aria-haspopup="dialog" onClick={openBooking}>

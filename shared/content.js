@@ -85,6 +85,21 @@ export const contentTypes = {
       featured: { kind: "boolean", label: "Lead story on the home page" },
     },
   },
+  // FTCCI's results for its members: a delegation abroad, a flight route started after a representation,
+  // a duty cut. Shown newest first on the Achievements page, each with a photo and two lines.
+  achievement: {
+    label: "Achievements",
+    singular: "Achievement",
+    collection: true,
+    title: "title",
+    fields: {
+      title: text("Achievement", { required: true, max: 120, help: "One line, for example: Coffee import duty cut from 32% to 16%" }),
+      date: { kind: "date", label: "Date", required: true, past: true, help: "When it happened. The newest is shown first." },
+      image: image("Photo", { required: true }),
+      text: para("Two lines about it", { max: 220, help: "Shown under the title; about 25 words fit" }),
+      link: url("Read more link", { help: "Optional, for example the news story or representation about it" }),
+    },
+  },
   publication: {
     label: "Publications",
     singular: "Publication",
@@ -194,6 +209,7 @@ export const contentTypes = {
         {
           name: text("Name", { required: true, help: "Full name, without Mr., Smt. or Sri" }),
           role: text("Designation", { required: true }),
+          photo: image("Photo", { help: "A head-and-shoulders photo, shown in a circle. Their initials show until one is added." }),
           subjects: strings("Subjects", { maxItems: 8 }),
           emails: strings("Emails", { maxItems: 4, max: 254 }),
           extension: text("Extension", { max: 10, help: "Shown with FTCCI's landline (from Footer & social links)" }),
@@ -201,7 +217,12 @@ export const contentTypes = {
         },
         { maxItems: 40 },
       ),
-      pastPresidents: list("Past presidents", { name: text("Name", { required: true }), company: text("Company"), term: text("Term", { required: true, max: 20 }) }),
+      pastPresidents: list("Past presidents", {
+        name: text("Name", { required: true }),
+        company: text("Company"),
+        term: text("Term", { required: true, max: 20 }),
+        photo: image("Photo", { help: "Shown in a circle. Their initials show until one is added." }),
+      }),
     },
   },
   membership: {
@@ -245,6 +266,8 @@ export const contentTypes = {
         deposit: text("Refundable deposit (₹)", { max: 20 }),
         h4: text("Tariff, 4 hours (₹)", { max: 20 }),
         h8: text("Tariff, 8 hours (₹)", { max: 20 }),
+        suggestDining: { kind: "boolean", label: "Suggest dining halls when this hall is chosen", help: "For auditoriums where food isn't allowed, such as K.L.N. Prasad and Surana" },
+        dining: { kind: "boolean", label: "Suggest this hall for dining", help: "Offered in the booking form's pop-up when one of the halls above is chosen" },
       }, { maxItems: 16, help: "Shown in this order on the Services page and in the hall booking form" }),
       hallNotes: strings("Tariff notes", { maxItems: 8 }),
       hallEquipment: list("Equipment charges", { item: text("Item", { required: true }), price: text("Charge (₹)", { required: true, max: 20 }) }, { maxItems: 20 }),

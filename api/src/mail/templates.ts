@@ -178,7 +178,7 @@ export function visitorAcknowledgement(form: FormName, reference: string, values
       rows: [
         ["Halls", v.halls?.join("\n") ?? ""],
         ["Date", v.date ? formatDate(v.date) : ""],
-        ["Time", v.from && v.to ? `${v.from} to ${v.to}` : ""],
+        ["Time slots", v.slots?.join("\n") ?? ""],
       ],
     },
     membership: {

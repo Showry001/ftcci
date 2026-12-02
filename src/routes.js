@@ -17,6 +17,7 @@ export default [
     route("contact", "pages/Contact.jsx"),
     route("privilege-card", "pages/PrivilegeCard.jsx"),
     route("careers", "pages/Careers.jsx"),
+    route("achievements", "pages/Achievements.jsx"),
     route("policies/:slug", "pages/Policy.jsx"),
     route("sitemap", "pages/Sitemap.jsx"),
     route("newsletter/confirm", "pages/NewsletterConfirm.jsx"),

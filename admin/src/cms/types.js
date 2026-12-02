@@ -39,6 +39,16 @@ export const collectionTypes = {
     ],
     sub: (d) => d.excerpt,
   },
+  achievement: {
+    nav: "Achievements",
+    title: "Achievements",
+    intro: "FTCCI's achievements for its members, shown newest first on the Achievements page (the gold button in the website's header). Each has a photo, a one-line title and two lines about it.",
+    add: "Add Achievement",
+    addIntro: "Add a photo, a one-line title, the date and two lines about it.",
+    path: () => "/achievements",
+    columns: [{ label: "Date", value: (d) => day(d.date) }],
+    sub: (d) => d.text,
+  },
   publication: {
     nav: "Publications",
     title: "Publications",
@@ -97,6 +107,7 @@ export const mediaTabs = [
   { label: "Events", used: "event" },
   { label: "Knowledge", used: "knowledge,publication,review" },
   { label: "Media", used: "media,article" },
+  { label: "Achievements", used: "achievement" },
   { label: "Privilege Card", used: "privilege" },
   { label: "Not used", used: "none" },
 ];

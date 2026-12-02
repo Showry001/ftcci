@@ -1307,7 +1307,8 @@
      "floor": "III Floor",
      "deposit": "3,000",
      "h4": "15,500",
-     "h8": "27,500"
+     "h8": "27,500",
+     "suggestDining": true
     },
     {
      "name": "FTCCI Surana Auditorium (A/C)",
@@ -1316,7 +1317,8 @@
      "floor": "G. Floor",
      "deposit": "2,000",
      "h4": "10,000",
-     "h8": "18,000"
+     "h8": "18,000",
+     "suggestDining": true
     },
     {
      "name": "J.S. Krishna Murthy Hall (A/C)",
@@ -1334,7 +1336,8 @@
      "floor": "G. Floor",
      "deposit": "2,000",
      "h4": "5,500",
-     "h8": "10,000"
+     "h8": "10,000",
+     "dining": true
     },
     {
      "name": "Dhanjibhai Sawla Hall (A/C)",
@@ -1343,7 +1346,8 @@
      "floor": "III Floor",
      "deposit": "1,000",
      "h4": "5,000",
-     "h8": "8,300"
+     "h8": "8,300",
+     "dining": true
     },
     {
      "name": "OPT Board Room (A/C)",
