@@ -527,8 +527,32 @@
   .objectiveGrid {
     gap: 24px;
   }
+  /* Tablets: three compact cards, a small portrait beside the name and role */
   .bearerRow {
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .bearer {
+    display: flex;
+    min-height: 120px;
+  }
+  .bearerPhoto {
+    flex: none;
+    width: clamp(76px, 30%, 100px);
+    aspect-ratio: auto;
+  }
+  .bearerCaption {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    margin: 10px 12px;
+    padding: 4px 0 4px 12px;
+  }
+  .bearerCaption h3 {
+    font-size: var(--fs-body);
+  }
+  .bearerCaption p {
+    margin-top: 4px;
   }
   .committePhoto {
     height: auto;
@@ -629,25 +653,23 @@
     line-height: normal;
     color: var(--text-body);
   }
-  /* By seniority (President first), each card a short row: portrait left, name and role beside it */
+  /* By seniority (President first), one compact card per row: a small portrait, name and role beside it */
   .bearerRow {
     grid-template-columns: 1fr;
     gap: 12px;
   }
   .bearer {
     order: var(--rank);
-    display: flex;
   }
   .bearerPhoto {
-    flex: none;
-    width: 36%;
-    aspect-ratio: 4 / 5;
+    width: 96px;
   }
   .bearerCaption {
-    flex: 1;
-    align-self: center;
     margin: 12px 14px;
     padding: 6px 0 6px 14px;
+  }
+  .bearerCaption h3 {
+    font-size: var(--fs-card-title);
   }
   .committePhoto {
     margin-top: 25px;
