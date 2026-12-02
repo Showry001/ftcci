@@ -2,149 +2,72 @@ import { useEffect, useRef, useState } from "react";
 import { icons } from "../ui/assets.js";
 import Img from "./Img.jsx";
 import InfoDialog from "./InfoDialog.jsx";
-import useDragScroll from "./useDragScroll.js";
 import styles from "./HistoryCarousel.module.css";
 
 const historyArrow = icons.history;
-// How fast the milestones glide by on their own, in pixels per second.
-const SPEED = 36;
-// After the arrows or a year are used, the glide waits this long before carrying on.
-const RESUME_MS = 5000;
+// A swipe this long (in pixels) moves to the next or previous milestone.
+const SWIPE_PX = 40;
 
-// How far to scroll `box` so that `item` sits in its middle.
-function centreOffset(box, item) {
-  const b = box.getBoundingClientRect();
-  const r = item.getBoundingClientRect();
-  return box.scrollLeft + r.left + r.width / 2 - (b.left + b.width / 2);
+// Where a card sits relative to the one in the centre: 0 is the centre, -1 and 1 its neighbours, and so
+// on, counting round the ends so the milestones loop.
+function place(i, active, n) {
+  let d = (((i - active) % n) + n) % n;
+  if (d > n / 2) d -= n;
+  return d;
 }
 
-// "A Century of Business Leadership": milestone cards that glide slowly past like a ticker, round and
-// round, with a year scrubber below that follows the card in the middle. The glide stops while the pointer
-// is over a card or keyboard focus is on one, and the card nearest the middle then settles in the centre.
-// The arrows and years move to a milestone and centre it. A card opens in a larger view. Visitors who
-// prefer reduced motion get no glide, only the arrows, years and swiping.
+// "A Century of Business Leadership": one milestone at a time in the centre, full size, with its
+// neighbours smaller, dimmer and turned slightly towards it. Every few seconds the next milestone slides
+// smoothly into the centre (a gold line along the foot of the centre card shows the time running); the
+// arrows, the year scrubber, a click on a side card or a swipe move there at once. It waits while the
+// pointer or keyboard focus is on the carousel, while it is off screen and while a milestone is open, and
+// never moves by itself for people who prefer reduced motion. The centre card opens in a larger view.
 export default function HistoryCarousel({ timeline }) {
   const wrapRef = useRef(null);
-  const trackRef = useRef(null);
   const yearsRef = useRef(null);
+  const swipeRef = useRef(null);
+  const swipedRef = useRef(false);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(null);
-  const openRef = useRef(false);
-  const pauseRef = useRef(0);
-  openRef.current = Boolean(open);
-  useDragScroll(trackRef);
+  const [held, setHeld] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const n = timeline.length;
+  const goTo = (i) => setActive(((i % n) + n) % n);
 
-  // The milestone nearest the middle of the track is the current one.
   useEffect(() => {
-    const track = trackRef.current;
-    const onScroll = () => {
-      const b = track.getBoundingClientRect();
-      const middle = b.left + b.width / 2;
-      let best = 0;
-      let dist = Infinity;
-      [...track.children].forEach((slide, i) => {
-        const r = slide.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - middle);
-        if (d < dist) {
-          dist = d;
-          best = i;
-        }
-      });
-      setActive(best);
-    };
-    track.addEventListener("scroll", onScroll, { passive: true });
-    return () => track.removeEventListener("scroll", onScroll);
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(wrapRef.current);
+    return () => io.disconnect();
   }, []);
 
+  // The current year stays in the middle of the scrubber, also when the window changes size.
   useEffect(() => {
     const years = yearsRef.current;
-    years.scrollTo({ left: centreOffset(years, years.children[active]), behavior: "smooth" });
+    const centre = (behavior) => {
+      const item = years.children[active]?.firstElementChild;
+      if (!item) return;
+      const b = years.getBoundingClientRect();
+      const r = item.getBoundingClientRect();
+      years.scrollTo({ left: years.scrollLeft + r.left + r.width / 2 - (b.left + b.width / 2), behavior });
+    };
+    centre("smooth");
+    const onResize = () => centre("auto");
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, [active]);
 
-  // The glide: a little further every frame while the carousel is on screen and nothing holds it; back to
-  // the first milestone after the last one.
-  useEffect(() => {
-    if (timeline.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const wrap = wrapRef.current;
-    const track = trackRef.current;
-    let visible = false;
-    let held = false;
-    let pos = track.scrollLeft;
-    let last = 0;
-    let raf = 0;
-    const running = () => visible && !held && !document.hidden && !openRef.current && !track.hasAttribute("data-dragging");
-    const frame = (t) => {
-      const dt = last ? Math.min(64, t - last) : 0;
-      last = t;
-      if (running() && t >= pauseRef.current) {
-        track.setAttribute("data-ticking", "");
-        const end = track.scrollWidth - track.clientWidth;
-        if (track.scrollLeft >= end - 1) {
-          track.scrollTo({ left: 0, behavior: "smooth" });
-          pos = 0;
-          pauseRef.current = t + 1500;
-        } else {
-          pos += (SPEED * dt) / 1000;
-          track.scrollLeft = Math.round(pos);
-        }
-      } else {
-        pos = track.scrollLeft;
-      }
-      raf = requestAnimationFrame(frame);
-    };
-    raf = requestAnimationFrame(frame);
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    });
-    io.observe(wrap);
-    // Stopping on a card settles the one nearest the middle into the centre.
-    const settle = () => {
-      track.removeAttribute("data-ticking");
-      const slides = [...track.children];
-      const b = track.getBoundingClientRect();
-      const nearest = slides.reduce((a, s) =>
-        Math.abs(centreOffset(track, s) - track.scrollLeft) < Math.abs(centreOffset(track, a) - track.scrollLeft) ? s : a,
-      );
-      if (b.width) track.scrollTo({ left: centreOffset(track, nearest), behavior: "smooth" });
-    };
-    const enter = () => {
-      held = true;
-      settle();
-    };
-    const leave = () => {
-      held = false;
-    };
-    const slides = [...track.children];
-    for (const slide of slides) {
-      slide.addEventListener("pointerenter", enter);
-      slide.addEventListener("pointerleave", leave);
-    }
-    track.addEventListener("focusin", enter);
-    track.addEventListener("focusout", leave);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      track.removeAttribute("data-ticking");
-      for (const slide of slides) {
-        slide.removeEventListener("pointerenter", enter);
-        slide.removeEventListener("pointerleave", leave);
-      }
-      track.removeEventListener("focusin", enter);
-      track.removeEventListener("focusout", leave);
-    };
-  }, [timeline.length]);
-
-  // The arrows and years centre a milestone, and the glide waits a moment before carrying on.
-  const goTo = (i) => {
-    const track = trackRef.current;
-    const n = timeline.length;
-    track.removeAttribute("data-ticking");
-    pauseRef.current = performance.now() + RESUME_MS;
-    track.scrollTo({ left: centreOffset(track, track.children[(i + n) % n]), behavior: "smooth" });
-  };
+  const paused = held || !visible || Boolean(open);
 
   return (
-    <div className={styles.wrap} ref={wrapRef}>
+    <div
+      className={styles.wrap}
+      ref={wrapRef}
+      data-paused={paused || undefined}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHeld(false)}
+    >
       <div className={styles.head}>
         <div className={styles.heading}>
           <p className={styles.eyebrow}>Our Legacy</p>
@@ -162,25 +85,54 @@ export default function HistoryCarousel({ timeline }) {
         </div>
       </div>
 
-      <ol className={styles.track} ref={trackRef} aria-label="Milestones">
-        {timeline.map((t) => (
-          <li key={t.year} className={styles.slide}>
-            <div className={styles.photo}>
-              <Img media={t.image} alt={`FTCCI, ${t.year}`} sizes="(min-width: 1200px) 620px, 90vw" draggable="false" />
-            </div>
-            <div className={styles.panel}>
-              <p className={styles.year}>{t.year}</p>
-              <div className={styles.copy}>
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
-                {/* Covers the whole card, so a click anywhere on it opens the larger view. */}
-                <button type="button" className={styles.more} aria-haspopup="dialog" onClick={() => setOpen(t)}>
-                  Read more<span className="visually-hidden"> about {t.year}: {t.title}</span> <span aria-hidden="true">→</span>
-                </button>
+      <ol
+        className={styles.track}
+        aria-label="Milestones"
+        aria-live={paused ? "polite" : "off"}
+        onPointerDown={(e) => {
+          swipeRef.current = e.clientX;
+          swipedRef.current = false;
+        }}
+        onPointerUp={(e) => {
+          const dx = e.clientX - (swipeRef.current ?? e.clientX);
+          swipeRef.current = null;
+          if (Math.abs(dx) < SWIPE_PX) return;
+          swipedRef.current = true;
+          goTo(active + (dx < 0 ? 1 : -1));
+        }}
+      >
+        {timeline.map((t, i) => {
+          const at = place(i, active, n);
+          const centre = at === 0;
+          return (
+            <li
+              key={t.year}
+              className={styles.slide}
+              data-at={Math.min(Math.abs(at), 3)}
+              style={{ "--at": at }}
+              aria-hidden={centre ? undefined : "true"}
+              onClick={centre ? undefined : () => !swipedRef.current && goTo(i)}
+              // The gold line runs out on the centre card, then the next milestone comes in.
+              onAnimationEnd={centre ? (e) => e.animationName.includes("history-run") && goTo(active + 1) : undefined}
+            >
+              <div className={styles.photo}>
+                <Img media={t.image} alt={`FTCCI, ${t.year}`} sizes="(min-width: 1200px) 620px, 90vw" draggable="false" />
               </div>
-            </div>
-          </li>
-        ))}
+              <div className={styles.panel}>
+                <p className={styles.year}>{t.year}</p>
+                <div className={styles.copy}>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                  {/* On the centre card it covers the whole card, so a click anywhere opens the larger view. */}
+                  <button type="button" className={styles.more} tabIndex={centre ? undefined : -1} aria-haspopup="dialog" onClick={() => centre && !swipedRef.current && setOpen(t)}>
+                    Read more<span className="visually-hidden"> about {t.year}: {t.title}</span> <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+              {centre && n > 1 && <span className={styles.run} aria-hidden="true" />}
+            </li>
+          );
+        })}
       </ol>
 
       <ol className={styles.years} ref={yearsRef} aria-label="Jump to year">

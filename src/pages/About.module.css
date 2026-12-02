@@ -1,13 +1,13 @@
 /* ---------- History (carousel lives in HistoryCarousel) ---------- */
-/* History: the whole section in 70% of the screen height on desktop (85% on tablets and phones), never
+/* History: the whole section in 60% of the screen height on desktop (75% on tablets and phones), never
    so short that the photos shrink to a strip. */
 .history {
   background: var(--navy-950);
   display: flex;
   flex-direction: column;
-  height: 70vh;
-  height: 70svh;
-  min-height: 500px;
+  height: 60vh;
+  height: 60svh;
+  min-height: 460px;
   padding: var(--section-y) 0;
   overflow: hidden;
 }
@@ -492,12 +492,12 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1199px) {
-  /* History fills 85% of the screen height, and at least 560px so the photo keeps a useful size on
+  /* History fills 75% of the screen height, and at least 520px so the photo keeps a useful size on
      short phones; the carousel fits inside it. */
   .history {
-    height: 85vh;
-    height: 85svh;
-    min-height: 560px;
+    height: 75vh;
+    height: 75svh;
+    min-height: 520px;
   }
   .visionCard {
     padding: 40px 36px 36px 40px;

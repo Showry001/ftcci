@@ -1,6 +1,6 @@
-/* History fills the section's fixed height (About.module.css: 70% of the screen on desktop, 85% on
+/* History fills the section's fixed height (About.module.css: 60% of the screen on desktop, 75% on
    tablets and phones): the heading and arrows on one line, the cards in the room left over, and the year
-   scrubber below. Any card can sit in the middle of the screen. */
+   scrubber below. */
 .wrap {
   --inset: max(var(--gutter), (100% - var(--content-max)) / 2);
   --slide-w: min(620px, 100vw - 2 * var(--gutter)); /* vw: a % would resolve against the track */
@@ -56,50 +56,64 @@
   transform: scaleX(-1);
 }
 
+/* The cards: all stacked in the middle of the track and moved into place by --at (0 in the centre,
+   -1 / 1 beside it, …). The centre card is full size and lit; its neighbours are smaller, dimmer and
+   turned slightly towards it; the rest wait out of sight. Moving between them takes a slow, smooth 0.9s. */
 .track {
   position: relative;
   flex: 1;
   min-height: 0;
   margin: 24px 0 0;
-  padding: 0 calc(50% - var(--slide-w) / 2);
+  padding: 0;
   list-style: none;
-  display: flex;
-  gap: 40px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.track::-webkit-scrollbar {
-  display: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .track {
-    cursor: grab;
-  }
-}
-.track[data-dragging] {
-  scroll-snap-type: none;
-  cursor: grabbing;
+  perspective: 1600px;
+  touch-action: pan-y;
   user-select: none;
 }
-/* Snapping would hold the glide back to a card. */
-.track[data-ticking] {
-  scroll-snap-type: none;
-}
 .slide {
-  position: relative;
-  flex: 0 0 var(--slide-w);
-  scroll-snap-align: center;
+  --step: calc(var(--slide-w) * 0.84 + 16px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--slide-w);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 0;
+  border-radius: 0 0 20px 20px;
+  transform: translateX(calc(-50% + var(--at) * var(--step))) scale(0.8) rotateY(calc(var(--at) * -14deg));
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.9s ease, filter 0.9s ease, box-shadow 0.9s ease;
+  pointer-events: none;
+}
+.slide[data-at="0"] {
+  z-index: 3;
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 168, 76, 0.45);
+  pointer-events: auto;
+}
+.slide[data-at="1"] {
+  z-index: 2;
+  opacity: 0.55;
+  filter: saturate(0.7);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.slide[data-at="1"]:hover {
+  opacity: 0.8;
+}
+.slide[data-at="2"] {
+  z-index: 1;
+  transform: translateX(calc(-50% + var(--at) * var(--step) * 0.9)) scale(0.66) rotateY(calc(var(--at) * -14deg));
+  opacity: 0.25;
+  filter: saturate(0.5);
 }
 .photo {
   position: relative;
   overflow: hidden;
   border-radius: 0 0 0 20px;
 }
-/* The photo fills its half of the card but never sets the card's height (a tall photo made every card tall). */
+/* The photo fills its half of the card but never sets the card's height. */
 .photo img {
   position: absolute;
   inset: 0;
@@ -115,7 +129,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 24px 24px 20px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #1d2f6b;
   border-radius: 0 0 20px 0;
   color: var(--white);
 }
@@ -138,20 +152,16 @@
   overflow: hidden;
 }
 .copy h3 {
-  -webkit-line-clamp: 2;
-}
-.copy p {
-  -webkit-line-clamp: 3;
-}
-.copy h3 {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-card-title);
   line-height: var(--lh-heading);
+  -webkit-line-clamp: 2;
 }
 .copy p {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+  -webkit-line-clamp: 3;
 }
 .more {
   align-self: flex-start;
@@ -163,11 +173,12 @@
   line-height: 20px;
   color: var(--gold-500);
 }
-/* Stretches the button over the whole card. */
-.more::after {
+/* On the centre card it stretches over the whole card. */
+.slide[data-at="0"] .more::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
 }
 .more:focus-visible {
   outline: none;
@@ -176,9 +187,48 @@
   outline: 2px solid var(--gold-500);
   outline-offset: 4px;
 }
-.slide:hover .more {
+.slide[data-at="0"]:hover .more {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+/* The time until the next milestone: a gold line filling along the foot of the centre card. It stops
+   while the carousel waits, and its end brings the next milestone in. */
+.run {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+.run::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--gold-500);
+  transform-origin: left;
+  animation: history-run 5s linear both;
+}
+.wrap[data-paused] .run::after {
+  animation-play-state: paused;
+}
+@keyframes history-run {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+  .run {
+    display: none;
+  }
 }
 
 /* Year scrubber: 316px per year, dot under each label, 278px rule between dots; the current year sits
@@ -186,7 +236,7 @@
 .years {
   position: relative;
   margin-top: 24px;
-  padding: 0 calc(50% - 158px);
+  padding: 0 calc(50% - 24px);
   list-style: none;
   display: flex;
   overflow-x: auto;
@@ -255,6 +305,13 @@
   opacity: 1;
 }
 
+/* Tablets: a narrower centre card, so its neighbours show either side */
+@media (max-width: 1199px) {
+  .wrap {
+    --slide-w: min(540px, 70vw);
+  }
+}
+
 /* Mobile: one card per swipe with the photo above the copy; smaller scrubber */
 @media (max-width: 767px) {
   .head {
@@ -268,14 +325,18 @@
     width: 40px;
     height: 40px;
   }
+  .wrap {
+    --slide-w: min(78vw, 340px);
+  }
   .track {
     margin-top: 16px;
-    gap: 16px;
   }
   /* The photo takes whatever height the text leaves */
   .slide {
+    --step: calc(var(--slide-w) * 0.9 + 8px);
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1fr) auto;
+    border-radius: 12px;
   }
   .photo {
     border-radius: 12px 12px 0 0;
@@ -295,7 +356,6 @@
   }
   .years {
     margin-top: 16px;
-    padding-inline: calc(50% - 60px);
   }
   .years li {
     flex-basis: 120px;
