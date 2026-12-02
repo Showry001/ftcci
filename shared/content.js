@@ -155,11 +155,9 @@ export const contentTypes = {
     label: "Home page",
     fields: {
       kpis: list("Numbers strip", { value: text("Number", { required: true, max: 20 }), label: text("Label", { required: true, max: 60 }) }, { maxItems: 4 }),
-      whoWeAreImage: image("Who We Are background"),
       whoWeArePhotos: list("Who We Are photos", { image: image("Photo", { required: true }) }, { maxItems: 6, help: "Shown one after another with a slow fade" }),
       venueHighlights: strings("Hall highlights", { maxItems: 6 }),
       venues: list("Hall photos", { name: text("Hall", { required: true }), detail: text("Capacity", { max: 60 }), image: image("Photo", { required: true }) }, { maxItems: 12, help: "Shown one at a time, with the hall's name and capacity" }),
-      benefitsImage: image("Benefits background"),
       benefitsPhotos: list("Benefits photos", { image: image("Photo", { required: true }) }, { maxItems: 6, help: "Shown one after another with a slow fade" }),
       benefitsCaption: group("Benefits photo caption", { eyebrow: text("Small line", { max: 60 }), title: text("Caption", { max: 60 }), text: text("Line under the caption", { max: 80 }) }),
       benefits: list("Membership benefits", { label: text("Label", { required: true, max: 60 }), icon: icon("Icon", "homeBenefit") }, { maxItems: 12 }),

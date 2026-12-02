@@ -18,8 +18,8 @@ function place(i, active, n) {
 
 // "A Century of Business Leadership": one milestone at a time in the centre, full size, with its
 // neighbours smaller, dimmer and turned slightly towards it. Every few seconds the next milestone slides
-// smoothly into the centre (a gold line along the foot of the centre card shows the time running); the
-// arrows, the year scrubber, a click on a side card or a swipe move there at once. It waits while the
+// smoothly into the centre; the arrows, the year scrubber, a click on a side card or a swipe move there
+// at once. It waits while the
 // pointer or keyboard focus is on the carousel, while it is off screen and while a milestone is open, and
 // never moves by itself for people who prefer reduced motion. The centre card opens in a larger view.
 export default function HistoryCarousel({ timeline }) {
@@ -112,8 +112,8 @@ export default function HistoryCarousel({ timeline }) {
               style={{ "--at": at }}
               aria-hidden={centre ? undefined : "true"}
               onClick={centre ? undefined : () => !swipedRef.current && goTo(i)}
-              // The gold line runs out on the centre card, then the next milestone comes in.
-              onAnimationEnd={centre ? (e) => e.animationName.includes("history-run") && goTo(active + 1) : undefined}
+              // When the centre card's timer runs out, the next milestone comes in.
+              onAnimationEnd={centre ? (e) => e.animationName.includes("history-timer") && goTo(active + 1) : undefined}
             >
               <div className={styles.photo}>
                 <Img media={t.image} alt={`FTCCI, ${t.year}`} sizes="(min-width: 1200px) 620px, 90vw" draggable="false" />
@@ -129,7 +129,7 @@ export default function HistoryCarousel({ timeline }) {
                   </button>
                 </div>
               </div>
-              {centre && n > 1 && <span className={styles.run} aria-hidden="true" />}
+              {centre && n > 1 && <span className={styles.timer} aria-hidden="true" />}
             </li>
           );
         })}

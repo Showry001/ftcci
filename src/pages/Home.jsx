@@ -47,14 +47,14 @@ export default function Home() {
         <KpiStrip kpis={home.kpis} />
         <div className={styles.whoBand}>
           <div className={styles.topStack}>
-            <WhoWeAre image={home.whoWeAreImage} photos={home.whoWeArePhotos} vision={vision} mission={mission} />
+            <WhoWeAre photos={home.whoWeArePhotos} vision={vision} mission={mission} />
           </div>
         </div>
         <Leadership bearers={bearers} />
         <Events upcoming={upcoming} recent={recent} />
         <Venues highlights={home.venueHighlights} venues={home.venues} />
         <News articles={articles} />
-        <Benefits image={home.benefitsImage} photos={home.benefitsPhotos} caption={home.benefitsCaption} benefits={home.benefits} />
+        <Benefits photos={home.benefitsPhotos} caption={home.benefitsCaption} benefits={home.benefits} />
         <PrivilegeCard image={home.privilegeCardImage} copy={home.privilegeCard} primary={home.privilegeCardPrimary} secondary={home.privilegeCardSecondary} />
     </>
   );

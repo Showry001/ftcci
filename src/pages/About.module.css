@@ -1,13 +1,15 @@
 /* ---------- History (carousel lives in HistoryCarousel) ---------- */
-/* History: the whole section in 60% of the screen height on desktop (75% on tablets and phones), never
-   so short that the photos shrink to a strip. */
+/* History: on desktop the whole section fills the screen below the menu and section tabs (about 85% of
+   a laptop screen), so the year strip is never cut off; 75% of the screen on tablets and phones. It stops
+   growing at 820px, so the centre card is never stretched on tall screens, and never gets shorter than
+   520px, so the card never shrinks to a strip on short laptop screens. */
 .history {
   background: var(--navy-950);
   display: flex;
   flex-direction: column;
-  height: 60vh;
-  height: 60svh;
-  min-height: 460px;
+  height: min(100vh - var(--header-h) - var(--subnav-h), 820px);
+  height: min(100svh - var(--header-h) - var(--subnav-h), 820px);
+  min-height: 520px;
   padding: var(--section-y) 0;
   overflow: hidden;
 }

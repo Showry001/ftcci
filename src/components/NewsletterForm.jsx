@@ -7,13 +7,57 @@ import { Honeypot } from "./FormDialog.jsx";
 import styles from "./NewsletterForm.module.css";
 
 const fields = [
-  { name: "firstName", placeholder: "First Name *", icon: "👤", required: true, type: "text", autoComplete: "given-name", maxLength: 100 },
-  { name: "lastName", placeholder: "Last Name *", icon: "👤", required: true, type: "text", autoComplete: "family-name", maxLength: 100 },
-  { name: "phone", placeholder: "Phone Number *", icon: "📞", required: true, type: "tel", autoComplete: "tel", maxLength: 20 },
-  { name: "email", placeholder: "Email Address *", icon: "✉", iconLarge: true, required: true, type: "email", autoComplete: "email", maxLength: 254 },
-  { name: "business", placeholder: "Business / Occupation", icon: "🏢", required: false, type: "text", autoComplete: "organization", maxLength: 150 },
+  { name: "firstName", placeholder: "First Name *", icon: "user", required: true, type: "text", autoComplete: "given-name", maxLength: 100 },
+  { name: "lastName", placeholder: "Last Name *", icon: "user", required: true, type: "text", autoComplete: "family-name", maxLength: 100 },
+  { name: "phone", placeholder: "Phone Number *", icon: "phone", required: true, type: "tel", autoComplete: "tel", maxLength: 20 },
+  { name: "email", placeholder: "Email Address *", icon: "mail", required: true, type: "email", autoComplete: "email", maxLength: 254 },
+  { name: "business", placeholder: "Business / Occupation", icon: "building", required: false, type: "text", autoComplete: "organization", maxLength: 150 },
 ];
 const order = [...fields.map((f) => f.name), "help", "query", "consent"];
+
+// Line icons for the fields, drawn the same size and weight so they sit level with the text.
+const iconPaths = {
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+      <path d="M11 18h2" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 7 8.5 6 8.5-6" />
+    </>
+  ),
+  building: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="1.5" />
+      <path d="M9 7h1.5M13.5 7H15M9 11h1.5M13.5 11H15M9 15h1.5M13.5 15H15M10.5 21v-2.5h3V21" />
+    </>
+  ),
+  chat: <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />,
+  pencil: (
+    <>
+      <path d="M15 4.5 19.5 9 9 19.5H4.5V15z" />
+      <path d="m12.5 7 4.5 4.5" />
+    </>
+  ),
+};
+
+function FieldIcon({ name, top }) {
+  return (
+    <svg className={`${styles.icon} ${top ? styles.iconTop : ""}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {iconPaths[name]}
+    </svg>
+  );
+}
 
 export default function NewsletterForm({ perks }) {
   const [values, setValues] = useState({});
@@ -87,7 +131,7 @@ export default function NewsletterForm({ perks }) {
             asks them to write. */}
         <label className={`${styles.field} ${styles.queryField}`}>
           <span className="visually-hidden">How can FTCCI help you? (optional)</span>
-          <span className={styles.icon} aria-hidden="true">💬</span>
+          <FieldIcon name="chat" />
           <select
             name="help"
             className={values.help ? undefined : styles.placeholder}
@@ -105,7 +149,7 @@ export default function NewsletterForm({ perks }) {
         {values.help === "Others" && (
           <label className={`${styles.field} ${styles.queryField}`}>
             <span className="visually-hidden">Tell us how FTCCI can help (required)</span>
-            <span className={styles.icon} aria-hidden="true">✎</span>
+            <FieldIcon name="pencil" top />
             <textarea
               name="query"
               rows={2}
@@ -142,7 +186,7 @@ function Field({ f, values, setValues, invalid }) {
   return (
     <label className={styles.field}>
       <span className="visually-hidden">{f.placeholder.replace(" *", "")}</span>
-      <span className={`${styles.icon} ${f.iconLarge ? styles.iconLarge : ""}`} aria-hidden="true">{f.icon}</span>
+      <FieldIcon name={f.icon} />
       <input
         type={f.type}
         name={f.name}

@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import FadeSlides from "./FadeSlides.jsx";
-import Img from "./Img.jsx";
 import InfoDialog from "./InfoDialog.jsx";
 import styles from "./WhoWeAre.module.css";
 
 // The Vision and Mission cards sit level with the Voice of the Industry card: same top, same bottom.
 // "Read more" opens the full statement in a pop-up, so the cards never change size.
-export default function WhoWeAre({ image, photos, vision, mission }) {
+export default function WhoWeAre({ photos, vision, mission }) {
   const [shown, setShown] = useState(null);
   return (
     <section className={styles.section} id="about" aria-labelledby="who-title" data-edit="home.whoWeAre">
-      <Img className={styles.bg} media={image} alt="" aria-hidden="true" loading="eager" sizes="(min-width: 1200px) 1240px, 100vw" />
-      <div className={styles.tint} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>Who We Are</p>

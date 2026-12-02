@@ -2,29 +2,9 @@
   position: relative;
   overflow: hidden;
   padding: var(--section-y) 0;
-}
-.bg {
-  position: absolute;
-  inset: 0;
-  opacity: 0.8;
-  overflow: hidden;
-}
-.bg img {
-  position: absolute;
-  max-width: none;
-  width: 132.76%;
-  height: 103.72%;
-  left: -12.95%;
-  top: -3.72%;
-  object-fit: cover;
-}
-.gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(157.04deg, rgb(13, 24, 79) 0%, rgba(30, 58, 110, 0.85) 100%);
+  background: var(--navy-900);
 }
 .inner {
-  position: relative;
   width: min(1158px, 100% - 2 * var(--gutter));
   margin-inline: auto;
   display: flex;

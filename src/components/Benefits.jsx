@@ -1,16 +1,11 @@
 import { pickIcons } from "../ui/assets.js";
 import FadeSlides from "./FadeSlides.jsx";
-import Img from "./Img.jsx";
 import styles from "./Benefits.module.css";
 
-export default function Benefits({ image, photos, caption, benefits }) {
+export default function Benefits({ photos, caption, benefits }) {
   const hasCaption = caption && (caption.eyebrow || caption.title || caption.text);
   return (
     <section className={styles.section} id="membership" aria-labelledby="benefits-title" data-edit="home.benefits">
-      <div className={styles.bg} aria-hidden="true">
-        <Img media={image} alt="" sizes="100vw" />
-      </div>
-      <div className={styles.gradient} aria-hidden="true" />
       <div className={styles.inner}>
         <figure className={styles.media}>
           <FadeSlides className={styles.photo} photos={photos} sizes="(min-width: 1200px) 600px, 100vw" />
