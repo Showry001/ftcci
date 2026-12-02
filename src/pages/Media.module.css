@@ -48,28 +48,11 @@
   background: var(--indigo-900);
   color: var(--white);
 }
-/* Featured story: full-width photo with tag, date and title below */
-.lead {
-  margin-top: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 29.94px;
-  padding-bottom: 29.94px;
-  background: var(--white);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 0 23.7px rgba(0, 0, 0, 0.2);
-}
-.leadMedia,
 .cardMedia {
   position: relative;
   display: block;
   overflow: hidden;
 }
-.leadMedia {
-  height: 455px;
-}
-.leadMedia img,
 .cardMedia img {
   position: absolute;
   inset: 0;
@@ -78,63 +61,34 @@
   object-fit: cover;
   transition: transform 0.5s var(--ease-out);
 }
-.leadMedia img {
-  object-position: 50% 20%;
-}
 /* Figma news cards (311:2275 / 135:2474) hover: image eases in (~4%) */
-.lead:hover .leadMedia img,
 .card:hover .cardMedia img {
   transform: scale(1.043);
-}
-.leadBody {
-  display: flex;
-  flex-direction: column;
-  padding: 0 39.92px;
-}
-.leadBody h3 {
-  max-width: 756px;
-  margin-top: 15.12px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-card-title);
-  line-height: var(--lh-heading);
-  color: var(--text-heading);
 }
 .meta {
   display: flex;
   align-items: center;
-  gap: 10.8px;
+  gap: 8.66px;
 }
 .meta span {
-  padding: 3.25px 8.66px;
+  padding: 3.25px 7.57px;
   background: var(--ink-800);
   border-radius: 2.16px;
   font-weight: 600;
   font-size: var(--fs-label);
-  line-height: var(--lh-small);
+  line-height: 14.6px;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--white);
 }
 .meta time {
-  font-size: var(--fs-small);
+  font-size: var(--fs-label);
   line-height: 17.8px;
-  color: #999;
-}
-.metaSm {
-  gap: 8.66px;
-}
-.metaSm span {
-  padding-inline: 7.57px;
-  font-size: var(--fs-label);
-  line-height: 14.6px;
-}
-.metaSm time {
-  font-size: var(--fs-label);
   color: #aaa;
 }
+/* Every story is the same card, newest first */
 .grid {
-  margin-top: 18px;
+  margin-top: 28px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 17.3px;
@@ -149,13 +103,9 @@
   box-shadow: 0 1px 9.9px rgba(0, 0, 0, 0.12);
   transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
 }
-.card:hover,
-.lead:hover {
+.card:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-}
-.lead {
-  transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
 }
 .cardMedia {
   flex-shrink: 0;
@@ -282,14 +232,8 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 1023px) {
-  .leadMedia {
-    height: auto;
-    aspect-ratio: 1238 / 455;
-  }
-}
 @media (max-width: 767px) {
-  /* Mobile frame: grey band, compact featured card, then thumbnail rows */
+  /* Mobile frame: grey band with thumbnail rows */
   .coverage {
     background: var(--gray-100);
   }
@@ -297,25 +241,8 @@
     font-size: var(--fs-lead);
     line-height: var(--lh-body);
   }
-  .lead {
-    margin-top: 20px;
-    gap: 0;
-    padding-bottom: 0;
-    border-radius: 4.5px;
-    box-shadow: none;
-  }
-  .leadMedia {
-    aspect-ratio: 330 / 117;
-  }
-  .leadBody {
-    padding: 12px;
-  }
-  .leadBody h3 {
-    margin-top: 8px;
-    color: var(--text-body);
-  }
   .grid {
-    margin-top: 12px;
+    margin-top: 20px;
     grid-template-columns: 1fr;
     gap: 10px;
   }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRouteLoaderData } from "react-router";
 import { contactSubjects as subjects, validate } from "../../shared/forms.js";
 import PageTitle from "../components/common/PageTitle.jsx";
 import { Honeypot } from "../components/FormDialog.jsx";
@@ -97,7 +98,8 @@ export default function Contact() {
               <label className={styles.consent}>
                 <input name="agree" type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} {...invalid("agree")} />
                 <span>
-                  I agree to the <a href="#privacy">Privacy Policy</a> and <a href="#terms">Terms &amp; Conditions</a>.
+                  I agree to the <PolicyLink slug="privacy-policy" label="Privacy Policy" /> and{" "}
+                  <PolicyLink slug="terms-and-conditions" label="Terms & Conditions" />.
                 </span>
               </label>
               <Honeypot value={hp} onChange={setHp} />
@@ -160,5 +162,18 @@ export default function Contact() {
         </div>
       </section>
     </>
+  );
+}
+
+// A policy named in the consent line. It opens in a new tab, so nothing typed in the form is lost; if
+// FTCCI hasn't published that policy, the name shows without a link.
+function PolicyLink({ slug, label }) {
+  const { policies } = useRouteLoaderData("site");
+  if (!policies.some((p) => p.slug === slug)) return label;
+  return (
+    <a href={`${import.meta.env.BASE_URL}policies/${slug}`} target="_blank" rel="noreferrer">
+      {label}
+      <span className="visually-hidden"> (opens in a new tab)</span>
+    </a>
   );
 }

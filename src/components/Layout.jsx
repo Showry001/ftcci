@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Outlet, useLoaderData, useLocation, useNavigationType } from "react-router";
+import { Outlet, useLoaderData, useLocation, useNavigate, useNavigationType } from "react-router";
 import { adminOrigin, isPreview, list, single } from "../lib/content.server.js";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
@@ -22,15 +22,47 @@ export async function loader({ request }) {
   };
 }
 
+// A link's "#section", as the id it names (left as written if it isn't valid percent-encoding).
+const decode = (fragment) => {
+  try {
+    return decodeURIComponent(fragment);
+  } catch {
+    return fragment;
+  }
+};
+
 // Shared shell: header + page + footer. A new page opens at its top (or at its #hash section); Back and
 // Forward leave the scroll position to ScrollRestoration (root.jsx), which returns to where the visitor was.
 export default function Layout() {
   const { preview, editorOrigin } = useLoaderData();
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
+  const here = useRef({ pathname, hash, search });
+  here.current = { pathname, hash, search };
   const mainRef = useRef(null);
   const prevPath = useRef(pathname);
   const navigation = useNavigationType();
+  const navigate = useNavigate();
   useReveal(mainRef, pathname);
+
+  // Links to a section of the same page ("#id": the section tabs, "See benefits", …). The browser's own
+  // jump would be undone by the router, which takes it for Back and restores the old scroll position, so
+  // the router makes the move instead. Back then returns to where the visitor was.
+  useEffect(() => {
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+      const id = link && decode(link.getAttribute("href").slice(1));
+      const target = id && document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      const { pathname: path, hash: current, search: query } = here.current;
+      // Already at that address (the visitor scrolled away since): go back to the section.
+      if (decode(current.slice(1)) === id) target.scrollIntoView();
+      else navigate({ pathname: path, search: query, hash: `#${id}` });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [navigate]);
   useEffect(() => {
     const samePage = prevPath.current === pathname;
     prevPath.current = pathname;

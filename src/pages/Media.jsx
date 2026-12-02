@@ -19,11 +19,11 @@ export async function loader({ request }) {
 
 export const meta = () => [{ title: "Media – FTCCI" }, { name: "description", content: "FTCCI's representations to government, press notes, government orders and notifications, and the FTCCI press kit." }];
 
-const PER_PAGE = 4;
+const PER_PAGE = 12;
 
-function Meta({ tag, date, small }) {
+function Meta({ tag, date }) {
   return (
-    <p className={`${styles.meta} ${small ? styles.metaSm : ""}`}>
+    <p className={styles.meta}>
       <span>{articleTags[tag] ?? tag}</span>
       <time dateTime={date}>{shortDate(date)}</time>
     </p>
@@ -39,7 +39,6 @@ export default function Media() {
   const shown = type ? coverage.filter((a) => a.tag === type) : coverage;
   const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
   const items = shown.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-  const [lead, ...rest] = items;
   const tab = useTab(mediaSubNav.map((i) => i.href.slice(1)));
 
   return (
@@ -70,26 +69,14 @@ export default function Media() {
               </div>
             )}
 
-            {lead && (
-              <Link to={`/media/news/${lead.slug}`} className={styles.lead}>
-                <span className={styles.leadMedia}>
-                  <Img media={lead.image} alt="" sizes="(min-width: 1200px) 620px, 100vw" />
-                </span>
-                <div className={styles.leadBody}>
-                  <Meta tag={lead.tag} date={lead.date} />
-                  <h3>{lead.title}</h3>
-                </div>
-              </Link>
-            )}
-
             <div className={styles.grid}>
-              {rest.map((n) => (
+              {items.map((n) => (
                 <Link key={n.slug} to={`/media/news/${n.slug}`} className={styles.card}>
                   <span className={styles.cardMedia}>
                     <Img media={n.image} alt="" sizes="(min-width: 1200px) 400px, 100vw" />
                   </span>
                   <div className={styles.cardBody}>
-                    <Meta tag={n.tag} date={n.date} small />
+                    <Meta tag={n.tag} date={n.date} />
                     <h3>{n.title}</h3>
                     {n.excerpt && <p>{n.excerpt}</p>}
                   </div>
