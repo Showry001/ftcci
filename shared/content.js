@@ -203,13 +203,12 @@ export const contentTypes = {
         { maxItems: 6, help: "Shown left to right" },
       ),
       committeeImage: image("Managing Committee image"),
-      committee: list("Managing Committee", { name: text("Name", { required: true, help: "Full name, without Mr., Smt. or Sri" }), company: text("Company / profession") }),
+      committee: list("Managing Committee", { panel: choice("Panel", panels, { required: true }), name: text("Name", { required: true, help: "Full name, without Mr., Smt. or Sri" }), company: text("Company / profession") }),
       secretariat: list(
         "Secretariat",
         {
           name: text("Name", { required: true, help: "Full name, without Mr., Smt. or Sri" }),
           role: text("Designation", { required: true }),
-          photo: image("Photo", { help: "A head-and-shoulders photo, shown in a circle. Their initials show until one is added." }),
           subjects: strings("Subjects", { maxItems: 8 }),
           emails: strings("Emails", { maxItems: 4, max: 254 }),
           extension: text("Extension", { max: 10, help: "Shown with FTCCI's landline (from Footer & social links)" }),
@@ -217,12 +216,7 @@ export const contentTypes = {
         },
         { maxItems: 40 },
       ),
-      pastPresidents: list("Past presidents", {
-        name: text("Name", { required: true }),
-        company: text("Company"),
-        term: text("Term", { required: true, max: 20 }),
-        photo: image("Photo", { help: "Shown in a circle. Their initials show until one is added." }),
-      }),
+      pastPresidents: list("Past presidents", { name: text("Name", { required: true }), company: text("Company"), term: text("Term", { required: true, max: 20 }) }),
     },
   },
   membership: {

@@ -7,6 +7,7 @@ import CtaBand from "../components/common/CtaBand.jsx";
 import InfoDialog from "../components/InfoDialog.jsx";
 import HistoryCarousel from "../components/HistoryCarousel.jsx";
 import Img, { CoverImage } from "../components/Img.jsx";
+import { panels } from "../../shared/content.js";
 import { single } from "../lib/content.server.js";
 import { plainName, seniority } from "../lib/format.js";
 import { subNav } from "../ui/assets.js";
@@ -26,6 +27,10 @@ export default function About() {
   const { about, landline } = useLoaderData();
   const { committee, mission, objectives, objectivesImage, officeBearers, pastPresidents, secretariat, timeline, vision } = about;
   const [bio, setBio] = useState(null);
+  // The Managing Committee one panel at a time, in panel order (A to E).
+  const panelKeys = Object.keys(panels).filter((p) => committee.some((m) => m.panel === p));
+  const [panel, setPanel] = useState(panelKeys[0]);
+  const members = committee.filter((m) => m.panel === panel);
 
   return (
     <>
@@ -109,8 +114,22 @@ export default function About() {
           <div className={styles.committePhoto}>
             <Img media={about.committeeImage} sizes="(min-width: 1200px) 1240px, 100vw" />
           </div>
-          <ul className={styles.memberGrid}>
-            {committee.map((m) => (
+          <div className={styles.panelTabs} role="tablist" aria-label="Committee panels">
+            {panelKeys.map((p) => (
+              <button
+                key={p}
+                type="button"
+                role="tab"
+                aria-selected={panel === p}
+                className={`${styles.panelTab} ${panel === p ? styles.panelTabActive : ""}`}
+                onClick={() => setPanel(p)}
+              >
+                {panels[p]}
+              </button>
+            ))}
+          </div>
+          <ul className={styles.memberGrid} aria-label={panels[panel]}>
+            {members.map((m) => (
               <li key={m.name} className={styles.member}>
                 <h3>{plainName(m.name)}</h3>
                 {m.company && <p>{m.company}</p>}
@@ -128,9 +147,9 @@ export default function About() {
             The work of the Federation is carried out by a Secretariat consisting of Secretary, Sr.Director, Director,
             Joint Directors, Deputy Director, Assistant Directors and Junior Officers in various Departments.
           </p>
-          <ul className={styles.staffList}>
+          <ul className={styles.staffGrid}>
             {secretariat.map((s) => (
-              <StaffRow key={s.name} person={s} landline={landline} />
+              <StaffCard key={s.name} person={s} landline={landline} />
             ))}
           </ul>
         </div>
@@ -143,9 +162,8 @@ export default function About() {
           <ul className={styles.presidentGrid}>
             {pastPresidents.map((p) => (
               <li key={p.name} className={styles.president}>
-                <Portrait media={p.photo} name={p.name} className={styles.presidentPhoto} />
                 <h3>{plainName(p.name)}</h3>
-                <span className={styles.presidentTerm}>{p.term}</span>
+                <span>{p.term}</span>
                 <p>{p.company}</p>
               </li>
             ))}
@@ -158,68 +176,62 @@ export default function About() {
   );
 }
 
-// Initials, without titles such as Smt., Sri or Dr.
+// Initials for the card's badge, without titles such as Smt., Sri or Dr.
 const initials = (name) => {
   const words = plainName(name).replace(/^dr\.?\s+/i, "").split(/\s+/).filter(Boolean);
   return ((words[0]?.[0] ?? "") + (words.length > 1 ? words.at(-1)[0] : "")).toUpperCase();
 };
 
-// A round photo, or the person's initials until FTCCI sends one. The name is beside it, so the photo
-// needs no alt text of its own.
-function Portrait({ media, name, className }) {
-  if (media?.url) return <CoverImage media={media} alt="" className={className} sizes="96px" />;
-  return (
-    <span className={`${className} ${styles.initials}`} aria-hidden="true">
-      {initials(name)}
-    </span>
-  );
-}
-
-// A Secretariat member, one row each (FTCCI, 1 Dec): photo on the left, then name and role, their
-// subjects, and the main email, the office landline with their extension, and their mobile. Any other
-// emails stay folded away until "Show more" is pressed.
-function StaffRow({ person: s, landline }) {
+// A Secretariat member: an initials badge, name and role in a cream header with a gold edge (the style
+// FTCCI chose on 2 Dec), their subjects, then the main email, the
+// office landline with their extension, and their mobile. Any other emails stay folded away until "Show
+// more" is pressed.
+function StaffCard({ person: s, landline }) {
   const [allEmails, setAllEmails] = useState(false);
   const [main, ...more] = s.emails ?? [];
   const id = `staff-emails-${s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <li className={styles.staff}>
-      <Portrait media={s.photo} name={s.name} className={styles.staffPhoto} />
-      <div className={styles.staffWho}>
-        <h3>{plainName(s.name)}</h3>
-        <p>{s.role}</p>
+      <div className={styles.staffHead}>
+        <span className={styles.staffBadge} aria-hidden="true">{initials(s.name)}</span>
+        <div>
+          <h3>{plainName(s.name)}</h3>
+          <p>{s.role}</p>
+        </div>
       </div>
-      {s.subjects?.length > 0 && (
-        <ul className={styles.staffSubjects}>
-          {s.subjects.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      )}
-      <div className={styles.staffContact}>
-        {main && <a href={`mailto:${main}`}>{main}</a>}
-        {more.length > 0 && (
-          <>
-            <div id={id} hidden={!allEmails} className={styles.staffMore}>
-              {more.map((e) => (
-                <a key={e} href={`mailto:${e}`}>{e}</a>
-              ))}
-            </div>
-            <button type="button" className={styles.staffToggle} aria-expanded={allEmails} aria-controls={id} onClick={() => setAllEmails((v) => !v)}>
-              {allEmails ? "Show less" : "Show more"}
-            </button>
-          </>
+      <div className={styles.staffBody}>
+        {s.subjects?.length > 0 && (
+          <ul className={styles.staffSubjects}>
+            {s.subjects.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         )}
-        {s.extension && landline && (
-          <span>
-            Office: <a href={`tel:${landline.replace(/[^\d+]/g, "")}`}>{landline}</a>, Extn {s.extension}
-          </span>
-        )}
-        {s.mobile && (
-          <span>
-            Mobile: <a href={`tel:${s.mobile.replace(/[^\d+]/g, "")}`}>{s.mobile}</a>
-          </span>
-        )}
+        <div className={styles.staffContact}>
+          {main && <a href={`mailto:${main}`}>{main}</a>}
+          {more.length > 0 && (
+            <>
+              <div id={id} hidden={!allEmails} className={styles.staffMore}>
+                {more.map((e) => (
+                  <a key={e} href={`mailto:${e}`}>{e}</a>
+                ))}
+              </div>
+              <button type="button" className={styles.staffToggle} aria-expanded={allEmails} aria-controls={id} onClick={() => setAllEmails((v) => !v)}>
+                {allEmails ? "Show less" : "Show more"}
+              </button>
+            </>
+          )}
+          {s.extension && landline && (
+            <span>
+              Office: <a href={`tel:${landline.replace(/[^\d+]/g, "")}`}>{landline}</a>, Extn {s.extension}
+            </span>
+          )}
+          {s.mobile && (
+            <span>
+              Mobile: <a href={`tel:${s.mobile.replace(/[^\d+]/g, "")}`}>{s.mobile}</a>
+            </span>
+          )}
+        </div>
       </div>
     </li>
   );
